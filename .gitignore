@@ -1,0 +1,61 @@
+# Arena OS Repository .gitignore
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# Build artifacts & OS image outputs
+build/
+dist/
+*.iso
+*.qcow2
+*.raw
+*.img
+*.tar.gz
+*.tar.zst
+*.oci
+*.tar
+
+# Container & cache directories
+.container-cache/
+.podman-cache/
+.ostree-cache/
+cache/
+tmp/
+scratch/
+
+# VM and Test disks
+tests/vms/*.qcow2
+tests/vms/*.img
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Secrets & Private Keys (strictly excluded)
+*.pem
+*.key
+*.crt
+*.der
+*.pfx
+*.p12
+*.pub
+id_rsa*
+*.env
+*.env.local
+.credentials/
+tokens.json
+
+# Local overrides
+local-config.yaml
+local-overrides/

@@ -1,0 +1,24 @@
+# GitHub CODEOWNERS for Arena OS
+# Syntax: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default global owners for the repository
+*                   @arena-os/core-team
+
+# Architecture, ADRs & Strategy
+/docs/architecture/ @arena-os/architecture-leads
+/docs/vision/       @arena-os/product-leads
+
+# Operations, Security & Release
+/docs/operations/   @arena-os/release-team
+/SECURITY.md        @arena-os/security-leads
+/.github/workflows/ @arena-os/release-team
+
+# Research, Benchmarks & Testing
+/research/          @arena-os/research-team
+/docs/testing/      @arena-os/qa-leads
+/tests/             @arena-os/qa-leads
+
+# Base Images, Session & Tuning
+/src/images/        @arena-os/platform-engineers
+/src/session/       @arena-os/graphics-engineers
+/src/tuning/        @arena-os/performance-engineers
