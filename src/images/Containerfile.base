@@ -1,0 +1,67 @@
+# Arena OS - Minimal Bootable Container Base Image (Milestone 1)
+# Architecture: x86_64
+# Base: Fedora Bootable Container (bootc)
+# Purpose: Minimal headless VM smoke testing, atomic updates, and rollback verification.
+#
+# REPRODUCIBILITY REQUIREMENT:
+# The floating tag below (:41) MUST be replaced with a pinned SHA-256 digest before
+# any M1 Beta image is published or promoted beyond local development.
+# Pinned form example:
+#   FROM quay.io/fedora/fedora-bootc@sha256:<digest>
+# Obtain current digest with:
+#   podman manifest inspect quay.io/fedora/fedora-bootc:41 | python3 -c "import sys,json; print(json.load(sys.stdin)['manifests'][0]['digest'])"
+# Record the resolved digest in project-state/CURRENT_STATE.md under "Base Image Pins".
+#
+# STATUS: Floating tag acceptable for local scaffolding only (Milestone 1 dev iteration).
+
+FROM quay.io/fedora/fedora-bootc:41
+
+# Standard OCI & bootc Image Annotations
+LABEL org.opencontainers.image.title="Arena OS Base" \
+      org.opencontainers.image.description="Minimal bootable container foundation for Arena OS" \
+      org.opencontainers.image.vendor="Arena OS Project" \
+      org.opencontainers.image.licenses="GPL-2.0-only" \
+      containers.bootc="1"
+
+# Environment configuration
+ENV container=oci \
+    LANG=C.UTF-8
+
+# Layer 1: Core System & Platform Utilities
+# Note: Keep package set minimal to enforce image size budgets (< 3.5 GB uncompressed)
+RUN dnf -y install --setopt=install_weak_deps=False \
+    kernel \
+    kernel-modules \
+    kernel-modules-extra \
+    dracut \
+    systemd \
+    systemd-udev \
+    NetworkManager \
+    iproute \
+    iputils \
+    nano \
+    sudo \
+    polkit \
+    curl \
+    git-core \
+    tar \
+    zstd \
+    procps-ng \
+    util-linux \
+    passwd \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf /var/cache/yum /tmp/* /var/tmp/*
+
+# Layer 2: Core Service Management
+# Enable fundamental systemd units required for automated headless VM networking
+RUN systemctl enable NetworkManager.service \
+    && systemctl enable systemd-resolved.service
+
+# Layer 3: Ensure read-only /usr state compliance
+# bootc mounts /usr as read-only at runtime automatically.
+# Ensure transient state directories are properly linked.
+RUN mkdir -p /var/log /var/tmp /var/home \
+    && chmod 1777 /var/tmp
+
+# Default target for minimal headless image
+CMD ["/sbin/init"]
