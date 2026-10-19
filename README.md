@@ -3,7 +3,7 @@
 > **Engineering Foundation & Architecture Repository**  
 > A dedicated, reproducible, low-latency operating system foundation engineered for professional and competitive PC gaming.
 
-[![Docs Validation](https://github.com/arena-os/arena-os/actions/workflows/validate-docs.yml/badge.svg)](docs/operations/release-process.md)
+[![Docs Validation](https://github.com/dipteshrpradhan/temp_OS/blob/main/img/download.jpg)](docs/operations/release-process.md)
 [![License: GPL-2.0 / MIT](https://img.shields.io/badge/License-GPL--2.0%20%2F%20MIT-blue.svg)](research/licensing-and-redistribution.md)
 [![Stage: Milestone 0 - Scaffolding](https://img.shields.io/badge/Stage-Milestone%200%20(Scaffolding)-orange.svg)](project-state/CURRENT_STATE.md)
 
