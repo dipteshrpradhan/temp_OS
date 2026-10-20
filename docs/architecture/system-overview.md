@@ -1,6 +1,6 @@
-# System Overview: Arena OS
+# System Overview: THELKA OS
 
-Arena OS is structured in strict hierarchical layers designed to enforce separation of concerns, ensure determinism, and maintain an immutable boundary between the core operating system and third-party gaming workloads.
+THELKA OS is structured in strict hierarchical layers designed to enforce separation of concerns, ensure determinism, and maintain an immutable boundary between the core operating system and third-party gaming workloads.
 
 ---
 
@@ -9,7 +9,7 @@ Arena OS is structured in strict hierarchical layers designed to enforce separat
 ```text
 +-----------------------------------------------------------------------+
 |  Layer 6: User Experience & Game Session                             |
-|  - Gamescope Session (Steam Deck / Arena UI)                          |
+|  - Gamescope Session (Steam Deck / THELKA UI)                         |
 |  - Secondary Desktop Session (KDE Plasma Wayland)                     |
 |  - Sandboxed Launchers & User Tools (Flatpak / Rootless Podman)       |
 +-----------------------------------------------------------------------+
@@ -86,6 +86,6 @@ Arena OS is structured in strict hierarchical layers designed to enforce separat
 - **Process Optimization (GameMode)**: Automatically adjusts thread nice priority, CPU affinity, and GPU power state when a game launches.
 
 ### Layer 6: User Experience & Session Management
-- **Gaming Mode (Default)**: Boots directly into a gamepad- and keyboard-friendly 10-foot session (Steam Big Picture or custom Arena launcher).
+- **Gaming Mode (Default)**: Boots directly into a gamepad- and keyboard-friendly 10-foot session (Steam Big Picture or custom THELKA launcher).
 - **Desktop Mode (Secondary)**: Fast switchable secondary KDE Plasma Wayland session for web browsing, streaming configuration (OBS), or game modding.
 - **User Applications**: Desktop utilities and third-party launchers run as sandboxed Flatpaks in user space.

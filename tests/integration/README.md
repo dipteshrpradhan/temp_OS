@@ -1,6 +1,6 @@
 # Integration Tests & VM Harnesses (`tests/integration/`)
 
-This directory contains automated integration tests and virtual machine smoke test scripts for Arena OS.
+This directory contains automated integration tests and virtual machine smoke test scripts for THELKA OS.
 
 ## Scope:
 - **VM Boot Smoke Test**: Automated QEMU runner script that boots a test `qcow2` image with OVMF UEFI firmware, monitors the serial console log for `systemd` reaching `graphical.target`, and executes a graceful shutdown.

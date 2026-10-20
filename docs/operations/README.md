@@ -1,6 +1,6 @@
 # Operations & Systems Engineering Documentation
 
-This directory provides operational procedures for building, recovering, rolling back, and releasing Arena OS images.
+This directory provides operational procedures for building, recovering, rolling back, and releasing THELKA OS images.
 
 ## Documents:
 - [`build-guide.md`](build-guide.md): Safe, non-destructive container image build pipeline using standard Containerfiles and OCI tooling.

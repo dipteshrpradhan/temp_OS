@@ -3,13 +3,13 @@
 - **Status**: Proposed (Awaiting human architectural sign-off)
 - **Date**: 2026-10-16
 - **Authors**: Senior Systems Architect & Engineering Planning Lead
-- **Deciders**: Arena OS Engineering Team
+- **Deciders**: THELKA OS Engineering Team
 
 ---
 
 ## 1. Context and Problem Statement
 
-The Arena OS engineering team seeks to build an appliance-grade, high-performance operating system for competitive and esports gaming. The team possesses solid computer science fundamentals, but limited practical experience in production operating system distribution engineering.
+The THELKA OS engineering team seeks to build an appliance-grade, high-performance operating system for competitive and esports gaming. The team possesses solid computer science fundamentals, but limited practical experience in production operating system distribution engineering.
 
 Building a production-ready OS requires solving:
 - Kernel driver enablement (AMD, Intel, NVIDIA).
@@ -75,7 +75,7 @@ We must select an initial platform foundation that maximizes learning and gaming
 
 ### Rationale:
 1. **Appliance Model for Gaming**: Gamers treat their operating system like a gaming console. They expect rock-solid stability. If an update causes a regression, `bootc rollback` or selecting the previous bootloader entry immediately restores a known-good state in under 60 seconds.
-2. **Containerized Build Workflow**: Developers and AI agents can build, test, and validate Arena OS images using ordinary `podman build` commands inside CI pipelines. No root access or physical disk partitioning is required during daily development.
+2. **Containerized Build Workflow**: Developers and AI agents can build, test, and validate THELKA OS images using ordinary `podman build` commands inside CI pipelines. No root access or physical disk partitioning is required during daily development.
 3. **Proven Architecture**: This architecture mirrors the battle-tested design of Valve's SteamOS 3 and Universal Blue's Bazzite, validating that Gamescope, Steam, Proton, and modern GPU drivers work harmoniously within an immutable containerized base.
 4. **Focus on Differentiating Value**: Rather than wasting thousands of hours debugging glibc dependencies, our team can focus directly on what matters to gamers: input latency reduction, Gamescope compositing, audio tuning, and user experience.
 

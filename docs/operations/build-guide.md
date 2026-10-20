@@ -1,4 +1,4 @@
-# Build Guide: Arena OS Image Construction
+# Build Guide: THELKA OS Image Construction
 
 > **Safety Notice**: This build workflow operates strictly inside unprivileged container sandboxes. It does **not** alter host partitions, flash devices, or modify the developer's workstation operating system.
 
@@ -6,16 +6,16 @@
 
 ## 1. Overview & Build Philosophy
 
-Arena OS embraces the **bootable container (`bootc`)** paradigm. Rather than using legacy disk image creation tools that require root privileges and loopback mounts, Arena OS is defined as a layered OCI container image.
+THELKA OS embraces the **bootable container (`bootc`)** paradigm. Rather than using legacy disk image creation tools that require root privileges and loopback mounts, THELKA OS is defined as a layered OCI container image.
 
 ```text
 [Upstream Fedora Atomic Base Image]
                │
                ▼ (Containerfile / Layering)
-[Arena Base: Kernel Tweaks + Gamescope + PipeWire + Mesa/NVIDIA Drivers]
+[THELKA Base: Kernel Tweaks + Gamescope + PipeWire + Mesa/NVIDIA Drivers]
                │
                ▼ (podman build)
-[Standard OCI Container Image (arena-os:latest)]
+[Standard OCI Container Image (thelka-os:latest)]
                │
                ├──> [Automated QEMU VM Testing]
                └──> [Pushed to OCI Container Registry]
@@ -25,7 +25,7 @@ Arena OS embraces the **bootable container (`bootc`)** paradigm. Rather than usi
 
 ## 2. Developer Environment Prerequisites
 
-Building Arena OS requires only standard container tools:
+Building THELKA OS requires only standard container tools:
 
 - **Linux Workstation / WSL2**:
   - `podman` 4.9+ (or `docker` 25.0+)
@@ -43,23 +43,23 @@ During early development (Milestones 0 and 1), image builds are executed using r
 
 ### Step 1: Clone and Validate Repository
 ```bash
-git clone https://github.com/arena-os/arena-os.git
-cd arena-os
+git clone https://github.com/thelka-os/thelka-os.git
+cd thelka-os
 python scripts/validate_docs.py
 ```
 
-### Step 2: Build the Arena OS Container Image
+### Step 2: Build the THELKA OS Container Image
 ```bash
 # Build the AMD edition container image safely
 podman build \
-  -t localhost/arena-os:latest-amd \
+  -t localhost/thelka-os:latest-amd \
   -f src/images/Containerfile.amd .
 ```
 
 ### Step 3: Inspect the Generated Image Layers
 ```bash
 # Verify image size, installed packages, and layer composition
-podman image inspect localhost/arena-os:latest-amd
+podman image inspect localhost/thelka-os:latest-amd
 ```
 
 ---
@@ -78,7 +78,7 @@ podman run \
   -v /var/lib/containers/storage:/var/lib/containers/storage \
   quay.io/centos-bootc/bootc-image-builder:latest \
   --type qcow2 \
-  localhost/arena-os:latest-amd
+  localhost/thelka-os:latest-amd
 ```
 
 *The resulting `build/qcow2/disk.qcow2` file is booted inside an isolated QEMU virtual machine for verification.*

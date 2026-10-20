@@ -1,6 +1,6 @@
 # Security Policy (SECURITY.md)
 
-Arena OS is designed for competitive gamers, esports athletes, and performance enthusiasts. Because gaming systems frequently run untrusted third-party code, community mods, and network-connected services, security is a foundational requirement, not an afterthought.
+THELKA OS is designed for competitive gamers, esports athletes, and performance enthusiasts. Because gaming systems frequently run untrusted third-party code, community mods, and network-connected services, security is a foundational requirement, not an afterthought.
 
 ---
 
@@ -32,7 +32,7 @@ During the initial development and pre-release phases, security patches are appl
    - In-tree and out-of-tree kernel modules (such as NVIDIA proprietary drivers) must be signed before loading.
 
 4. **Zero Telemetry by Default**:
-   - Arena OS collects no behavioral, keystroke, or gameplay telemetry.
+   - THELKA OS collects no behavioral, keystroke, or gameplay telemetry.
    - Crash reporting and performance diagnostic logging are strictly local and opt-in only.
 
 ---
@@ -43,7 +43,7 @@ We appreciate responsible disclosure of security issues.
 
 ### Reporting Process:
 1. **Do not create public GitHub issues for security vulnerabilities.**
-2. Send an email to the security coordinator (contact: `security@arena-os.internal` or via GitHub Private Vulnerability Reporting).
+2. Send an email to the security coordinator (contact: `security@thelka-os.internal` or via GitHub Private Vulnerability Reporting).
 3. Include:
    - Detailed description of the vulnerability and attack vector.
    - Affected components, configurations, and reproduction steps.

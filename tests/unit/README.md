@@ -1,6 +1,6 @@
 # Unit Tests (`tests/unit/`)
 
-This directory houses unit tests for Arena OS helper scripts, documentation validators, configuration generators, and utility libraries.
+This directory houses unit tests for THELKA OS helper scripts, documentation validators, configuration generators, and utility libraries.
 
 ## Execution:
 Unit tests run locally without privileges:

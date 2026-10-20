@@ -7,7 +7,7 @@
 
 ## 1. Primary Operating Directive
 
-Arena OS is an operating system engineering initiative. Errors in OS development can result in boot failures, security regressions, bricked testing hardware, or unrecoverable system states.
+THELKA OS is an operating system engineering initiative. Errors in OS development can result in boot failures, security regressions, bricked testing hardware, or unrecoverable system states.
 
 Therefore, every AI agent interacting with this codebase MUST prioritize:
 1. **Verifiable Correctness over Speed**: Do not guess file locations, API flags, kernel parameters, or library versions.

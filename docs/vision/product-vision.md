@@ -1,4 +1,4 @@
-# Product Vision: Arena OS
+# Product Vision: THELKA OS
 
 > **A specialized, reproducible, appliance-grade Linux operating system designed for competitive and esports gaming.**
 
@@ -17,7 +17,7 @@ Competitive PC gaming demands extreme consistency: sub-millisecond input respons
 
 ## 2. Target Audience
 
-Arena OS is engineered specifically for:
+THELKA OS is engineered specifically for:
 - **Esports Competitors & Ranked Players**: Gamers who value frame-pacing consistency, low click-to-photon latency, and zero background interruptions above office productivity features.
 - **Sim Racing & High-Refresh Enthusiasts**: Users running high-refresh displays (144Hz–540Hz) and multi-peripheral setups where timing jitter directly damages immersion and muscle memory.
 - **Esports Arenas, LAN Centers & Tournaments**: System administrators who require rapid, deterministic system deployment, instant rollback, and locked-down immutable workstations.
@@ -26,11 +26,11 @@ Arena OS is engineered specifically for:
 
 ## 3. Core Value Proposition
 
-Arena OS delivers value through four architectural pillars:
+THELKA OS delivers value through four architectural pillars:
 
 ```mermaid
 graph TD
-    A[Arena OS Core Value] --> B[Deterministic Latency]
+    A[THELKA OS Core Value] --> B[Deterministic Latency]
     A --> C[Atomic Reliability]
     A --> D[Appliance Simplicity]
     A --> E[Secure Isolation]
@@ -56,13 +56,13 @@ graph TD
 
 ## 4. Explicit Non-Goals
 
-To maintain engineering discipline and prevent feature creep, Arena OS explicitly defines what it is **not**:
+To maintain engineering discipline and prevent feature creep, THELKA OS explicitly defines what it is **not**:
 
 1. **NOT a General-Purpose Desktop or Workstation OS**:
-   - Arena OS will not bundle office productivity suites, print servers, enterprise directory services (Active Directory/LDAP), or virtualization hosts out-of-the-box.
+   - THELKA OS will not bundle office productivity suites, print servers, enterprise directory services (Active Directory/LDAP), or virtualization hosts out-of-the-box.
 2. **NOT a Kernel-Bypassing Anti-Cheat Rootkit**:
-   - Arena OS will **not** attempt to reverse-engineer or forge Windows NT kernel driver APIs to bypass Windows-exclusive Ring 0 anti-cheats (e.g. Riot Vanguard, Call of Duty Ricochet, EA Anti-Cheat). Such efforts trigger permanent player account bans and create immense security liabilities.
+   - THELKA OS will **not** attempt to reverse-engineer or forge Windows NT kernel driver APIs to bypass Windows-exclusive Ring 0 anti-cheats (e.g. Riot Vanguard, Call of Duty Ricochet, EA Anti-Cheat). Such efforts trigger permanent player account bans and create immense security liabilities.
 3. **NOT a Custom Kernel Playground**:
    - We will not maintain custom speculative kernel patches or proprietary out-of-tree schedulers without verifiable empirical benchmarks demonstrating statistically significant latency benefits.
 4. **NOT an Ad-Supported or Telemetry-Driven Platform**:
-   - Arena OS will never sell user analytics, track gameplay behavior, or inject sponsored third-party software.
+   - THELKA OS will never sell user analytics, track gameplay behavior, or inject sponsored third-party software.

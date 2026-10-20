@@ -1,6 +1,6 @@
-# Test Strategy & Quality Assurance Framework: Arena OS
+# Test Strategy & Quality Assurance Framework: THELKA OS
 
-Arena OS employs a multi-tiered test pyramid to guarantee system stability, prevent regression in frame pacing, and ensure that no untested changes reach physical machines.
+THELKA OS employs a multi-tiered test pyramid to guarantee system stability, prevent regression in frame pacing, and ensure that no untested changes reach physical machines.
 
 ---
 

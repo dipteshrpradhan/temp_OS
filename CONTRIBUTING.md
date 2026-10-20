@@ -1,12 +1,12 @@
-# Contributing to Arena OS
+# Contributing to THELKA OS
 
-Thank you for contributing to Arena OS! This document outlines our branching model, commit conventions, code review standards, and safety expectations.
+Thank you for contributing to THELKA OS! This document outlines our branching model, commit conventions, code review standards, and safety expectations.
 
 ---
 
 ## 1. Core Principles
 
-Arena OS is built on principles of **reproducibility, security, deterministic latency, and reversibility**. Every change must maintain these properties:
+THELKA OS is built on principles of **reproducibility, security, deterministic latency, and reversibility**. Every change must maintain these properties:
 - **No untested claims**: Performance tuning or configuration tweaks must include measurable benchmarks.
 - **Security-first**: Never disable security controls (e.g. SELinux, Secure Boot, sandboxing) to gain minor benchmark margins.
 - **Safe host separation**: Build workflows must run inside isolated containerized environments; host-level mutations are strictly prohibited.
@@ -73,7 +73,7 @@ Every pull request must:
 
 ## 5. Development Environment Setup
 
-Arena OS development relies on containerized tooling:
+THELKA OS development relies on containerized tooling:
 
 ### Requirements:
 - Git 2.30+

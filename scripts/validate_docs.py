@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-validate_docs.py - Arena OS Repository Scaffolding & Link Validator
+validate_docs.py - THELKA OS Repository Scaffolding & Link Validator
 Verifies that all required architecture documents, ADRs, policies, and
 scaffolding files exist, are non-empty, and contain valid relative links.
 Strictly non-destructive; runs in any standard Python 3.10+ environment.
@@ -191,7 +191,7 @@ def check_for_secrets(repo_root: Path) -> list[str]:
 def main() -> int:
     repo_root = get_repo_root()
     print("=" * 70)
-    print("Arena OS Engineering Repository Scaffolding & Link Validator")
+    print("THELKA OS Engineering Repository Scaffolding & Link Validator")
     print(f"Repository Root: {repo_root}")
     print("=" * 70)
 

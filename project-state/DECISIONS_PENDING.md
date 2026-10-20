@@ -1,4 +1,4 @@
-# Decisions Pending Human Approval: Arena OS
+# Decisions Pending Human Approval: THELKA OS
 
 The following architectural, technical, and product decisions require formal review and sign-off by the human engineering team before Phase 1 implementation begins.
 
@@ -12,7 +12,7 @@ The following architectural, technical, and product decisions require formal rev
 | **DEC-002** | **Upstream Base Ecosystem** | **Fedora Atomic / Universal Blue Base** | Arch Linux OSTree, Debian Read-Only root | High: Determines packaging & container tooling | Pending Human Review |
 | **DEC-003** | **Phase 1 Target Hardware Focus** | **Standard x86_64 Desktop Gaming PCs** | Handhelds (Steam Deck, ROG Ally), HTPCs | Medium: Determines display defaults & power tuning | Pending Human Review |
 | **DEC-004** | **Secondary Desktop Session** | **KDE Plasma (Wayland)** | GNOME (Wayland), Custom lightweight compositor | Low: User experience outside gaming session | Pending Human Review |
-| **DEC-005** | **Permanent Project Brand Name** | **Evaluate Post-M1 ("Arena OS" working title)** | N/A | Low: Branding does not block engineering | Pending Human Review |
+| **DEC-005** | **Permanent Project Brand Name** | **THELKA OS** | Arena OS (former working title) | Low: Resolved (officially renamed to THELKA OS) | Approved (2026-10-20) |
 
 ---
 

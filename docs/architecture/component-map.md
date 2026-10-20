@@ -1,6 +1,6 @@
-# Component Map & Boundaries: Arena OS
+# Component Map & Boundaries: THELKA OS
 
-This document maps the major subsystems of Arena OS, detailing inter-process communication (IPC), privilege boundaries, sandboxing models, and data flows.
+This document maps the major subsystems of THELKA OS, detailing inter-process communication (IPC), privilege boundaries, sandboxing models, and data flows.
 
 ---
 
@@ -9,7 +9,7 @@ This document maps the major subsystems of Arena OS, detailing inter-process com
 ```mermaid
 graph TD
     subgraph UserSpace_Unprivileged [Unprivileged User Space (UID 1000)]
-        Steam[Steam Client / Arena Launcher]
+        Steam[Steam Client / THELKA Launcher]
         Games[Games & Emulators via Proton/Wine]
         FlatpakApps[User Apps / Discord / OBS via Flatpak]
         MangoHud[MangoHud Performance Overlay]
@@ -58,7 +58,7 @@ graph TD
 
 ## 2. Privilege Boundaries & Security Domains
 
-Arena OS enforces strict privilege isolation:
+THELKA OS enforces strict privilege isolation:
 
 ### Domain 1: Untrusted Game Executables (User UID 1000)
 - **Execution Context**: Runs as normal user within isolated namespaces.

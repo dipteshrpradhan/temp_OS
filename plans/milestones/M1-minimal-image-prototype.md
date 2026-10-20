@@ -9,7 +9,7 @@
 
 ## 1. Objective
 
-Produce the first bootable Arena OS OCI container image using rootless container tooling, convert it non-destructively into a virtual machine disk image (`qcow2`), and verify a clean headless boot inside QEMU/KVM with atomic rollback support.
+Produce the first bootable THELKA OS OCI container image using rootless container tooling, convert it non-destructively into a virtual machine disk image (`qcow2`), and verify a clean headless boot inside QEMU/KVM with atomic rollback support.
 
 ---
 

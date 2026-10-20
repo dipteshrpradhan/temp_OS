@@ -1,6 +1,6 @@
-# Success Metrics: Arena OS
+# Success Metrics: THELKA OS
 
-All engineering milestones, performance claims, and system configurations in Arena OS must be validated against measurable, quantitative benchmarks.
+All engineering milestones, performance claims, and system configurations in THELKA OS must be validated against measurable, quantitative benchmarks.
 
 ---
 

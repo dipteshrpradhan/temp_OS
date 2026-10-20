@@ -1,4 +1,4 @@
-# Arena OS (Working Title)
+# THELKA OS
 
 > **Engineering Foundation & Architecture Repository**  
 > A dedicated, reproducible, low-latency operating system foundation engineered for professional and competitive PC gaming.
@@ -13,7 +13,7 @@
 
 Modern desktop operating systems carry extensive legacy overhead, inconsistent background scheduler jitter, non-deterministic update breakage, and unneeded telemetry services that compromise peak competitive gaming performance.
 
-**Arena OS** aims to establish an appliance-grade, immutable, gaming-first Linux platform engineered around three immutable pillars:
+**THELKA OS** aims to establish an appliance-grade, immutable, gaming-first Linux platform engineered around three immutable pillars:
 1. **Deterministic Latency & Frame Pacing**: Zero background service interference, optimized CPU topology scheduling (Intel Thread Director / AMD 3D V-Cache aware), and direct Wayland micro-compositing via Gamescope.
 2. **Atomic Reliability & Instant Rollback**: An immutable operating system image root (`bootc` / OSTree). System updates are atomic, verifiable, and can be rolled back with a single reboot if any regression occurs.
 3. **Reproducibility & Safety**: Built using standard OCI container images. Developers and AI agents can build and test images safely in virtual environments without modifying their host operating systems.
@@ -43,7 +43,7 @@ Modern desktop operating systems carry extensive legacy overhead, inconsistent b
 
 ## 3. Recommended Platform Direction
 
-Following our foundational analysis in [ADR 0001: Initial Platform Decision](docs/architecture/adr/0001-initial-platform.md), Arena OS proposes leveraging an **Image-Based Linux Ecosystem** based on **`bootc` / OSTree (Fedora Atomic / Universal Blue base)**:
+Following our foundational analysis in [ADR 0001: Initial Platform Decision](docs/architecture/adr/0001-initial-platform.md), THELKA OS proposes leveraging an **Image-Based Linux Ecosystem** based on **`bootc` / OSTree (Fedora Atomic / Universal Blue base)**:
 - **Immutable Root (`/usr`)**: Guards against file corruption and runtime drift.
 - **Atomic A/B Rollback**: Updates either succeed completely or do not apply; instant fallback to previous deployment.
 - **Container-Native Build Pipeline**: Built via standard `Containerfile` / OCI tooling without root host access.

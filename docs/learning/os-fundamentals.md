@@ -6,7 +6,7 @@
 
 ## 1. Foundational Prerequisites
 
-To contribute effectively to Arena OS, team members should be comfortable with:
+To contribute effectively to THELKA OS, team members should be comfortable with:
 - **Core Languages**: Basic C (for kernel interfaces, Wayland protocols, and system libraries) and Bash/Python (for automation and testing). Rust knowledge is an asset for future custom services.
 - **Linux Command Line & System Concepts**: Process lifecycles (PID 1, signals, exit codes), POSIX file permissions, environment variables, and filesystem hierarchies (`/usr`, `/etc`, `/var`, `/proc`, `/sys`, `/dev`).
 - **Container Technology**: Concepts of container images, OCI layers, namespaces, and cgroups.
@@ -41,7 +41,7 @@ Understand how a machine transitions from cold firmware power-on to an interacti
 ---
 
 ### Stage 2: Storage, Filesystems, & Immutability
-Understand how Arena OS achieves atomic updates and rollbacks without traditional package drift.
+Understand how THELKA OS achieves atomic updates and rollbacks without traditional package drift.
 
 #### Key Concepts:
 1. **OSTree ("Git for Operating Systems")**: Content-addressed object store holding operating system commits. Hardlinks link immutable deployment trees to `/usr`.

@@ -1,4 +1,4 @@
-## Pull Request: Arena OS
+## Pull Request: THELKA OS
 
 ### 1. Associated Task or Issue
 - Task ID: `TASK-XXX` or Issue: `#YYY`
