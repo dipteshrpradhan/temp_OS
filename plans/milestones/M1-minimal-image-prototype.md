@@ -17,7 +17,7 @@ Produce the first bootable Arena OS OCI container image using rootless container
 
 - [x] `src/images/Containerfile.base`: Minimal Fedora Atomic / `bootc` container recipe.
 - [x] Automated headless VM runner script in `tests/integration/vm-boot-test.sh`.
-- [ ] Automated CI workflow in `.github/workflows/build-container-test.yml` building and linting the image.
+- [x] Automated CI workflow in `.github/workflows/build-container-test.yml` building and linting the image.
 - [ ] Verified systemd boot log showing clean transition to `multi-user.target`.
 - [ ] End-to-end atomic rollback test in VM using `bootc rollback`.
 

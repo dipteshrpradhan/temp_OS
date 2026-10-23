@@ -1,6 +1,6 @@
 # ADR 0004: Kernel Policy
 
-- **Status**: Proposed (Awaiting sign-off before M1 image publication)
+- **Status**: Accepted (2026-10-23)
 - **Date**: 2026-10-18
 - **Authors**: Systems & Performance Engineering Lead
 - **Deciders**: Arena OS Engineering Team

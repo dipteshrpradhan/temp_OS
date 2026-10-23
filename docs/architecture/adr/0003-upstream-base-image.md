@@ -1,6 +1,6 @@
 # ADR 0003: Upstream Base Image Selection
 
-- **Status**: Proposed (Awaiting sign-off before M1 image publication)
+- **Status**: Accepted (2026-10-23)
 - **Date**: 2026-10-18
 - **Authors**: Platform Engineering Lead
 - **Deciders**: Arena OS Engineering Team

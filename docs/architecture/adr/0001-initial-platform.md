@@ -16,9 +16,9 @@ and open questions.
 
 | Sub-ADR | Topic | Status |
 |---|---|---|
-| [ADR 0002](0002-update-mechanism.md) | OS update mechanism (bootc vs rpm-ostree vs traditional) | Proposed |
-| [ADR 0003](0003-upstream-base-image.md) | Upstream base image choice (Fedora vs Bazzite vs other) | Proposed |
-| [ADR 0004](0004-kernel-policy.md) | Kernel policy (stock Fedora kernel vs custom builds) | Proposed |
+| [ADR 0002](0002-update-mechanism.md) | OS update mechanism (bootc vs rpm-ostree vs traditional) | Accepted (2026-10-23) |
+| [ADR 0003](0003-upstream-base-image.md) | Upstream base image choice (Fedora vs Bazzite vs other) | Accepted (2026-10-23) |
+| [ADR 0004](0004-kernel-policy.md) | Kernel policy (stock Fedora kernel vs custom builds) | Accepted (2026-10-23) |
 
 ---
 
@@ -39,7 +39,7 @@ See [`research/foundational-os-comparison.md`](../../../research/foundational-os
 the nine-dimension comparison that supports this direction.
 
 > [!IMPORTANT]
-> ADR 0002, ADR 0003, and ADR 0004 are in **Proposed** status.  
+> ADR 0002, ADR 0003, and ADR 0004 are in **Accepted** status (approved 2026-10-23).  
 > No Milestone 1 container images should be published or promoted to Beta until all
 > three are **Accepted** and recorded in [`project-state/DECISIONS_PENDING.md`](../../../project-state/DECISIONS_PENDING.md).
 

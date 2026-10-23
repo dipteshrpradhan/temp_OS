@@ -73,6 +73,7 @@ REQUIRED_FILES = [
     "plans/task-breakdowns/TASK-TEMPLATE.md",
     "plans/task-breakdowns/TASK-010-minimal-container-recipe.md",
     "plans/task-breakdowns/TASK-011-vm-smoke-test-runner.md",
+    "plans/task-breakdowns/TASK-012-ci-container-build-workflow.md",
 
     # research/
     "research/README.md",
@@ -105,6 +106,7 @@ REQUIRED_FILES = [
     ".github/ISSUE_TEMPLATE/feature_request.md",
     ".github/ISSUE_TEMPLATE/research_task.md",
     ".github/workflows/validate-docs.yml",
+    ".github/workflows/build-container-test.yml",
 ]
 
 SECRET_PATTERNS = [
