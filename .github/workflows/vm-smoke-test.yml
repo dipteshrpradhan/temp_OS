@@ -66,7 +66,7 @@ jobs:
       - name: Convert Container to Bootable QCOW2 Disk (bootc-image-builder)
         run: |
           echo "=== Generating QCOW2 Disk Image with bootc-image-builder ==="
-          mkdir -p build
+          mkdir -p build && mkdir -p build/qcow2
           sudo podman run \
             --rm \
             --privileged \
