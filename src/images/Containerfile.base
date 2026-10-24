@@ -11,13 +11,6 @@
 # Obtain current digest with:
 #   podman manifest inspect quay.io/fedora/fedora-bootc:44 | python3 -c "import sys,json; print(json.load(sys.stdin)['manifests'][0]['digest'])"
 # Record the resolved digest in project-state/CURRENT_STATE.md under "Base Image Pins".
-# The floating tag below (:41) MUST be replaced with a pinned SHA-256 digest before
-# any M1 Beta image is published or promoted beyond local development.
-# Pinned form example:
-#   FROM quay.io/fedora/fedora-bootc@sha256:<digest>
-# Obtain current digest with:
-#   podman manifest inspect quay.io/fedora/fedora-bootc:41 | python3 -c "import sys,json; print(json.load(sys.stdin)['manifests'][0]['digest'])"
-# Record the resolved digest in project-state/CURRENT_STATE.md under "Base Image Pins".
 #
 # STATUS: Floating tag acceptable for local scaffolding only (Milestone 1 dev iteration).
 

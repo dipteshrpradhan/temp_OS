@@ -45,7 +45,7 @@
 1. **Sub-ADR Approvals**:
    - [ADR 0001](../docs/architecture/adr/0001-initial-platform.md), [ADR 0002](../docs/architecture/adr/0002-update-mechanism.md), [ADR 0003](../docs/architecture/adr/0003-upstream-base-image.md), [ADR 0004](../docs/architecture/adr/0004-kernel-policy.md) are **Approved** (DEC-001 through DEC-004 in [`DECISIONS_PENDING.md`](DECISIONS_PENDING.md)). Blockers resolved.
 2. **Digest Pinning Requirement**:
-   - `src/images/Containerfile.base` currently references floating tag `:41`. Must be pinned to SHA-256 digest prior to M1 Beta promotion (Target: TASK-013).
+   - `src/images/Containerfile.base` currently references floating tag `:44`. Must be pinned to SHA-256 digest prior to M1 Beta promotion (Target: TASK-013).
 3. **Environment Requirement for Disk Conversion**:
    - `bootc-image-builder` requires `--privileged` container execution to create loop devices and partition tables. Must be run on a dedicated Linux CI runner or isolated VM, not on developer host machines.
 
