@@ -52,7 +52,7 @@ Steam bootstrap, controller firmware. More work; full control.
 
 ## 3. Decision
 
-**Recommended: Option A (`fedora-bootc:41`) for Milestone 1, with Option C (Bazzite)
+**Recommended: Option A (`fedora-bootc:44`) for Milestone 1, with Option C (Bazzite)
 evaluated as a possible shortcut for Milestone 2 if team capacity is insufficient.**
 
 Rationale:

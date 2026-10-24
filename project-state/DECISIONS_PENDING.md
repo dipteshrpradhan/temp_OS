@@ -10,7 +10,7 @@ The following architectural, technical, and product decisions require formal rev
 |---|---|---|---|---|---|
 | **DEC-001** | **Platform Direction (ADR 0001)** | **Image-Based (`bootc` / OSTree)** | Custom Distro (Arch/Debian), LFS, OS from scratch | Foundational / Critical | **Approved (2026-10-18)** |
 | **DEC-002** | **Update Mechanism (ADR 0002)** | **`bootc` (Bootable Containers)** | `rpm-ostree` layered packages | High: OS distribution & update primitive | **Approved (2026-10-23)** |
-| **DEC-003** | **Upstream Base Image (ADR 0003)** | **Fedora Bootc (`quay.io/fedora/fedora-bootc:41`)** | Universal Blue / Bazzite base | High: Dictates gaming layer maintenance burden | **Approved (2026-10-23)** |
+| **DEC-003** | **Upstream Base Image (ADR 0003)** | **Fedora Bootc (`quay.io/fedora/fedora-bootc:44`)** | Universal Blue / Bazzite base | High: Dictates gaming layer maintenance burden | **Approved (2026-10-23)** |
 | **DEC-004** | **Kernel Policy (ADR 0004)** | **Stock Fedora Kernel + Parameter Presets** | CachyOS / Bore patch set, Custom kernel fork | High: Maintenance vs scheduler optimization | **Approved (2026-10-23)** |
 | **DEC-005** | **Phase 1 Target Hardware Focus** | **Standard x86_64 Desktop Gaming PCs** | Handhelds (Steam Deck, ROG Ally), HTPCs | Medium: Determines display defaults & power tuning | **Approved (2026-10-18)** |
 | **DEC-006** | **Secondary Desktop Session** | **KDE Plasma (Wayland)** | GNOME (Wayland), Custom lightweight compositor | Low: User experience outside gaming session | Pending Human Review |
