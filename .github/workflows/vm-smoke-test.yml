@@ -70,11 +70,13 @@ jobs:
           # OVMF firmware check (used later by the QEMU test)
           # ---------------------------------------------------------------
           echo "=== Installed OVMF Firmware Files ==="
-          dpkg -L ovmf | grep -E '\.fd$' || true
+          dpkg -L ovmf | grep -E '\\.fd$' || true
+
       - name: Build Arena OS Base Container Image
         run: |
           echo "=== Building OCI Container Image ==="
           sudo podman build \
+            --storage-driver overlay \
             --tag localhost/arena-os:test-base \
             --file src/images/Containerfile.base .
 
