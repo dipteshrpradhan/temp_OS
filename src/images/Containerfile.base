@@ -3,18 +3,14 @@
 # Base: Fedora Bootable Container (bootc)
 # Purpose: Minimal headless VM smoke testing, atomic updates, and rollback verification.
 #
-# REPRODUCIBILITY REQUIREMENT:
-# The floating tag below (:44) MUST be replaced with a pinned SHA-256 digest before
-# any M1 Beta image is published or promoted beyond local development.
-# Pinned form example:
-#   FROM quay.io/fedora/fedora-bootc@sha256:<digest>
-# Obtain current digest with:
-#   podman manifest inspect quay.io/fedora/fedora-bootc:44 | python3 -c "import sys,json; print(json.load(sys.stdin)['manifests'][0]['digest'])"
-# Record the resolved digest in project-state/CURRENT_STATE.md under "Base Image Pins".
-#
-# STATUS: Floating tag acceptable for local scaffolding only (Milestone 1 dev iteration).
+# REPRODUCIBILITY STATUS: PINNED
+# Base image is pinned to immutable SHA-256 manifest index digest for Fedora 44 bootc.
+# Upstream Reference: quay.io/fedora/fedora-bootc:44
+# Manifest Index Digest: sha256:1a17d180491130098b6881300ff3bbe74d37cc40968af4fbf3d5945a9779bb73
+# AMD64 Manifest Digest: sha256:b54dcd5e53400887d3a9171fe8e67ec038374112ac5d8155878d08dba0253b49
+# Resolved Date: 2026-10-24
 
-FROM quay.io/fedora/fedora-bootc:44
+FROM quay.io/fedora/fedora-bootc@sha256:1a17d180491130098b6881300ff3bbe74d37cc40968af4fbf3d5945a9779bb73
 
 # Standard OCI & bootc Image Annotations
 LABEL org.opencontainers.image.title="Arena OS Base" \

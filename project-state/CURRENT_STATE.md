@@ -1,6 +1,6 @@
 # Project State: Ground Truth (CURRENT_STATE.md)
 
-> **Last Updated**: 2026-10-23  
+> **Last Updated**: 2026-10-24  
 > **Status**: Verified Active  
 > **Current Milestone**: Milestone 1 — Minimal Container Image Prototype  
 > **Concurrency Lock**: Single Active Agent (Antigravity) | No concurrent file modifications permitted without explicit handoff.
@@ -37,6 +37,7 @@
 | **TASK-010** | Platform | Scaffold minimal safe base Containerfile recipe with digest pinning guidance | `src/images/Containerfile.base`; `plans/task-breakdowns/TASK-010-minimal-container-recipe.md` | Google Antigravity | 2026-10-18 |
 | **TASK-011** | QA / Testing | Headless QEMU/KVM VM smoke-test runner script with snapshot isolation | `tests/integration/vm-boot-test.sh`; `tests/unit/test_validate_docs.py` | Google Antigravity | 2026-10-18 |
 | **TASK-012** | Platform / CI | Author CI container build & lint workflow with Hadolint and size budgets | `.github/workflows/build-container-test.yml`; `plans/task-breakdowns/TASK-012-ci-container-build-workflow.md` | Google Antigravity | 2026-10-23 |
+| **TASK-013** | Platform | Resolve and pin Fedora 44 bootc base image SHA-256 digest | src/images/Containerfile.base pinned to sha256:1a17d180... | Google Antigravity | 2026-10-24 |
 
 ---
 
@@ -45,7 +46,7 @@
 1. **Sub-ADR Approvals**:
    - [ADR 0001](../docs/architecture/adr/0001-initial-platform.md), [ADR 0002](../docs/architecture/adr/0002-update-mechanism.md), [ADR 0003](../docs/architecture/adr/0003-upstream-base-image.md), [ADR 0004](../docs/architecture/adr/0004-kernel-policy.md) are **Approved** (DEC-001 through DEC-004 in [`DECISIONS_PENDING.md`](DECISIONS_PENDING.md)). Blockers resolved.
 2. **Digest Pinning Requirement**:
-   - `src/images/Containerfile.base` currently references floating tag `:44`. Must be pinned to SHA-256 digest prior to M1 Beta promotion (Target: TASK-013).
+   - Resolved. src/images/Containerfile.base pinned to immutable manifest index digest sha256:1a17d180491130098b6881300ff3bbe74d37cc40968af4fbf3d5945a9779bb73 (TASK-013 completed).
 3. **Environment Requirement for Disk Conversion**:
    - `bootc-image-builder` requires `--privileged` container execution to create loop devices and partition tables. Must be run on a dedicated Linux CI runner or isolated VM, not on developer host machines.
 
@@ -53,8 +54,7 @@
 
 ## 4. Reconciled Next Actionable Tasks (Milestone 1 Sequence)
 
-1. **TASK-013**: Resolve and pin the upstream Fedora base image SHA-256 digest in `src/images/Containerfile.base`.
-2. **TASK-014**: Execute headless QEMU VM smoke test with `tests/integration/vm-boot-test.sh` on Linux runner and record first verified systemd boot evidence log.
-3. **TASK-015**: Demonstrate and record verifiable `bootc rollback` evidence in test VM environment.
-4. **TASK-016 (Milestone 2 Transition)**: Scaffold Gamescope Wayland session systemd user unit definitions in `src/session/`.
-5. **TASK-017 (Milestone 2 Transition)**: Configure low-latency PipeWire quantum presets and GameMode configuration in `src/tuning/`.
+1. **TASK-014**: Execute headless QEMU VM smoke test with `tests/integration/vm-boot-test.sh` on Linux runner and record first verified systemd boot evidence log.
+2. **TASK-015**: Demonstrate and record verifiable `bootc rollback` evidence in test VM environment.
+3. **TASK-016 (Milestone 2 Transition)**: Scaffold Gamescope Wayland session systemd user unit definitions in `src/session/`.
+4. **TASK-017 (Milestone 2 Transition)**: Configure low-latency PipeWire quantum presets and GameMode configuration in `src/tuning/`.
