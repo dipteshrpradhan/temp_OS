@@ -16,11 +16,19 @@ jobs:
   vm-smoke-test:
     name: Build Disk & Verify Headless VM Boot
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+
+      - name: Free Runner Disk Space
+        run: |
+          echo "=== Initial Disk Space ==="
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost || true
+          echo "=== Disk Space After Cleanup ==="
+          df -h /
 
       - name: Configure KVM Virtualization Acceleration
         run: |
@@ -31,10 +39,22 @@ jobs:
             echo "KVM device not found. Test will use software emulation (TCG)."
           fi
 
-      - name: Install QEMU & UEFI OVMF Firmware
+      - name: Configure Podman Storage & Install QEMU/OVMF
         run: |
           sudo apt-get update
           sudo apt-get install -y qemu-system-x86 ovmf podman
+
+          # Configure host Podman to explicitly use overlay driver
+          sudo mkdir -p /etc/containers
+          cat << 'EOF' | sudo tee /etc/containers/storage.conf
+          [storage]
+          driver = "overlay"
+          runroot = "/run/containers/storage"
+          graphroot = "/var/lib/containers/storage"
+          EOF
+
+          echo "=== Installed OVMF Firmware Files ==="
+          dpkg -L ovmf | grep -E '\.fd$' || true
 
       - name: Build Arena OS Base Container Image
         run: |
@@ -50,6 +70,8 @@ jobs:
           sudo podman run \
             --rm \
             --privileged \
+            --pull=newer \
+            --security-opt label=type:unconfined_t \
             -v ./build:/output \
             -v /var/lib/containers/storage:/var/lib/containers/storage \
             quay.io/centos-bootc/bootc-image-builder:latest \
@@ -58,7 +80,9 @@ jobs:
             localhost/arena-os:test-base
 
           sudo chown -R "$USER:$USER" build/
-          ls -lh build/qcow2/
+          echo "=== Generated Artifacts ==="
+          ls -la build/
+          ls -la build/qcow2/ || true
 
       - name: Run Headless QEMU VM Smoke Test
         run: |

@@ -30,7 +30,8 @@ echo "======================================================================"
 
 # 1. Validation & Pre-flight Checks
 mkdir -p "${ARTIFACT_DIR}"
-rm -f "${LOG_FILE}" "${PID_FILE}"
+touch "${LOG_FILE}"
+rm -f "${PID_FILE}"
 
 if [[ ! -f "${IMAGE_PATH}" ]]; then
     echo "ERROR: Target disk image not found at '${IMAGE_PATH}'"
@@ -44,19 +45,28 @@ if ! command -v qemu-system-x86_64 &>/dev/null; then
     exit 1
 fi
 
-# Locate OVMF UEFI firmware
+# Locate OVMF UEFI firmware code
 OVMF_CODE=""
 for path in \
+    "/usr/share/OVMF/OVMF_CODE_4M.fd" \
     "/usr/share/OVMF/OVMF_CODE.fd" \
-    "/usr/share/edk2/ovmf/OVMF_CODE.fd" \
+    "/usr/share/OVMF/OVMF_CODE_4M.secboot.fd" \
+    "/usr/share/OVMF/OVMF_CODE.secboot.fd" \
     "/usr/share/edk2/ovmf/OVMF_CODE_4M.fd" \
+    "/usr/share/edk2/ovmf/OVMF_CODE.fd" \
     "/usr/share/qemu/OVMF.fd" \
-    "/usr/share/OVMF/OVMF_CODE.secboot.fd"; do
+    "/usr/share/OVMF/OVMF_4M.fd" \
+    "/usr/share/ovmf/OVMF.fd"; do
     if [[ -f "${path}" ]]; then
         OVMF_CODE="${path}"
         break
     fi
 done
+
+# Dynamic fallback if not matched by standard table
+if [[ -z "${OVMF_CODE}" ]]; then
+    OVMF_CODE="$(find /usr/share/OVMF /usr/share/edk2 /usr/share/qemu /usr/share/ovmf -name "*OVMF_CODE*.fd" -o -name "OVMF*.fd" 2>/dev/null | head -n 1 || true)"
+fi
 
 if [[ -z "${OVMF_CODE}" ]]; then
     echo "ERROR: OVMF UEFI firmware file not found."
@@ -64,7 +74,32 @@ if [[ -z "${OVMF_CODE}" ]]; then
     exit 1
 fi
 
-echo "Found UEFI Firmware: ${OVMF_CODE}"
+echo "Found UEFI Firmware Code: ${OVMF_CODE}"
+
+# Locate matching OVMF VARS template if available
+OVMF_VARS=""
+for vpath in \
+    "/usr/share/OVMF/OVMF_VARS_4M.fd" \
+    "/usr/share/OVMF/OVMF_VARS.fd" \
+    "/usr/share/edk2/ovmf/OVMF_VARS_4M.fd" \
+    "/usr/share/edk2/ovmf/OVMF_VARS.fd" \
+    "/usr/share/qemu/OVMF_VARS.fd"; do
+    if [[ -f "${vpath}" ]]; then
+        OVMF_VARS="${vpath}"
+        break
+    fi
+done
+
+if [[ -z "${OVMF_VARS}" ]]; then
+    OVMF_VARS="$(find /usr/share/OVMF /usr/share/edk2 /usr/share/qemu /usr/share/ovmf -name "*OVMF_VARS*.fd" 2>/dev/null | head -n 1 || true)"
+fi
+
+VARS_FLAG=""
+if [[ -n "${OVMF_VARS}" && -f "${OVMF_VARS}" ]]; then
+    echo "Found UEFI Vars Template: ${OVMF_VARS}"
+    cp "${OVMF_VARS}" "${ARTIFACT_DIR}/ovmf-vars.fd"
+    VARS_FLAG="-drive if=pflash,format=raw,file=${ARTIFACT_DIR}/ovmf-vars.fd"
+fi
 
 # Acceleration determination (KVM vs TCG)
 ACCEL_FLAG="-accel kvm"
@@ -83,6 +118,7 @@ qemu-system-x86_64 \
     -m "${MEMORY_MB}" \
     -smp "${CPUS}" \
     -drive if=pflash,format=raw,readonly=on,file="${OVMF_CODE}" \
+    ${VARS_FLAG} \
     -drive file="${IMAGE_PATH}",if=virtio,format=qcow2,snapshot=on \
     -net nic,model=virtio \
     -net user \
@@ -140,8 +176,8 @@ done
 if [[ ${STATUS} -ne 0 && ${ELAPSED} -ge ${TIMEOUT_SECS} ]]; then
     echo "ERROR: Boot timed out after ${TIMEOUT_SECS} seconds without reaching target milestone."
     if [[ -f "${LOG_FILE}" ]]; then
-        echo "--- Last 25 lines of serial log ---"
-        tail -n 25 "${LOG_FILE}"
+        echo "--- Last 50 lines of serial log ---"
+        tail -n 50 "${LOG_FILE}" || true
         echo "-----------------------------------"
     fi
 fi
@@ -159,5 +195,10 @@ else
     echo "======================================================================"
     echo "VM SMOKE TEST FAILED: See logs in ${LOG_FILE}"
     echo "======================================================================"
+    if [[ -f "${LOG_FILE}" ]]; then
+        echo "--- Full Serial Log Output ---"
+        cat "${LOG_FILE}" || true
+        echo "------------------------------"
+    fi
     exit 1
 fi
