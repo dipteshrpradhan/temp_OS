@@ -43,6 +43,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y qemu-system-x86 ovmf podman
+
           # ------------------------------------------------------------------
           # Ensure Podman uses the overlay driver (required for the CI runner)
           # ------------------------------------------------------------------
@@ -53,10 +54,18 @@ jobs:
           runroot = "/run/containers/storage"
           graphroot = "/var/lib/containers/storage"
           EOF
-          # Reset podman so it reads the new config
+
+          # ---------------------------------------------------------------
+          # Important: remove any existing storage DB that may have been
+          # created with a different driver. This guarantees a clean start.
+          # ---------------------------------------------------------------
+          sudo rm -rf /var/lib/containers/storage/*
+
+          # Reset podman so it reads the new config and re‑creates the DB
           sudo podman system reset -f
           echo "Podman storage reset – driver should now be overlay"
           sudo podman info --format '{{.Store.GraphDriverName}}'
+
           # ---------------------------------------------------------------
           # OVMF firmware check (used later by the QEMU test)
           # ---------------------------------------------------------------
