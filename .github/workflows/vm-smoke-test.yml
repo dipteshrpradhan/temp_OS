@@ -70,8 +70,8 @@ jobs:
           sudo podman run \
             --rm \
             --privileged \
-            -v "$PWD/build:/output" \
-            -v /var/lib/containers/storage:/var/lib/containers/storage \
+            -v "${{ github.workspace }}/build:/output" \
+
             quay.io/centos-bootc/bootc-image-builder:latest \
             --type qcow2 \
             --local \
