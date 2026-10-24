@@ -1,0 +1,73 @@
+name: Tier 3 Headless QEMU VM Smoke Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, demo ]
+    paths:
+      - 'src/images/**'
+      - 'tests/integration/**'
+      - '.github/workflows/vm-smoke-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  vm-smoke-test:
+    name: Build Disk & Verify Headless VM Boot
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure KVM Virtualization Acceleration
+        run: |
+          if [ -e /dev/kvm ]; then
+            echo "KVM acceleration device detected."
+            sudo chmod 666 /dev/kvm
+          else
+            echo "KVM device not found. Test will use software emulation (TCG)."
+          fi
+
+      - name: Install QEMU & UEFI OVMF Firmware
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 ovmf podman
+
+      - name: Build Arena OS Base Container Image
+        run: |
+          echo "=== Building OCI Container Image ==="
+          sudo podman build \
+            --tag localhost/arena-os:test-base \
+            --file src/images/Containerfile.base .
+
+      - name: Convert Container to Bootable QCOW2 Disk (bootc-image-builder)
+        run: |
+          echo "=== Generating QCOW2 Disk Image with bootc-image-builder ==="
+          mkdir -p build
+          sudo podman run \
+            --rm \
+            --privileged \
+            -v ./build:/output \
+            -v /var/lib/containers/storage:/var/lib/containers/storage \
+            quay.io/centos-bootc/bootc-image-builder:latest \
+            --type qcow2 \
+            --local \
+            localhost/arena-os:test-base
+
+          sudo chown -R "$USER:$USER" build/
+          ls -lh build/qcow2/
+
+      - name: Run Headless QEMU VM Smoke Test
+        run: |
+          echo "=== Executing Tier 3 VM Smoke Test ==="
+          TIMEOUT_SECS=300 bash tests/integration/vm-boot-test.sh build/qcow2/disk.qcow2
+
+      - name: Upload VM Serial Console Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vm-smoke-test-serial-log
+          path: tmp/test-artifacts/

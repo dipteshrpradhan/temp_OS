@@ -38,6 +38,7 @@
 | **TASK-011** | QA / Testing | Headless QEMU/KVM VM smoke-test runner script with snapshot isolation | `tests/integration/vm-boot-test.sh`; `tests/unit/test_validate_docs.py` | Google Antigravity | 2026-10-18 |
 | **TASK-012** | Platform / CI | Author CI container build & lint workflow with Hadolint and size budgets | `.github/workflows/build-container-test.yml`; `plans/task-breakdowns/TASK-012-ci-container-build-workflow.md` | Google Antigravity | 2026-10-23 |
 | **TASK-013** | Platform | Resolve and pin Fedora 44 bootc base image SHA-256 digest | src/images/Containerfile.base pinned to sha256:1a17d180... | Google Antigravity | 2026-10-24 |
+| **TASK-014** | QA / CI | Author Tier 3 headless QEMU VM smoke-test CI workflow | .github/workflows/vm-smoke-test.yml; plans/task-breakdowns/TASK-014-vm-smoke-test-workflow.md | Google Antigravity | 2026-10-24 |
 
 ---
 
