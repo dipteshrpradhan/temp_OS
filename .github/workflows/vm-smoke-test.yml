@@ -71,11 +71,11 @@ jobs:
         run: |
           echo "=== Building OCI Container Image ==="
           sudo podman build \
-            --storage-driver overlay \
             --tag localhost/arena-os:test-base \
             --file src/images/Containerfile.base .
 
       - name: Diagnose right before builder (read-only)
+        if: always()
         run: |
           cat /etc/os-release | head -n 4
           podman --version
@@ -115,7 +115,7 @@ jobs:
           echo "=== Free space after QCOW2 conversion ==="
           df -h
           echo "=== Contents of build/ directory ==="
-          ls -la build/
+          ls -la build/ || true
       - name: Run Headless QEMU VM Smoke Test
         run: |
           echo "=== Executing Tier 3 VM Smoke Test ==="
