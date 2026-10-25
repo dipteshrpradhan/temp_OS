@@ -17,6 +17,7 @@ CPUS="${CPUS:-2}"
 ARTIFACT_DIR="${ARTIFACT_DIR:-tmp/test-artifacts}"
 LOG_FILE="${ARTIFACT_DIR}/vm-serial.log"
 PID_FILE="${ARTIFACT_DIR}/qemu.pid"
+CLEAN_LOG="${ARTIFACT_DIR}/vm-serial.clean.log"
 
 # Success and Failure Patterns
 SUCCESS_PATTERN="Reached target multi-user\.target"
@@ -30,8 +31,8 @@ echo "======================================================================"
 
 # 1. Validation & Pre-flight Checks
 mkdir -p "${ARTIFACT_DIR}"
-touch "${LOG_FILE}"
-rm -f "${PID_FILE}"
+: > "${LOG_FILE}"
+rm -f "${CLEAN_LOG}" "${PID_FILE}"
 
 if [[ ! -f "${IMAGE_PATH}" ]]; then
     echo "ERROR: Target disk image not found at '${IMAGE_PATH}'"
@@ -152,18 +153,21 @@ while [[ ${ELAPSED} -lt ${TIMEOUT_SECS} ]]; do
     fi
 
     if [[ -f "${LOG_FILE}" ]]; then
+        # Strip terminal color codes so the patterns can match
+        LC_ALL=C sed -E 's/\x1b\[[0-9;?]*[A-Za-z]//g; s/\r//g' "${LOG_FILE}" > "${CLEAN_LOG}" || true
+
         # Check for kernel panic
-        if grep -E "${PANIC_PATTERN}" "${LOG_FILE}" &>/dev/null; then
+        if grep -aE "${PANIC_PATTERN}" "${CLEAN_LOG}" &>/dev/null; then
             echo "FAILED: Kernel panic detected in serial log!"
-            grep -E -A 10 "${PANIC_PATTERN}" "${LOG_FILE}" || true
+            grep -aE -A 10 "${PANIC_PATTERN}" "${CLEAN_LOG}" || true
             STATUS=1
             break
         fi
 
         # Check for clean boot milestone
-        if grep -E "${SUCCESS_PATTERN}" "${LOG_FILE}" &>/dev/null; then
+        if grep -aE "${SUCCESS_PATTERN}" "${CLEAN_LOG}" &>/dev/null; then
             echo "SUCCESS: Boot milestone reached in ${ELAPSED} seconds!"
-            grep -E "${SUCCESS_PATTERN}" "${LOG_FILE}" | head -n 3
+            grep -aE "${SUCCESS_PATTERN}" "${CLEAN_LOG}" | head -n 3 || true
             STATUS=0
             break
         fi
@@ -195,9 +199,9 @@ else
     echo "======================================================================"
     echo "VM SMOKE TEST FAILED: See logs in ${LOG_FILE}"
     echo "======================================================================"
-    if [[ -f "${LOG_FILE}" ]]; then
+    if [[ -f "${CLEAN_LOG}" ]]; then
         echo "--- Full Serial Log Output ---"
-        cat "${LOG_FILE}" || true
+        cat "${CLEAN_LOG}" || true
         echo "------------------------------"
     fi
     exit 1
