@@ -63,6 +63,10 @@ jobs:
           echo "=== Installed OVMF Firmware Files ==="
           dpkg -L ovmf | grep -E '\\.fd$' || true
 
+      - name: Show free space before container build
+        run: |
+          echo "=== Free space before container build ==="
+          df -h
       - name: Build Arena OS Base Container Image
         run: |
           echo "=== Building OCI Container Image ==="
@@ -90,6 +94,13 @@ jobs:
           ls -la build/
           ls -la build/qcow2/ || true
 
+      - name: Show free space and build folder after conversion
+        if: always()
+        run: |
+          echo "=== Free space after QCOW2 conversion ==="
+          df -h
+          echo "=== Contents of build/ directory ==="
+          ls -la build/
       - name: Run Headless QEMU VM Smoke Test
         run: |
           echo "=== Executing Tier 3 VM Smoke Test ==="
