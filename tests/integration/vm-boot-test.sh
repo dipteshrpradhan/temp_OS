@@ -19,7 +19,7 @@ LOG_FILE="${ARTIFACT_DIR}/vm-serial.log"
 PID_FILE="${ARTIFACT_DIR}/qemu.pid"
 
 # Success and Failure Patterns
-SUCCESS_PATTERN="Reached target (multi-user\.target|graphical\.target)"
+SUCCESS_PATTERN="Reached target multi-user\.target"
 PANIC_PATTERN="Kernel panic - not syncing|Kernel Oops"
 
 echo "======================================================================"
