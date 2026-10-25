@@ -82,6 +82,7 @@ jobs:
             -v "${{ github.workspace }}/build:/output" \
             quay.io/centos-bootc/bootc-image-builder:latest \
             --type qcow2 \
+            --rootfs xfs \
             localhost/arena-os:test-base
 
           sudo chown -R "$USER:$USER" build/
