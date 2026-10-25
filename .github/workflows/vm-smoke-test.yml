@@ -39,36 +39,27 @@ jobs:
             echo "KVM device not found. Test will use software emulation (TCG)."
           fi
 
+      - name: Diagnose Podman Storage
+        run: |
+          echo "=== Podman Info ==="
+          sudo podman info
+          echo "=== /etc/containers/storage.conf (if exists) ==="
+          if [ -f /etc/containers/storage.conf ]; then sudo cat /etc/containers/storage.conf; else echo "No storage.conf"; fi
+          echo "=== /var/lib/containers/storage contents ==="
+          sudo ls -la /var/lib/containers/storage || true
+
       - name: Configure Podman Storage & Install QEMU/OVMF
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-system-x86 ovmf podman
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf podman
 
-          # ------------------------------------------------------------------
-          # Ensure Podman uses the overlay driver (required for the CI runner)
-          # ------------------------------------------------------------------
-          sudo mkdir -p /etc/containers
-          cat <<'EOF' | sudo tee /etc/containers/storage.conf
-          [storage]
-          driver = "overlay"
-          runroot = "/run/containers/storage"
-          graphroot = "/var/lib/containers/storage"
-          EOF
-
-          # ---------------------------------------------------------------
-          # Important: remove any existing storage DB that may have been
-          # created with a different driver. This guarantees a clean start.
-          # ---------------------------------------------------------------
+          # Reset any existing Podman storage DB (CI runner only)
           sudo rm -rf /var/lib/containers/storage/*
-
-          # Reset podman so it reads the new config and re‑creates the DB
           sudo podman system reset -f
-          echo "Podman storage reset – driver should now be overlay"
+          echo "Podman storage reset – using defaults"
           sudo podman info --format '{{.Store.GraphDriverName}}'
 
-          # ---------------------------------------------------------------
           # OVMF firmware check (used later by the QEMU test)
-          # ---------------------------------------------------------------
           echo "=== Installed OVMF Firmware Files ==="
           dpkg -L ovmf | grep -E '\\.fd$' || true
 
