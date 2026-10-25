@@ -48,6 +48,15 @@ jobs:
           echo "=== /var/lib/containers/storage contents ==="
           sudo ls -la /var/lib/containers/storage || true
 
+      - name: Diagnose runner (read‑only)
+        run: |
+          cat /etc/os-release | head -n 4
+          podman --version
+          id
+          sudo aa-status 2>&1 | head -n 15 || true
+          sudo sysctl kernel.apparmor_restrict_unprivileged_userns 2>&1 || true
+          sudo podman info --format '{{.Host.Security.SELinuxEnabled}} {{.Host.Security.AppArmorEnabled}} {{.Host.Security.Rootless}}'
+
       - name: Configure Podman Storage & Install QEMU/OVMF
         run: |
           sudo apt-get update
