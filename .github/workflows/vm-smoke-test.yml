@@ -15,7 +15,7 @@ permissions:
 jobs:
   vm-smoke-test:
     name: Build Disk & Verify Headless VM Boot
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
 
     steps:
@@ -48,15 +48,6 @@ jobs:
           echo "=== /var/lib/containers/storage contents ==="
           sudo ls -la /var/lib/containers/storage || true
 
-      - name: Diagnose runner (read‑only)
-        run: |
-          cat /etc/os-release | head -n 4
-          podman --version
-          id
-          sudo aa-status 2>&1 | head -n 15 || true
-          sudo sysctl kernel.apparmor_restrict_unprivileged_userns 2>&1 || true
-          sudo podman info --format '{{.Host.Security.SELinuxEnabled}} {{.Host.Security.AppArmorEnabled}} {{.Host.Security.Rootless}}'
-
       - name: Configure Podman Storage & Install QEMU/OVMF
         run: |
           sudo apt-get update
@@ -70,7 +61,7 @@ jobs:
 
           # OVMF firmware check (used later by the QEMU test)
           echo "=== Installed OVMF Firmware Files ==="
-          dpkg -L ovmf | grep -E '\\.fd$' || true
+          dpkg -L ovmf | grep -E '\.fd$' || echo "WARNING: no OVMF .fd files found"
 
       - name: Show free space before container build
         run: |
@@ -83,6 +74,20 @@ jobs:
             --storage-driver overlay \
             --tag localhost/arena-os:test-base \
             --file src/images/Containerfile.base .
+
+      - name: Diagnose right before builder (read-only)
+        run: |
+          cat /etc/os-release | head -n 4
+          podman --version
+          id
+          echo "=== Base image in Containerfile ==="
+          grep -n '^FROM' src/images/Containerfile.base
+          echo "=== Images in root Podman storage ==="
+          sudo podman images
+          echo "=== Security settings ==="
+          sudo aa-status 2>&1 | head -n 15 || true
+          sudo sysctl kernel.apparmor_restrict_unprivileged_userns 2>&1 || true
+          sudo podman info --format '{{.Host.Security.SELinuxEnabled}} {{.Host.Security.AppArmorEnabled}} {{.Host.Security.Rootless}}'
 
       - name: Convert Container to Bootable QCOW2 Disk (bootc-image-builder)
         run: |
