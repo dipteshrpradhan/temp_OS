@@ -79,7 +79,6 @@ jobs:
             --rm \
             --privileged \
             -v "${{ github.workspace }}/build:/output" \
-
             quay.io/centos-bootc/bootc-image-builder:latest \
             --type qcow2 \
             --local \
