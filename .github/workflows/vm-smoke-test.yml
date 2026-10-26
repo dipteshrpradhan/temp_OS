@@ -92,7 +92,7 @@ jobs:
       - name: Convert Container to Bootable QCOW2 Disk (bootc-image-builder)
         run: |
           echo "=== Generating QCOW2 Disk Image with bootc-image-builder ==="
-          mkdir -p build && mkdir -p build/qcow2
+          mkdir -p build/qcow2
           sudo podman run \
             --rm \
             --privileged \
@@ -102,7 +102,7 @@ jobs:
             quay.io/centos-bootc/bootc-image-builder:latest \
             --type qcow2 \
             --rootfs xfs \
-            --output /output/disk.qcow2 \
+            --output /output/qcow2/disk.qcow2 \
             localhost/arena-os:test-base
 
           sudo chown -R "$USER:$USER" build/
