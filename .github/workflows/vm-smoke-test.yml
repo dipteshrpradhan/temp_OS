@@ -8,6 +8,9 @@ on:
       - 'src/images/**'
       - 'tests/integration/**'
       - '.github/workflows/vm-smoke-test.yml'
+  schedule:
+    - cron: '0 2 * * *'  # daily at 02:00 UTC
+
 
 permissions:
   contents: read
@@ -127,6 +130,15 @@ jobs:
           fi
           echo "Found disk at: $DISK_PATH"
           TIMEOUT_SECS=300 bash tests/integration/vm-boot-test.sh "$DISK_PATH"
+
+      - name: Upload Generated QCOW2 Image
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-os-qcow2
+          path: build/**/*.qcow2
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload VM Serial Console Logs
         if: always()
