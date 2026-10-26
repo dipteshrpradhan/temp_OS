@@ -99,9 +99,10 @@ jobs:
             --security-opt label=type:unconfined_t \
             -v /var/lib/containers/storage:/var/lib/containers/storage \
             -v "${{ github.workspace }}/build:/output" \
-            quay.io/centos-bootc/bootc-image-builder:latest \
+            quay.io/fedora-bootc/bootc-image-builder:latest \
             --type qcow2 \
             --rootfs xfs \
+            --output /output/disk.qcow2 \
             localhost/arena-os:test-base
 
           sudo chown -R "$USER:$USER" build/
