@@ -92,7 +92,7 @@ jobs:
       - name: Convert Container to Bootable QCOW2 Disk (bootc-image-builder)
         run: |
           echo "=== Generating QCOW2 Disk Image with bootc-image-builder ==="
-          mkdir -p build/qcow2
+          mkdir -p build
           sudo podman run \
             --rm \
             --privileged \
@@ -102,13 +102,13 @@ jobs:
             quay.io/centos-bootc/bootc-image-builder:latest \
             --type qcow2 \
             --rootfs xfs \
-            --output /output/qcow2/disk.qcow2 \
+            --output /output/disk.qcow2 \
             localhost/arena-os:test-base
 
           sudo chown -R "$USER:$USER" build/
           echo "=== Generated Artifacts ==="
-          ls -la build/
-          ls -la build/qcow2/ || true
+          echo "=== Full listing of build/ ==="
+          find build -maxdepth 3 -ls || ls -laR build/ || true
 
       - name: Show free space and build folder after conversion
         if: always()
@@ -116,11 +116,18 @@ jobs:
           echo "=== Free space after QCOW2 conversion ==="
           df -h
           echo "=== Contents of build/ directory ==="
-          ls -la build/ || true
+          find build -maxdepth 3 -ls || ls -laR build/ || true
       - name: Run Headless QEMU VM Smoke Test
         run: |
           echo "=== Executing Tier 3 VM Smoke Test ==="
-          TIMEOUT_SECS=300 bash tests/integration/vm-boot-test.sh build/qcow2/disk.qcow2
+          DISK_PATH=$(find build -name "*.qcow2" | head -n 1)
+          if [ -z "$DISK_PATH" ]; then
+            echo "ERROR: No qcow2 disk found in build directory"
+            find build || true
+            exit 1
+          fi
+          echo "Found disk at: $DISK_PATH"
+          TIMEOUT_SECS=300 bash tests/integration/vm-boot-test.sh "$DISK_PATH"
 
       - name: Upload VM Serial Console Logs
         if: always()
