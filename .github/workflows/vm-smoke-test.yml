@@ -102,7 +102,6 @@ jobs:
             quay.io/centos-bootc/bootc-image-builder:latest \
             --type qcow2 \
             --rootfs xfs \
-            --output /output/disk.qcow2 \
             localhost/arena-os:test-base
 
           sudo chown -R "$USER:$USER" build/
@@ -120,7 +119,7 @@ jobs:
       - name: Run Headless QEMU VM Smoke Test
         run: |
           echo "=== Executing Tier 3 VM Smoke Test ==="
-          DISK_PATH=$(find build -name "*.qcow2" | head -n 1)
+          DISK_PATH=$(find build -type f -name "*.qcow2" | head -n 1)
           if [ -z "$DISK_PATH" ]; then
             echo "ERROR: No qcow2 disk found in build directory"
             find build || true
