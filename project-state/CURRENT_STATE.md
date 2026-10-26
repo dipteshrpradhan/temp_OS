@@ -1,6 +1,6 @@
 # Project State: Ground Truth (CURRENT_STATE.md)
 
-> **Last Updated**: 2026-10-24  
+> **Last Updated**: 2026-10-26  
 > **Status**: Verified Active  
 > **Current Milestone**: Milestone 1 — Minimal Container Image Prototype  
 > **Concurrency Lock**: Single Active Agent (Antigravity) | No concurrent file modifications permitted without explicit handoff.
@@ -38,7 +38,7 @@
 | **TASK-011** | QA / Testing | Headless QEMU/KVM VM smoke-test runner script with snapshot isolation | `tests/integration/vm-boot-test.sh`; `tests/unit/test_validate_docs.py` | Google Antigravity | 2026-10-18 |
 | **TASK-012** | Platform / CI | Author CI container build & lint workflow with Hadolint and size budgets | `.github/workflows/build-container-test.yml`; `plans/task-breakdowns/TASK-012-ci-container-build-workflow.md` | Google Antigravity | 2026-10-23 |
 | **TASK-013** | Platform | Resolve and pin Fedora 44 bootc base image SHA-256 digest | src/images/Containerfile.base pinned to sha256:1a17d180... | Google Antigravity | 2026-10-24 |
-| **TASK-014** | QA / CI | Author Tier 3 headless QEMU VM smoke-test CI workflow | .github/workflows/vm-smoke-test.yml; plans/task-breakdowns/TASK-014-vm-smoke-test-workflow.md | Google Antigravity | 2026-10-24 |
+| **TASK-014** | QA / CI | Author & execute Tier 3 headless QEMU VM smoke-test CI workflow | `.github/workflows/vm-smoke-test.yml` (Verified passing in GitHub Actions CI run) | Google Antigravity | 2026-10-26 |
 
 ---
 
@@ -55,7 +55,7 @@
 
 ## 4. Reconciled Next Actionable Tasks (Milestone 1 Sequence)
 
-1. **TASK-014**: Execute headless QEMU VM smoke test with `tests/integration/vm-boot-test.sh` on Linux runner and record first verified systemd boot evidence log.
-2. **TASK-015**: Demonstrate and record verifiable `bootc rollback` evidence in test VM environment.
-3. **TASK-016 (Milestone 2 Transition)**: Scaffold Gamescope Wayland session systemd user unit definitions in `src/session/`.
-4. **TASK-017 (Milestone 2 Transition)**: Configure low-latency PipeWire quantum presets and GameMode configuration in `src/tuning/`.
+1. **TASK-015**: Demonstrate and record verifiable `bootc rollback` evidence in test VM environment.
+2. **TASK-016 (Milestone 2 Transition)**: Scaffold Gamescope Wayland session systemd user unit definitions in `src/session/`.
+3. **TASK-017 (Milestone 2 Transition)**: Configure low-latency PipeWire quantum presets and GameMode configuration in `src/tuning/`.
+4. **TASK-018 (Milestone 2 Transition)**: Add Mesa Vulkan graphic drivers (RADV/ANV/NVK) and 32-bit compatibility libraries.
