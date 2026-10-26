@@ -99,7 +99,7 @@ jobs:
             --security-opt label=type:unconfined_t \
             -v /var/lib/containers/storage:/var/lib/containers/storage \
             -v "${{ github.workspace }}/build:/output" \
-            quay.io/fedora-bootc/bootc-image-builder:latest \
+            quay.io/centos-bootc/bootc-image-builder:latest \
             --type qcow2 \
             --rootfs xfs \
             --output /output/disk.qcow2 \
