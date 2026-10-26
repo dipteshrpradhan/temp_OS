@@ -10,7 +10,7 @@
 # AMD64 Manifest Digest: sha256:b54dcd5e53400887d3a9171fe8e67ec038374112ac5d8155878d08dba0253b49
 # Resolved Date: 2026-10-24
 
-FROM quay.io/fedora/fedora-bootc@sha256:b54dcd5e53400887d3a9171fe8e67ec038374112ac5d8155878d08dba0253b49
+FROM quay.io/fedora/fedora-bootc:44
 
 # Standard OCI & bootc Image Annotations
 LABEL org.opencontainers.image.title="Arena OS Base" \
