@@ -43,6 +43,7 @@ RUN dnf -y install --setopt=install_weak_deps=False \
     procps-ng \
     util-linux \
     passwd \
+    shadow-utils \
     && dnf clean all \
     && rm -rf /var/cache/dnf /var/cache/yum /tmp/* /var/tmp/*
 
@@ -60,7 +61,8 @@ RUN mkdir -p /var/log /var/tmp /var/home \
 # Layer 4: Unprivileged Gamer Identity & Security Model (TASK-015)
 # Creates unprivileged user 'gamer' (UID 1000) with supplementary groups for gaming
 # and standard password-authenticated sudo (no passwordless elevation per security policy).
-RUN useradd -m -u 1000 -U -G wheel,video,audio,input -s /bin/bash gamer \
+RUN for grp in video audio input; do getent group "$grp" >/dev/null || groupadd -r "$grp"; done \
+    && useradd -m -u 1000 -U -G wheel,video,audio,input -s /bin/bash gamer \
     && echo "gamer:gamer" | chpasswd \
     && mkdir -p /etc/udev/rules.d \
     && echo 'KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"' > /etc/udev/rules.d/99-uinput.rules \
