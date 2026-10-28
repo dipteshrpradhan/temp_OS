@@ -1,20 +1,20 @@
 # Project State: Ground Truth (CURRENT_STATE.md)
 
-> **Last Updated**: 2026-10-26  
+> **Last Updated**: 2026-10-28  
 > **Status**: Verified Active  
-> **Current Milestone**: Milestone 1 — Minimal Container Image Prototype  
+> **Current Milestone**: Milestone 2 — Gaming Shell & Core Runtime (Planning Phase)  
 > **Concurrency Lock**: Single Active Agent (Antigravity) | No concurrent file modifications permitted without explicit handoff.
 
 ---
 
 ## 1. Verified Operational State
 
-- **Current Repository Status**: Milestone 0 Scaffold Complete; Milestone 1 Active Execution in Progress.
+- **Current Repository Status**: Milestone 0 Scaffold Complete; Milestone 1 Base Image & VM Boot Verified; Milestone 2 Planning in Progress.
 - **Host Status**: Safe; zero destructive commands, host modifications, or kernel changes executed.
 - **Repository Health**:
   - Documentation, scaffolding, and CI workflows complete; safe Python verification suite active.
-  - 68 required files verified (non-empty).
-  - 93 internal relative markdown links verified (0 broken).
+  - 69 required files verified (non-empty).
+  - Internal relative markdown links verified (0 broken).
   - Unit test suite: 11 tests passed (`python -m unittest discover -s tests/unit` -> OK).
   - Secret scan: 0 private keys, tokens, or credentials detected.
 - **Active Branch**: `demo` (tracked against origin).
@@ -33,7 +33,7 @@
 | **TASK-006** | Operations | Build guide (privileged vs unprivileged), recovery guide (destructive cmd removed), release process | `docs/operations/` (`validate_docs.py` exit code 0) | Systems Architect / AI | 2026-10-18 |
 | **TASK-007** | Team | Roles, ownership matrix, task handoff rules | `team/` (`validate_docs.py` exit code 0) | Systems Architect / AI | 2026-10-18 |
 | **TASK-008** | Automation | Non-destructive scaffold & link validator with root-relative and host-leak checks | `scripts/validate_docs.py` exit code 0; unit tests pass | Systems Architect / AI | 2026-10-18 |
-| **TASK-009** | Architecture | Formal approval of ADR 0001 and x86_64 desktop scope | `project-state/DECISIONS_PENDING.md` (DEC-001, DEC-003 Approved) | Engineering Team | 2026-10-18 |
+| **TASK-009** | Architecture | Formal approval of ADR 0001 and x86_64 desktop scope | `project-state/DECISIONS_PENDING.md` (DEC-001, DEC-005 Approved) | Engineering Team | 2026-10-18 |
 | **TASK-010** | Platform | Scaffold minimal safe base Containerfile recipe with digest pinning guidance | `src/images/Containerfile.base`; `plans/task-breakdowns/TASK-010-minimal-container-recipe.md` | Google Antigravity | 2026-10-18 |
 | **TASK-011** | QA / Testing | Headless QEMU/KVM VM smoke-test runner script with snapshot isolation | `tests/integration/vm-boot-test.sh`; `tests/unit/test_validate_docs.py` | Google Antigravity | 2026-10-18 |
 | **TASK-012** | Platform / CI | Author CI container build & lint workflow with Hadolint and size budgets | `.github/workflows/build-container-test.yml`; `plans/task-breakdowns/TASK-012-ci-container-build-workflow.md` | Google Antigravity | 2026-10-23 |
@@ -45,17 +45,22 @@
 ## 3. Current Blockers & Pending Decisions
 
 1. **Sub-ADR Approvals**:
-   - [ADR 0001](../docs/architecture/adr/0001-initial-platform.md), [ADR 0002](../docs/architecture/adr/0002-update-mechanism.md), [ADR 0003](../docs/architecture/adr/0003-upstream-base-image.md), [ADR 0004](../docs/architecture/adr/0004-kernel-policy.md) are **Approved** (DEC-001 through DEC-004 in [`DECISIONS_PENDING.md`](DECISIONS_PENDING.md)). Blockers resolved.
-2. **Digest Pinning Requirement**:
-   - Resolved. src/images/Containerfile.base pinned to immutable manifest index digest sha256:1a17d180491130098b6881300ff3bbe74d37cc40968af4fbf3d5945a9779bb73 (TASK-013 completed).
-3. **Environment Requirement for Disk Conversion**:
-   - `bootc-image-builder` requires `--privileged` container execution to create loop devices and partition tables. Must be run on a dedicated Linux CI runner or isolated VM, not on developer host machines.
+   - [ADR 0001](../docs/architecture/adr/0001-initial-platform.md), [ADR 0002](../docs/architecture/adr/0002-update-mechanism.md), [ADR 0003](../docs/architecture/adr/0003-upstream-base-image.md), [ADR 0004](../docs/architecture/adr/0004-kernel-policy.md) are **Approved** (DEC-001 through DEC-004 in [`DECISIONS_PENDING.md`](DECISIONS_PENDING.md)).
+2. **Pending Human Approvals for Milestone 2** (Tracked in [`DECISIONS_PENDING.md`](DECISIONS_PENDING.md)):
+   - **DEC-006**: Secondary Desktop Session (KDE Plasma vs lightweight compositor).
+   - **DEC-008**: Game Client Packaging Mechanism (Flatpak or isolated user-space runtime for itch.io).
+   - **DEC-009**: Wine Runner & 32-bit Architecture for itch.io (Base multilib vs isolated runtime).
+   - **DEC-010**: Unprivileged `gamer` Authentication Model (Standard user with password prompt for sudo).
+   - **DEC-011**: Steam Integration Scope Policy (Excluded from initial M2 scope).
 
 ---
 
-## 4. Reconciled Next Actionable Tasks (Milestone 1 Sequence)
+## 4. Reconciled Next Actionable Tasks (Milestone 2 Sequence)
 
-1. **TASK-015**: Demonstrate and record verifiable `bootc rollback` evidence in test VM environment.
-2. **TASK-016 (Milestone 2 Transition)**: Scaffold Gamescope Wayland session systemd user unit definitions in `src/session/`.
-3. **TASK-017 (Milestone 2 Transition)**: Configure low-latency PipeWire quantum presets and GameMode configuration in `src/tuning/`.
-4. **TASK-018 (Milestone 2 Transition)**: Add Mesa Vulkan graphic drivers (RADV/ANV/NVK) and 32-bit compatibility libraries.
+1. **TASK-015**: User Identity & Unprivileged Security Model (`gamer` account without passwordless sudo, input udev rules, systemd seat management).
+2. **TASK-016**: Core Mesa Vulkan Stack & Gamescope Wayland User Session (Focus on Native Linux game launching).
+3. **TASK-017**: Establish Empirical Audio & Performance Baselines (PipeWire latency & CPU/frame profiling benchmarks before tuning).
+4. **TASK-018**: Target-Game Compatibility Matrix & 32-bit Userspace Policy Definition (profiling sample itch.io titles).
+5. **TASK-019**: Wine Compatibility Evaluation for Windows-only itch.io titles (isolated from base image).
+6. **TASK-020**: Game Distribution Isolation & itch.io Client Packaging Strategy (Flatpak/sandbox evaluation).
+7. **TASK-021**: Evidence-Based Low-Latency Tuning & Validation (applying PipeWire/GameMode tuning backed by baseline measurements).
