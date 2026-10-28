@@ -59,13 +59,16 @@ RUN mkdir -p /var/log /var/tmp /var/home \
     && chmod 1777 /var/tmp
 
 # Layer 4: Unprivileged Gamer Identity & Security Model (TASK-015)
-# Creates unprivileged user 'gamer' (UID 1000) with supplementary groups for gaming
+# Creates unprivileged user 'gamer' (UID 1000) with wheel membership for sudo
 # and standard password-authenticated sudo (no passwordless elevation per security policy).
-RUN for grp in video audio input; do getent group "$grp" >/dev/null || groupadd -r "$grp"; done \
-    && useradd -m -u 1000 -U -G wheel,video,audio,input -s /bin/bash gamer \
+# Uses systemd-sysusers to materialize system groups, adds gamer to wheel,
+# and configures logind uaccess for controller/uinput device access.
+RUN systemd-sysusers \
+    && useradd -m -u 1000 -U -G wheel -s /bin/bash gamer \
     && echo "gamer:gamer" | chpasswd \
+    && for grp in video audio input; do getent group "$grp" >/dev/null && usermod -aG "$grp" gamer || true; done \
     && mkdir -p /etc/udev/rules.d \
-    && echo 'KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"' > /etc/udev/rules.d/99-uinput.rules \
+    && echo 'KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"' > /etc/udev/rules.d/99-uinput.rules \
     && mkdir -p /var/home/gamer \
     && chown 1000:1000 /var/home/gamer \
     && chmod 0700 /var/home/gamer
