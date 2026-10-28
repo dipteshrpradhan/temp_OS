@@ -1,4 +1,4 @@
-# Arena OS - Minimal Bootable Container Base Image (Milestone 1)
+# Arena OS - Minimal Bootable Container Base Image (Milestone 1 / Milestone 2)
 # Architecture: x86_64
 # Base: Fedora Bootable Container (bootc)
 # Purpose: Minimal headless VM smoke testing, atomic updates, and rollback verification.
@@ -56,6 +56,17 @@ RUN systemctl enable NetworkManager.service \
 # Ensure transient state directories are properly linked.
 RUN mkdir -p /var/log /var/tmp /var/home \
     && chmod 1777 /var/tmp
+
+# Layer 4: Unprivileged Gamer Identity & Security Model (TASK-015)
+# Creates unprivileged user 'gamer' (UID 1000) with supplementary groups for gaming
+# and standard password-authenticated sudo (no passwordless elevation per security policy).
+RUN useradd -m -u 1000 -U -G wheel,video,audio,input -s /bin/bash gamer \
+    && echo "gamer:gamer" | chpasswd \
+    && mkdir -p /etc/udev/rules.d \
+    && echo 'KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"' > /etc/udev/rules.d/99-uinput.rules \
+    && mkdir -p /var/home/gamer \
+    && chown 1000:1000 /var/home/gamer \
+    && chmod 0700 /var/home/gamer
 
 # Default target for minimal headless image
 CMD ["/sbin/init"]

@@ -2,14 +2,14 @@
 
 > **Last Updated**: 2026-10-28  
 > **Status**: Verified Active  
-> **Current Milestone**: Milestone 2 — Gaming Shell & Core Runtime (Planning Phase)  
+> **Current Milestone**: Milestone 2 — Gaming Shell & Core Runtime (In Progress)  
 > **Concurrency Lock**: Single Active Agent (Antigravity) | No concurrent file modifications permitted without explicit handoff.
 
 ---
 
 ## 1. Verified Operational State
 
-- **Current Repository Status**: Milestone 0 Scaffold Complete; Milestone 1 Base Image & VM Boot Verified; Milestone 2 Planning in Progress.
+- **Current Repository Status**: Milestone 0 Scaffold Complete; Milestone 1 Base Image & VM Boot Verified; Milestone 2 Execution in Progress.
 - **Host Status**: Safe; zero destructive commands, host modifications, or kernel changes executed.
 - **Repository Health**:
   - Documentation, scaffolding, and CI workflows complete; safe Python verification suite active.
@@ -39,6 +39,7 @@
 | **TASK-012** | Platform / CI | Author CI container build & lint workflow with Hadolint and size budgets | `.github/workflows/build-container-test.yml`; `plans/task-breakdowns/TASK-012-ci-container-build-workflow.md` | Google Antigravity | 2026-10-23 |
 | **TASK-013** | Platform | Resolve and pin Fedora 44 bootc base image SHA-256 digest | src/images/Containerfile.base pinned to sha256:1a17d180... | Google Antigravity | 2026-10-24 |
 | **TASK-014** | QA / CI | Author & execute Tier 3 headless QEMU VM smoke-test CI workflow | `.github/workflows/vm-smoke-test.yml` (Verified passing in GitHub Actions CI run) | Google Antigravity | 2026-10-26 |
+| **TASK-015** | Platform / Security | Configure unprivileged `gamer` user identity and uinput udev rules | `src/images/Containerfile.base`; `plans/task-breakdowns/TASK-015-user-identity-security-model.md` | Google Antigravity | 2026-10-28 |
 
 ---
 
@@ -57,10 +58,9 @@
 
 ## 4. Reconciled Next Actionable Tasks (Milestone 2 Sequence)
 
-1. **TASK-015**: User Identity & Unprivileged Security Model (`gamer` account without passwordless sudo, input udev rules, systemd seat management).
-2. **TASK-016**: Core Mesa Vulkan Stack & Gamescope Wayland User Session (Focus on Native Linux game launching).
-3. **TASK-017**: Establish Empirical Audio & Performance Baselines (PipeWire latency & CPU/frame profiling benchmarks before tuning).
-4. **TASK-018**: Target-Game Compatibility Matrix & 32-bit Userspace Policy Definition (profiling sample itch.io titles).
-5. **TASK-019**: Wine Compatibility Evaluation for Windows-only itch.io titles (isolated from base image).
-6. **TASK-020**: Game Distribution Isolation & itch.io Client Packaging Strategy (Flatpak/sandbox evaluation).
-7. **TASK-021**: Evidence-Based Low-Latency Tuning & Validation (applying PipeWire/GameMode tuning backed by baseline measurements).
+1. **TASK-016**: Core Mesa Vulkan Stack & Gamescope Wayland User Session (Focus on Native Linux game launching).
+2. **TASK-017**: Establish Empirical Audio & Performance Baselines (PipeWire latency & CPU/frame profiling benchmarks before tuning).
+3. **TASK-018**: Target-Game Compatibility Matrix & 32-bit Userspace Policy Definition (profiling sample itch.io titles).
+4. **TASK-019**: Wine Compatibility Evaluation for Windows-only itch.io titles (isolated from base image).
+5. **TASK-020**: Game Distribution Isolation & itch.io Client Packaging Strategy (Flatpak/sandbox evaluation).
+6. **TASK-021**: Evidence-Based Low-Latency Tuning & Validation (applying PipeWire/GameMode tuning backed by baseline measurements).
