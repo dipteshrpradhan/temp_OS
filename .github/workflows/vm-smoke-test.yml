@@ -1,0 +1,148 @@
+name: Tier 3 Headless QEMU VM Smoke Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, demo ]
+    paths:
+      - 'src/images/**'
+      - 'tests/integration/**'
+      - '.github/workflows/vm-smoke-test.yml'
+  schedule:
+    - cron: '0 2 * * *'  # daily at 02:00 UTC
+
+
+permissions:
+  contents: read
+
+jobs:
+  vm-smoke-test:
+    name: Build Disk & Verify Headless VM Boot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Free Runner Disk Space
+        run: |
+          echo "=== Initial Disk Space ==="
+          df -h /
+          sudo rm -rf /opt/hostedtoolcache /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost || true
+          echo "=== Disk Space After Cleanup ==="
+          df -h /
+
+      - name: Configure KVM Virtualization Acceleration
+        run: |
+          if [ -e /dev/kvm ]; then
+            echo "KVM acceleration device detected."
+            sudo chmod 666 /dev/kvm
+          else
+            echo "KVM device not found. Test will use software emulation (TCG)."
+          fi
+
+      - name: Diagnose Podman Storage
+        run: |
+          echo "=== Podman Info ==="
+          sudo podman info
+          echo "=== /etc/containers/storage.conf (if exists) ==="
+          if [ -f /etc/containers/storage.conf ]; then sudo cat /etc/containers/storage.conf; else echo "No storage.conf"; fi
+          echo "=== /var/lib/containers/storage contents ==="
+          sudo ls -la /var/lib/containers/storage || true
+
+      - name: Configure Podman Storage & Install QEMU/OVMF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf podman
+
+          # Reset any existing Podman storage DB (CI runner only)
+          sudo rm -rf /var/lib/containers/storage/*
+          sudo podman system reset -f
+          echo "Podman storage reset – using defaults"
+          sudo podman info --format '{{.Store.GraphDriverName}}'
+
+          # OVMF firmware check (used later by the QEMU test)
+          echo "=== Installed OVMF Firmware Files ==="
+          dpkg -L ovmf | grep -E '\.fd$' || echo "WARNING: no OVMF .fd files found"
+
+      - name: Show free space before container build
+        run: |
+          echo "=== Free space before container build ==="
+          df -h
+      - name: Build Arena OS Base Container Image
+        run: |
+          echo "=== Building OCI Container Image ==="
+          sudo podman build \
+            --tag localhost/arena-os:test-base \
+            --file src/images/Containerfile.base .
+
+      - name: Diagnose right before builder (read-only)
+        if: always()
+        run: |
+          cat /etc/os-release | head -n 4
+          podman --version
+          id
+          echo "=== Base image in Containerfile ==="
+          grep -n '^FROM' src/images/Containerfile.base
+          echo "=== Images in root Podman storage ==="
+          sudo podman images
+          echo "=== Security settings ==="
+          sudo aa-status 2>&1 | head -n 15 || true
+          sudo sysctl kernel.apparmor_restrict_unprivileged_userns 2>&1 || true
+          sudo podman info --format '{{.Host.Security.SELinuxEnabled}} {{.Host.Security.AppArmorEnabled}} {{.Host.Security.Rootless}}'
+
+      - name: Convert Container to Bootable QCOW2 Disk (bootc-image-builder)
+        run: |
+          echo "=== Generating QCOW2 Disk Image with bootc-image-builder ==="
+          mkdir -p build
+          sudo podman run \
+            --rm \
+            --privileged \
+            --security-opt label=type:unconfined_t \
+            -v /var/lib/containers/storage:/var/lib/containers/storage \
+            -v "${{ github.workspace }}/build:/output" \
+            quay.io/centos-bootc/bootc-image-builder:latest \
+            --type qcow2 \
+            --rootfs xfs \
+            localhost/arena-os:test-base
+
+          sudo chown -R "$USER:$USER" build/
+          echo "=== Generated Artifacts ==="
+          echo "=== Full listing of build/ ==="
+          find build -maxdepth 3 -ls || ls -laR build/ || true
+
+      - name: Show free space and build folder after conversion
+        if: always()
+        run: |
+          echo "=== Free space after QCOW2 conversion ==="
+          df -h
+          echo "=== Contents of build/ directory ==="
+          find build -maxdepth 3 -ls || ls -laR build/ || true
+      - name: Run Headless QEMU VM Smoke Test
+        run: |
+          echo "=== Executing Tier 3 VM Smoke Test ==="
+          DISK_PATH=$(find build -type f -name "*.qcow2" | head -n 1)
+          if [ -z "$DISK_PATH" ]; then
+            echo "ERROR: No qcow2 disk found in build directory"
+            find build || true
+            exit 1
+          fi
+          echo "Found disk at: $DISK_PATH"
+          TIMEOUT_SECS=300 bash tests/integration/vm-boot-test.sh "$DISK_PATH"
+
+      - name: Upload Generated QCOW2 Image
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-os-qcow2
+          path: build/**/*.qcow2
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload VM Serial Console Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vm-smoke-test-serial-log
+          path: tmp/test-artifacts/

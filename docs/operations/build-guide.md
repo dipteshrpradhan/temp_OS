@@ -1,93 +1,128 @@
-# Build Guide: THELKA OS Image Construction
+# Build Guide: Arena OS Image Construction
 
-> **Safety Notice**: This build workflow operates strictly inside unprivileged container sandboxes. It does **not** alter host partitions, flash devices, or modify the developer's workstation operating system.
+> **Safety Notice**: This build guide describes two distinct build phases with different
+> privilege requirements. Read carefully before running any command.
 
 ---
 
 ## 1. Overview & Build Philosophy
 
-THELKA OS embraces the **bootable container (`bootc`)** paradigm. Rather than using legacy disk image creation tools that require root privileges and loopback mounts, THELKA OS is defined as a layered OCI container image.
+Arena OS uses the **bootable container (`bootc`)** paradigm. The OS is defined as a
+layered OCI container image, making image authoring reproducible and portable across
+developer machines.
 
 ```text
 [Upstream Fedora Atomic Base Image]
                │
                ▼ (Containerfile / Layering)
-[THELKA Base: Kernel Tweaks + Gamescope + PipeWire + Mesa/NVIDIA Drivers]
+[Arena Base: Kernel Tweaks + Gamescope + PipeWire + Mesa/NVIDIA Drivers]
                │
-               ▼ (podman build)
-[Standard OCI Container Image (thelka-os:latest)]
+               ▼ (podman build — UNPRIVILEGED, safe on any Linux host or CI runner)
+[Standard OCI Container Image (arena-os:latest)]
                │
-               ├──> [Automated QEMU VM Testing]
+               ├──> [Automated QEMU VM Testing]           ← unprivileged (snapshot mode)
+               │
                └──> [Pushed to OCI Container Registry]
+                              │
+                              ▼ (bootc-image-builder — REQUIRES --privileged)
+                    [Bootable qcow2 / ISO artifact]
 ```
 
 ---
 
-## 2. Developer Environment Prerequisites
+## 2. Privilege Requirements — Accurately Stated
 
-Building THELKA OS requires only standard container tools:
+> [!IMPORTANT]
+> **Phase 1: Container Image Build (`podman build`)** — **UNPRIVILEGED**  
+> Runs as a normal user via rootless Podman. No root required on the host.
+> This is the daily development workflow safe for any Linux workstation or CI runner.
 
-- **Linux Workstation / WSL2**:
-  - `podman` 4.9+ (or `docker` 25.0+)
-  - Python 3.10+ (for documentation and configuration linting)
-- **Windows / macOS Host**:
-  - Container engine running inside a standard Linux virtual environment (WSL2 or Lima/Colima).
-
-*No root access on the bare-metal host is required.*
+> [!WARNING]
+> **Phase 2: Disk Image Conversion (`bootc-image-builder`)** — **REQUIRES `--privileged`**  
+> Converting the OCI container image to a bootable `.qcow2` or `.iso` requires
+> `--privileged` mode in order to set up loop devices and partition tables inside the
+> conversion container. This is **not** the same as root access on the host bare metal, but it
+> does require elevated container capabilities.  
+> **Do not run this step on a shared developer workstation without understanding the
+> implications. Use a dedicated CI runner or an isolated Linux VM for this step.**
 
 ---
 
-## 3. Safe Container Build Workflow
+## 3. Developer Environment Prerequisites
 
-During early development (Milestones 0 and 1), image builds are executed using rootless Podman:
+### For Container Image Builds (Phase 1 — Unprivileged)
+- Linux workstation or WSL2 with:
+  - `podman` 4.9+ (rootless mode)
+  - Python 3.10+ (for documentation validation)
+- **No root access required**
 
-### Step 1: Clone and Validate Repository
+### For Disk Image Conversion (Phase 2 — Privileged)
+- Dedicated Linux environment (bare-metal CI runner, or a Linux VM) where:
+  - `podman` is configured to run with `--privileged`
+  - Sufficient disk space for qcow2 output (`./build/` directory, ~4 GB)
+- **Not safe to run on shared developer workstations**
+
+---
+
+## 4. Phase 1: Safe Container Build Workflow
+
 ```bash
-git clone https://github.com/thelka-os/thelka-os.git
-cd thelka-os
+# Step 1: Clone and validate the repository
+git clone https://github.com/arena-os/arena-os.git
+cd arena-os
 python scripts/validate_docs.py
-```
 
-### Step 2: Build the THELKA OS Container Image
-```bash
-# Build the AMD edition container image safely
+# Step 2: Build the base Arena OS container image (rootless)
 podman build \
-  -t localhost/thelka-os:latest-amd \
-  -f src/images/Containerfile.amd .
-```
+  -t localhost/arena-os:latest-base \
+  -f src/images/Containerfile.base .
 
-### Step 3: Inspect the Generated Image Layers
-```bash
-# Verify image size, installed packages, and layer composition
-podman image inspect localhost/thelka-os:latest-amd
+# Step 3: Inspect generated image layers and verify size
+podman image inspect localhost/arena-os:latest-base
 ```
 
 ---
 
-## 4. Converting Container Images to Bootable Media (Future Milestone)
+## 5. Phase 2: Disk Image Conversion (Privileged — CI/CD Only)
 
-When ready for VM smoke testing in Milestone 1, container images are converted into non-destructive virtual disk images (`qcow2`) using the upstream `bootc-image-builder`:
+When a bootable test disk is needed for VM smoke testing (Tier 3):
 
 ```bash
-# Convert OCI image to QEMU virtual disk (Non-destructive, output written to ./build/)
+# Run ONLY on a dedicated Linux CI runner or isolated Linux VM
+# NOT on shared developer workstations
+
+mkdir -p build
+
 podman run \
   --rm \
-  -it \
   --privileged \
   -v ./build:/output \
   -v /var/lib/containers/storage:/var/lib/containers/storage \
   quay.io/centos-bootc/bootc-image-builder:latest \
   --type qcow2 \
-  localhost/thelka-os:latest-amd
+  localhost/arena-os:latest-base
 ```
 
-*The resulting `build/qcow2/disk.qcow2` file is booted inside an isolated QEMU virtual machine for verification.*
+The resulting `build/qcow2/disk.qcow2` is used by `tests/integration/vm-boot-test.sh`.
 
 ---
 
-## 5. Prohibited Build Operations
+## 6. Reproducibility Requirements
 
-Contributors and automated agents are strictly forbidden from:
-- Running `dd` or `raw` disk writing commands to local disks.
-- Mounting physical host EFI partitions (`/boot/efi`).
-- Executing scripts that modify the host system's package state or display drivers.
+Before publishing any M1 Beta or Stable image:
+1. Replace the floating `:41` tag in `src/images/Containerfile.base` with a pinned
+   SHA-256 digest.
+2. Record the resolved digest in `project-state/CURRENT_STATE.md` under
+   "Base Image Pins".
+3. Verify the image builds bit-for-bit identically on two separate machines before
+   promotion to Beta.
+
+---
+
+## 7. Prohibited Operations
+
+Contributors and automated agents MUST NOT:
+- Run `dd`, `mkfs`, `parted`, or raw-disk writing commands on any physical host block device.
+- Mount the host EFI partition (`/boot/efi`) during development builds.
+- Bypass the validation step (`python scripts/validate_docs.py`) before submitting a PR.
+- Promote a floating-tag image to Beta or Stable channels.

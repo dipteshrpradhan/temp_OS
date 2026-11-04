@@ -27,7 +27,13 @@ THELKA OS must defend against three primary threat vectors:
 
 ---
 
-## 3. Secure Boot Chain of Trust
+## 3. Secure Boot Chain of Trust: Target Architecture
+
+> [!NOTE]
+> **Implementation Status**: This sequence describes the **target production cryptographic chain**.
+> In Milestone 1–3 development builds, images rely on the upstream Fedora signed shim/kernel.
+> Dedicated Arena OS MOK key generation, module signing pipelines, and attestation are scheduled
+> for Milestone 5 qualification.
 
 To ensure system integrity from power-on to user session:
 
