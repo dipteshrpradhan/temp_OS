@@ -4,16 +4,20 @@ All engineering milestones, performance claims, and system configurations in Are
 
 ---
 
-## 1. Latency & Frame Pacing Metrics
+## 1. Latency & Frame Pacing: Target Hypotheses & Baselines
 
 In competitive gaming, average frame rate ($FPS_{avg}$) is an incomplete metric; frame-time consistency and tail latency govern input accuracy and motion clarity.
 
-| Metric | Target | Measurement Method | Failure Threshold |
-|---|---|---|---|
-| **99th Percentile Frame Time ($P_{99}$)** | $\le 1.15 \times$ Target Frame Time (e.g. $\le 4.8\text{ms}$ at 240Hz) | MangoHud / PresentMon frame capture over 10-minute competitive benchmark runs | $> 1.30 \times$ Target Frame Time |
-| **99.9th Percentile Frame Time ($P_{99.9}$)** | $\le 2.0 \times$ Target Frame Time (Zero perceptible hitches) | Automated frame delta logging during heavy scene transitions | $> 3.0 \times$ Target Frame Time |
-| **Click-to-Photon Input Latency** | $\le 12\text{ms}$ (at 240Hz OLED) | High-speed camera (1000fps) or LDAT (Latency Display Analysis Tool) hardware probe | $> 20\text{ms}$ |
-| **Compositor Overhead** | $0\text{ms}$ additional frame delay | Gamescope direct scanout with Wayland explicit sync (`linux-drm-syncobj`) | $\ge 1$ frame buffer delay |
+> [!NOTE]
+> All targets below are **engineering hypotheses**. Every target must be measured against a standardized
+> baseline (Stock Fedora 41 Workstation and Windows 11 on identical reference hardware) during Milestone 4.
+
+| Metric | Target Hypothesis | Baseline Reference (Stock Linux / Windows 11) | Measurement Method | Failure Gate |
+|---|---|---|---|---|
+| **99th Percentile Frame Time ($P_{99}$)** | $\le 1.15 \times$ Target Frame Time ($\le 4.8\text{ms}$ at 240Hz) | Stock Linux: $\sim 1.35\times$; Win 11: $\sim 1.25\times$ | MangoHud / PresentMon frame capture over 10-minute standardized benchmark | $> 1.30 \times$ Target Frame Time |
+| **99.9th Percentile Frame Time ($P_{99.9}$)** | $\le 2.0 \times$ Target Frame Time (Zero perceptible hitches) | Stock Linux: $\sim 3.5\times$; Win 11: $\sim 2.8\times$ (background service spikes) | Automated frame delta logging during heavy scene transitions | $> 3.0 \times$ Target Frame Time |
+| **Click-to-Photon Input Latency** | $\le 12\text{ms}$ (at 240Hz OLED) | Stock Linux Wayland: $\sim 18\text{ms}$; Win 11 DWM: $\sim 15\text{ms}$ | High-speed camera (1000fps) or LDAT (Latency Display Analysis Tool) hardware probe | $> 20\text{ms}$ |
+| **Compositor Overhead** | $0\text{ms}$ additional frame delay | Desktop Wayland/DWM: $1\text{ to }2$ frame buffers ($4.2\text{ms} - 8.3\text{ms}$) | Gamescope direct scanout with Wayland explicit sync (`linux-drm-syncobj`) | $\ge 1$ frame buffer delay |
 
 ---
 

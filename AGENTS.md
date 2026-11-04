@@ -96,8 +96,16 @@ When an agent completes a task, it MUST:
 ## 6. Prohibited Actions for AI Agents
 
 Agents MUST NOT under any circumstances:
-- Execute `sudo`, `dd`, `mkfs`, `fdisk`, `parted`, or any disk-partitioning or bootloader-writing commands on the host system.
-- Commit private keys, API tokens, passwords, or personal identifying information.
-- Introduce arbitrary out-of-tree kernel modules or undocumented performance hacks.
-- Disable system security features (SELinux, AppArmor, ASLR, Secure Boot enforcement) under the guise of "performance optimization".
-- Modify files outside the declared task scope.
+- **Host Storage & Partitioning (Linux & Windows)**:
+  - Linux: Never execute `sudo`, `dd`, `mkfs`, `fdisk`, `parted`, `sfdisk`, `mkswap`, or write to `/dev/sd*`, `/dev/nvme*`, `/dev/vd*`.
+  - Windows: Never execute `diskpart`, `format`, `bcdedit`, `bootsect`, `Mountvol`, `Set-ItemProperty`, `Clear-Disk`, `Initialize-Disk`, or raw volume modifications.
+- **Destructive Deletion**:
+  - Never execute recursive destructive deletions across root or user profiles (`rm -rf /`, `rm -rf ~`, `Remove-Item -Recurse -Force C:\...`, `rd /s /q`).
+- **Firmware, Bootloader & Hypervisor**:
+  - Never attempt to flash UEFI firmware, alter NVRAM boot variables (`efibootmgr`, `bcdedit`), or mount physical host EFI System Partitions.
+- **Security & Credentials**:
+  - Never commit private keys, API tokens, passwords, `.env` files, or personal identifying information.
+  - Never disable system security features (SELinux, AppArmor, ASLR, Secure Boot enforcement) under the guise of "performance optimization".
+- **Scope & Out-of-Tree Code**:
+  - Never introduce arbitrary out-of-tree kernel modules or undocumented performance hacks without human approval and an empirical benchmark test harness.
+  - Never modify files outside the declared task scope.
