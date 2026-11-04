@@ -268,7 +268,7 @@ Every filed issue or incident report must contain:
 
 ## 9. Architecture Decisions & Provisional Assumptions
 
-The architecture defined in this specification depends directly on foundational project decisions currently pending human review in [`project-state/DECISIONS_PENDING.md`](../project-state/DECISIONS_PENDING.md):
+The architecture defined in this specification depends directly on foundational project decisions currently pending human review in [`project-state/DECISIONS_PENDING.md`](../../project-state/DECISIONS_PENDING.md):
 
 - **DEC-001 (Platform Base Foundation):** Recommends an immutable `bootc` / OSTree foundation. Packaging of 32-bit graphics libraries and NVIDIA modules depends on whether image layering or container encapsulation is selected.
 - **DEC-002 (Upstream Base Ecosystem):** Proposes Fedora Atomic / Universal Blue base. Driver packaging, RPM-Fusion dependency resolution, and kernel updates assume Fedora 44 tooling.

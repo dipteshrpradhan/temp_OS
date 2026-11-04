@@ -54,7 +54,12 @@ THELKA OS is structured in strict hierarchical layers designed to enforce separa
 
 ---
 
-## 2. Detailed Layer Responsibilities
+## 2. Detailed Layer Responsibilities (Target Architecture Specifications)
+
+> [!NOTE]
+> The capabilities below define the **target architectural model** for Arena OS. Each layer's functional
+> promises (e.g. atomic A/B rollback, Gamescope direct scanout, Secure Boot chain) are validated
+> progressively in automated VM smoke tests (Tier 3) and physical benches (Tier 4 & 5).
 
 ### Layer 1: Hardware & Boot Firmware
 - **UEFI 2.7+**: Boot environment requiring 64-bit UEFI firmware support.

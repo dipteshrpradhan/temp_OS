@@ -1,4 +1,4 @@
-# Recovery & Rollback Guide: THELKA OS
+# Recovery & Rollback Guide: Arena OS
 
 > **Core Philosophy**: A failed operating system update must never stop a gamer from competing. If an update introduces a regression or boot issue, the system must recover to a verified functional state in under 60 seconds.
 
@@ -6,7 +6,7 @@
 
 ## 1. The Atomic A/B Deployment Model
 
-THELKA OS utilizes `bootc` and OSTree to maintain dual deployments on the target machine:
+Arena OS utilizes `bootc` and OSTree to maintain dual deployments on the target machine:
 
 ```text
 Physical NVMe Disk
@@ -18,12 +18,12 @@ Physical NVMe Disk
 │ Root Storage Pool (OSTree Store)                             │
 │                                                              │
 │  ┌────────────────────────────────────────────────────────┐  │
-│  │ Deployment A (Staged New Image: thelka-os:v1.2.0)      │  │
+│  │ Deployment A (Staged New Image: arena-os:v1.2.0)       │  │
 │  │ [/usr mounted read-only, hash: sha256:abc123...]       │  │
 │  └────────────────────────────────────────────────────────┘  │
 │                                                              │
 │  ┌────────────────────────────────────────────────────────┐  │
-│  │ Deployment B (Current Known-Good: thelka-os:v1.1.9)    │  │
+│  │ Deployment B (Current Known-Good: arena-os:v1.1.9)     │  │
 │  │ [/usr mounted read-only, hash: sha256:def456...]       │  │
 │  └────────────────────────────────────────────────────────┘  │
 │                                                              │
@@ -45,7 +45,7 @@ When an update is delivered:
 
 ### Scenario A: Rollback from Running Session
 If the user experiences game instability or driver stutter following an update:
-1. Open the THELKA OS Settings menu or terminal.
+1. Open the Arena OS Settings menu or terminal.
 2. Execute the single rollback command:
    ```bash
    bootc rollback
@@ -58,7 +58,7 @@ If the user experiences game instability or driver stutter following an update:
 If a display driver bug prevents the graphical session from starting:
 1. Power on the PC.
 2. Hold `Esc` or `Shift` to display the bootloader menu (GRUB2 / `systemd-boot`).
-3. Select the secondary boot entry (labeled `THELKA OS (Rollback - Previous Deployment)`).
+3. Select the secondary boot entry (labeled `Arena OS (Rollback - Previous Deployment)`).
 4. Press Enter. The machine boots directly into the known-good deployment.
 5. To make this deployment permanent:
    ```bash
@@ -67,23 +67,42 @@ If a display driver bug prevents the graphical session from starting:
 
 ---
 
-### Scenario C: Automated Boot Watchdog (Automatic Recovery)
-THELKA OS integrates `systemd-boot-check-no-failures.service` and boot counting:
-- When a new deployment boots, a hardware watchdog / timer begins (default: 60 seconds).
-- The system must successfully reach `graphical.target` and start the Gamescope compositor.
-- If the system kernel-panics, crashes, or hangs before completing the health check, the bootloader counter decrements.
-- After 2 failed attempts, the bootloader **automatically falls back** to the previous deployment without requiring user intervention.
+### Scenario C: Automated Boot Watchdog (Proposed Design — Unverified)
+
+> [!NOTE]
+> **Status**: Design proposal under active development for Milestone 1. Must be verified in
+> QEMU/KVM test environments (`tests/integration/vm-boot-test.sh`) before marking complete.
+
+Arena OS plans to integrate `systemd-boot-check-no-failures.service` with bootloader boot counting:
+- When a new deployment boots, a watchdog timer starts (target: 60 seconds).
+- The system must successfully reach the target milestone (`graphical.target` in production).
+- If a kernel panic, crash, or freeze occurs before completing the check, the bootloader counter decrements.
+- After 2 failed attempts, the bootloader automatically falls back to the previous deployment.
 
 ---
 
 ## 3. Disaster Recovery & Clean Reset
 
 If user-space configuration in `/var` becomes corrupted:
-- **Factory Reset User State**:
-  - Boot into the recovery target via bootloader (`systemd.unit=rescue.target`).
-  - Reset user configuration while preserving game data:
-    ```bash
-    # Reset desktop state
-    rm -rf /var/home/*/.config
-    ```
-- **Preserved Game Libraries**: Steam libraries located on secondary drives or `/var/mnt/` are unaffected by system rollbacks or resets.
+
+> [!CAUTION]
+> **Human Action Required — Not Automatable**  
+> Factory-resetting user state involves removing files from `/var/home/`. No script,
+> agent, or daemon in this repository should execute this operation automatically.
+> It must be performed manually by a logged-in user or system administrator, after
+> explicit confirmation that the data can be discarded.
+
+**Design Intent (Unverified — to be demonstrated in VM before M1 completion):**
+1. Boot into the rescue target via bootloader (`systemd.unit=rescue.target`).
+2. Identify configuration directories to remove — for example,
+   `/var/home/<username>/.config/` for desktop state.
+3. Remove only the targeted directories after verifying their contents are recoverable.
+4. Game libraries stored on separate volumes or under `/var/mnt/` are unaffected by
+   OS-level rollbacks.
+
+> [!WARNING]
+> Any concrete shell commands that operate on `/var/home/` will be added to this guide
+> **only after** they have been tested in an isolated VM and the test evidence has been
+> recorded in `project-state/CURRENT_STATE.md`. Do not derive shell one-liners from this
+> document until that verification step is complete.
+
