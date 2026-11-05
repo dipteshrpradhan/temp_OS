@@ -1,4 +1,4 @@
-# TEHELKA OS — Project Status Tracker (PROJECT-STATUS.md)
+# ARENA OS — Project Status Tracker (PROJECT-STATUS.md)
 
 > **Last Updated**: 2026-10-24  
 > **Status**: Verified Operational (Planning & Specification Phase)  
@@ -25,7 +25,7 @@
 
 ### Milestone 2: Gaming Graphics & Compatibility Planning Status (Person B)
 
-*Evidence Key: [Document Written] = specification or methodology drafted; [Awaiting Verification] = review checklist & formal handoff report pending; [Tested on Native THELKA OS] = 0 tests on bare-metal hardware.*
+*Evidence Key: [Document Written] = specification or methodology drafted; [Awaiting Verification] = review checklist & formal handoff report pending; [Tested on Native ARENA OS] = 0 tests on bare-metal hardware.*
 
 | Task ID | Component / Title | Status | Evidence & Missing Verification | Native Test Evidence |
 |---|---|---|---|---|
@@ -69,7 +69,7 @@
 | Git Working Tree Verification | `git status --short --branch` | Branch: `graphics-manager...origin/graphics-manager`; unstaged deliverable updates; Exit code 0 | **PASSED** |
 | Exploratory WSLg Testing (User Reported) | Manual run in Fedora 44 WSLg | Blokia Designer launched; audio improved with `PULSE_LATENCY_MSEC=60`; paravirtualized `/dev/dxg` only | **EXPLORATORY (NOT NATIVE)** |
 
-> *Testing Environment Invariant*: Exploratory WSL 2 / WSLg testing is paravirtualized and paracomposited by Windows DWM. It does **not** constitute native THELKA OS validation. No bare-metal Linux hardware, physical GPU driver loading (`nvidia-open.ko`), or direct KMS scanout has been tested.
+> *Testing Environment Invariant*: Exploratory WSL 2 / WSLg testing is paravirtualized and paracomposited by Windows DWM. It does **not** constitute native ARENA OS validation. No bare-metal Linux hardware, physical GPU driver loading (`nvidia-open.ko`), or direct KMS scanout has been tested.
 
 ---
 
@@ -80,7 +80,7 @@
 - **DEC-002**: Upstream Base Ecosystem — Fedora Atomic / Universal Blue base vs. alternatives. *Status: Pending Human Review*.
 - **DEC-003**: Phase 1 Target Hardware Focus — Standard x86_64 Desktop Gaming PCs. *Status: Pending Human Review*.
 - **DEC-004**: Secondary Desktop Session — KDE Plasma (Wayland). *Status: Pending Human Review*.
-- **DEC-005**: Permanent Project Brand Name — Officially resolved and renamed to **THELKA OS**. *Status: Approved (2026-10-20)*.
+- **DEC-005**: Permanent Project Brand Name — Officially resolved and renamed to **ARENA OS**. *Status: Approved*.
 
 ### Blockers
 - **Pending Human Approvals on DEC-001 & DEC-002**: Formal sign-off is required before Person A can build base images (`src/images/Containerfile.base`) and before Person B can implement runtime session units (`src/session/`).

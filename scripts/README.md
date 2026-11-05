@@ -1,6 +1,6 @@
 # Automation Scripts (`scripts/`)
 
-This directory contains developer automation, repository health checks, and non-destructive validation tools for THELKA OS.
+This directory contains developer automation, repository health checks, and non-destructive validation tools for ARENA OS.
 
 > [!IMPORTANT]
 > All scripts located here must be **non-destructive**, execute without root privileges, and avoid making persistent changes to the host operating system.

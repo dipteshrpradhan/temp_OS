@@ -1,6 +1,6 @@
 # Project Milestones
 
-This directory tracks the active and planned milestone roadmaps for THELKA OS.
+This directory tracks the active and planned milestone roadmaps for ARENA OS.
 
 ## Milestones:
 - [`M0-foundation-scaffold.md`](M0-foundation-scaffold.md): **Milestone 0 — Engineering Foundation & Scaffolding (Current)**.

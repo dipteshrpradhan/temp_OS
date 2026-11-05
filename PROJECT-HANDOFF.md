@@ -1,4 +1,4 @@
-# THELKA OS — Project Continuity & Handoff Record (PROJECT-HANDOFF.md)
+# ARENA OS — Project Continuity & Handoff Record (PROJECT-HANDOFF.md)
 
 > **Last Updated:** 2026-10-24  
 > **Active Branch:** `graphics-manager` (tracking `origin/graphics-manager`)  
@@ -8,7 +8,7 @@
 
 ## 1. Project Identity & User Role
 
-- **Project Name:** THELKA OS (formerly Arena OS; officially rebranded under DEC-005 on 2026-10-20).
+- **Project Name:** ARENA OS (officially rebranded as ARENA OS).
 - **Assigned User Role:** **Person B — Gaming Graphics & Compatibility Lead**.
 - **Scope & Ownership:**
   - Direct ownership: `src/session/` (Gamescope session configurations), `docs/testing/` (test plans, triage runbooks, benchmark methodology), and `research/` (graphics & display stack).
@@ -36,7 +36,7 @@
 | [TASK-012](plans/task-breakdowns/TASK-012-gamescope-session.md) | Specify Gamescope Wayland Session Integration | **AWAITING VERIFICATION** | Draft specification exists at [`docs/architecture/gamescope-session-spec.md`](docs/architecture/gamescope-session-spec.md) covering all 9 evaluation matrix areas. | Task card status is `Pending`; acceptance criteria checklist unchecked; Section 8 completion report unfilled; formal sign-off from Persons A & C pending. |
 | [TASK-013](plans/task-breakdowns/TASK-013-steam-proton-vulkan.md) | Specify Steam, Proton & Vulkan Integration | **NOT STARTED** | Task card exists at [`plans/task-breakdowns/TASK-013-steam-proton-vulkan.md`](plans/task-breakdowns/TASK-013-steam-proton-vulkan.md). | Declared deliverable [`docs/architecture/steam-proton-vulkan-spec.md`](docs/architecture/steam-proton-vulkan-spec.md) does not exist in repository. |
 | [TASK-014](plans/task-breakdowns/TASK-014-game-compatibility-test-plan.md) | Define Game Compatibility & Benchmark Test Plan | **AWAITING VERIFICATION** | Draft test plan exists at [`docs/testing/game-compatibility-test-plan.md`](docs/testing/game-compatibility-test-plan.md). | Task card status is `Pending`; acceptance criteria unchecked; all game tests are explicitly `Not Tested` / `Not run`. |
-| [TASK-015](plans/task-breakdowns/TASK-015-benchmark-methodology.md) | Define Gaming Benchmark & Performance Diagnosis Methodology | **AWAITING VERIFICATION** | Draft methodology exists at [`docs/testing/benchmark-methodology.md`](docs/testing/benchmark-methodology.md). | Task card status is `Pending`; acceptance criteria unchecked; no baseline benchmarks executed on native THELKA OS. |
+| [TASK-015](plans/task-breakdowns/TASK-015-benchmark-methodology.md) | Define Gaming Benchmark & Performance Diagnosis Methodology | **AWAITING VERIFICATION** | Draft methodology exists at [`docs/testing/benchmark-methodology.md`](docs/testing/benchmark-methodology.md). | Task card status is `Pending`; acceptance criteria unchecked; no baseline benchmarks executed on native ARENA OS. |
 | [TASK-016](plans/task-breakdowns/TASK-016-nvidia-driver-integration.md) | Specify NVIDIA Graphics Driver Integration Requirements | **AWAITING VERIFICATION** | Draft specification exists at [`docs/architecture/nvidia-driver-integration-spec.md`](docs/architecture/nvidia-driver-integration-spec.md). | Deliverable filename reconciled with task card; task card status is `Pending`; Section 8 handoff report unfilled; platform driver strategy unapproved. |
 | [TASK-017](plans/task-breakdowns/TASK-017-graphics-failure-triage.md) | Specify Graphics Failure Triage & Root-Cause Diagnosis | **AWAITING VERIFICATION** | Diagnostic guide exists at [`docs/testing/graphics-failure-triage.md`](docs/testing/graphics-failure-triage.md). | Task card status is `Pending`; acceptance criteria unchecked; Section 8 completion report unfilled. |
 | [TASK-018](plans/task-breakdowns/TASK-018-graphics-evidence-reporting.md) | Specify Graphics Compatibility Evidence & Reporting Standard | **AWAITING VERIFICATION** | Reporting standard exists at [`docs/testing/graphics-evidence-reporting.md`](docs/testing/graphics-evidence-reporting.md). | Task card status is `Pending`; acceptance criteria unchecked; Section 8 completion report unfilled. |
@@ -46,7 +46,7 @@
 ## 4. Approved vs. Pending Decisions
 
 ### Approved Decisions
-- **DEC-005 (Permanent Brand Name):** APPROVED (2026-10-20). Project is officially named **THELKA OS** (formerly Arena OS).
+- **DEC-005 (Permanent Brand Name):** APPROVED. Project is officially named **ARENA OS**.
 
 ### Pending Decisions (Awaiting Human Review in `project-state/DECISIONS_PENDING.md`)
 - **DEC-001 (Platform Base Foundation):** Recommended Image-Based (`bootc` / OSTree). Status: *Pending Human Review*.
@@ -65,7 +65,7 @@
   - Blokia Designer launched in Fedora 44 WSLg, with audio responsiveness improved via `PULSE_LATENCY_MSEC=60`.
 - **Environment Limitations & Invariants:**
   - **WSLg is paravirtualized:** WSL 2 uses paravirtualized GPU access via `/dev/dxg` and Windows DWM compositing.
-  - **No Native Hardware Validation Claimed:** Zero tests have been executed on bare-metal THELKA OS hardware. No claims of direct KMS scanout, bare-metal NVIDIA driver integration (`nvidia-open.ko`), VRR/tearing control, or native frame-time benchmarks ($P_{99}$, $P_{99.9}$) may be made until physical hardware tests produce reproducible logs.
+  - **No Native Hardware Validation Claimed:** Zero tests have been executed on bare-metal ARENA OS hardware. No claims of direct KMS scanout, bare-metal NVIDIA driver integration (`nvidia-open.ko`), VRR/tearing control, or native frame-time benchmarks ($P_{99}$, $P_{99.9}$) may be made until physical hardware tests produce reproducible logs.
 
 ---
 
@@ -97,7 +97,7 @@
 ## 8. Do Not Repeat or Change
 
 - **Do NOT use Claude:** Work is conducted using ChatGPT and Antigravity only.
-- **Do NOT claim native Linux GPU validation:** Never substitute WSL 2 / WSLg observations for bare-metal THELKA OS testing.
+- **Do NOT claim native Linux GPU validation:** Never substitute WSL 2 / WSLg observations for bare-metal ARENA OS testing.
 - **Do NOT start runtime implementation:** No code or scripts in `src/`, `scripts/`, or `tests/` may be added until Section 3 gate conditions in task cards and DEC-001/002 are formally approved.
 - **Do NOT execute destructive commands:** Never run partition, disk-flashing, or system-altering host commands.
 - **Do NOT modify unrelated files:** Preserve Git working-tree changes and do not edit existing completed architectural baselines merely for wording.

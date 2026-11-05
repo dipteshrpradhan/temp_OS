@@ -1,6 +1,6 @@
 # Source Tree (`src/`): Planned Architecture
 
-This directory is the designated staging area for system configuration recipes, Containerfile layer definitions, session startup scripts, and low-latency tuning rules in THELKA OS.
+This directory is the designated staging area for system configuration recipes, Containerfile layer definitions, session startup scripts, and low-latency tuning rules in ARENA OS.
 
 > [!NOTE]
 > During **Milestone 0**, no privileged system services or build outputs are compiled here. This structure defines the planned organization for **Milestone 1 and 2**.
@@ -15,7 +15,7 @@ src/
 ├── session/          # Gamescope Wayland session units, autostart configurations, and session switchers
 ├── tuning/           # Low-latency sysctl presets, udev rules, and GameMode configurations
 ├── overlays/         # Read-only /usr overlay files and customized system default configurations
-└── branding/         # THELKA OS logos, Plymouth boot splash screens, and wallpaper assets
+└── branding/         # ARENA OS logos, Plymouth boot splash screens, and wallpaper assets
 ```
 
 ### Module Responsibilities:

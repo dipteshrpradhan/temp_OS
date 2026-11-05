@@ -1,4 +1,4 @@
-# THELKA OS — Gaming Benchmark Methodology
+# ARENA OS — Gaming Benchmark Methodology
 
 **Owner:** Person B — Gaming Graphics & Compatibility Lead  
 **Status:** Draft — Pending team review  
@@ -13,7 +13,7 @@ In scope:
 - FPS and frame-time measurements.
 - GPU and CPU utilization, memory usage, and temperature where available.
 - Repeatable test scenes and consistent settings.
-- Performance comparisons between THELKA OS builds.
+- Performance comparisons between ARENA OS builds.
 - Evidence collection for performance regressions.
 
 Out of scope:
@@ -123,4 +123,4 @@ Include:
 - Raw-data location and sanitized logs.
 - Limitations, variability, and recommended follow-up.
 
-**Current status:** Methodology drafted. No THELKA OS performance baseline has been measured. Benchmark execution requires a bootable image, working graphics drivers, and an approved test environment.
+**Current status:** Methodology drafted. No ARENA OS performance baseline has been measured. Benchmark execution requires a bootable image, working graphics drivers, and an approved test environment.

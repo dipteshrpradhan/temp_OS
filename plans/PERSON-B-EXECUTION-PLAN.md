@@ -1,13 +1,13 @@
 # Person B — Graphics & Compatibility Execution Plan
 
-**Project:** THELKA OS  
+**Project:** ARENA OS  
 **Owner:** Person B — Gaming Graphics & Compatibility Lead  
 **Status:** Draft — Pending Team Coordination  
 **Last updated:** 2026-10-22
 
 ## 1. Goal
 
-Prepare the graphics and game-compatibility workstream so it can integrate with the approved THELKA OS platform foundation without premature implementation.
+Prepare the graphics and game-compatibility workstream so it can integrate with the approved ARENA OS platform foundation without premature implementation.
 
 The goal is to move from research and specifications to repeatable, evidence-based native Linux testing.
 

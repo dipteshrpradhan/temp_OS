@@ -10,7 +10,7 @@
 
 ### Objective
 
-Define a repeatable methodology for measuring game performance and identifying potential CPU, GPU, memory, driver, shader-compilation, and frame-pacing problems on THELKA OS.
+Define a repeatable methodology for measuring game performance and identifying potential CPU, GPU, memory, driver, shader-compilation, and frame-pacing problems on ARENA OS.
 
 ### In scope
 
@@ -99,7 +99,7 @@ Useful approximation:
 - 120 FPS corresponds to about 8.3 ms per frame.
 - 30 FPS corresponds to about 33.3 ms per frame.
 
-These are timing references, not mandatory THELKA OS performance targets.
+These are timing references, not mandatory ARENA OS performance targets.
 
 ### 6.2 Stutter investigation
 
@@ -231,4 +231,4 @@ Person B will deliver:
 - Telemetry requirements for Person C.
 - Hardware and platform requirements for Person A.
 
-Completion means the methodology is documented and ready for review. It does not establish that THELKA OS has achieved a particular performance level.
+Completion means the methodology is documented and ready for review. It does not establish that ARENA OS has achieved a particular performance level.

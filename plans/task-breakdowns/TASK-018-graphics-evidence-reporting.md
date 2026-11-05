@@ -10,7 +10,7 @@
 
 ### Objective
 
-Define a common evidence format for documenting game compatibility, graphics failures, driver behavior, and performance results on THELKA OS.
+Define a common evidence format for documenting game compatibility, graphics failures, driver behavior, and performance results on ARENA OS.
 
 Reports must let teammates distinguish verified observations from hypotheses and reproduce findings when possible.
 

@@ -1,4 +1,4 @@
-# THELKA OS — Graphics Failure Triage Specification
+# ARENA OS — Graphics Failure Triage Specification
 
 **Owner:** Person B — Gaming Graphics & Compatibility Lead  
 **Status:** Draft — Pending team review  
@@ -7,7 +7,7 @@
 
 ## 1. Scope & Functional Boundaries
 
-Define a consistent method for investigating gaming and graphics failures on THELKA OS.
+Define a consistent method for investigating gaming and graphics failures on ARENA OS.
 
 The process must help distinguish failures originating from:
 - OS or kernel configuration.
@@ -136,4 +136,4 @@ Each triage report must contain:
 - Responsible owner and next action.
 - Resolution, workaround, or unresolved blocker.
 
-**Current status:** Triage procedure drafted. No graphics failures have been validated on THELKA OS by this document.
+**Current status:** Triage procedure drafted. No graphics failures have been validated on ARENA OS by this document.

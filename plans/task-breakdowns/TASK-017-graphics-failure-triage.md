@@ -10,7 +10,7 @@
 
 ### Objective
 
-Define a consistent process for investigating game launch failures, rendering defects, crashes, and performance problems on THELKA OS.
+Define a consistent process for investigating game launch failures, rendering defects, crashes, and performance problems on ARENA OS.
 
 The goal is to distinguish platform, driver, Vulkan, Proton, translation-layer, game-specific, and resource-related failures using reproducible evidence.
 
@@ -209,4 +209,4 @@ Person B will deliver:
 - Monitoring and evidence requirements for Person C.
 - Platform escalation boundaries for Person A.
 
-Completion means the workflow is documented and ready for review. It does not mean the diagnostic process has been implemented or validated on native THELKA OS hardware.
+Completion means the workflow is documented and ready for review. It does not mean the diagnostic process has been implemented or validated on native ARENA OS hardware.

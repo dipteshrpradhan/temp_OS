@@ -1,6 +1,6 @@
 # Vision & Strategy Documentation
 
-This directory defines the strategic identity, target audience, competitive value proposition, non-goals, and quantifiable success metrics for THELKA OS.
+This directory defines the strategic identity, target audience, competitive value proposition, non-goals, and quantifiable success metrics for ARENA OS.
 
 ## Documents:
 - [`product-vision.md`](product-vision.md): Target users, core problems in modern gaming operating systems, proposed value, and explicit non-goals.

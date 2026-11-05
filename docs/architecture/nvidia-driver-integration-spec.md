@@ -1,4 +1,4 @@
-# THELKA OS — NVIDIA Driver Integration Specification
+# ARENA OS — NVIDIA Driver Integration Specification
 
 **Owner:** Person B — Gaming Graphics & Compatibility Lead  
 **Status:** Draft — Pending platform decisions and team review  
@@ -8,7 +8,7 @@
 
 ## 1. Scope & Functional Boundaries
 
-This specification defines NVIDIA graphics requirements and validation interfaces for THELKA OS.
+This specification defines NVIDIA graphics requirements and validation interfaces for ARENA OS.
 
 In scope:
 - NVIDIA GPU and driver compatibility requirements.
@@ -53,7 +53,7 @@ The NVIDIA packaging method, kernel-module variant, repository, and Secure Boot 
 - **Packaging and Base-Image Considerations:**
   - On an immutable OSTree or `bootc` containerized OS image (per DEC-001 / DEC-002), 32-bit compatibility libraries cannot be installed on the fly by users.
   - Multi-architecture userspace dependencies must be evaluated during image composition in Person A's base recipe (`Containerfile.base`).
-  - Stating these requirements does not assert that 32-bit driver installation or multi-architecture compatibility has been tested or verified on THELKA OS.
+  - Stating these requirements does not assert that 32-bit driver installation or multi-architecture compatibility has been tested or verified on ARENA OS.
 
 ## 3. Prerequisites & Dependencies
 

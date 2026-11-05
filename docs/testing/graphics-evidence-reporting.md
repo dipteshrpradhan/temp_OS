@@ -1,4 +1,4 @@
-# THELKA OS — Graphics Evidence Reporting Specification
+# ARENA OS — Graphics Evidence Reporting Specification
 
 **Owner:** Person B — Gaming Graphics & Compatibility Lead  
 **Collaborators:** Person C — Testing & Monitoring  
@@ -145,4 +145,4 @@ Task completion should provide:
 - Clear handoff responsibilities between Persons A, B, and C.
 - Outstanding decisions and dependencies.
 
-**Current status:** Reporting specification drafted. No native THELKA OS test results have been collected or verified by this document.
+**Current status:** Reporting specification drafted. No native ARENA OS test results have been collected or verified by this document.

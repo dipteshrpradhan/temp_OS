@@ -10,7 +10,7 @@
 
 ### Objective
 
-Define the requirements for integrating NVIDIA graphics drivers into THELKA OS and supporting Vulkan, Steam, Proton, and Gamescope on supported NVIDIA hardware.
+Define the requirements for integrating NVIDIA graphics drivers into ARENA OS and supporting Vulkan, Steam, Proton, and Gamescope on supported NVIDIA hardware.
 
 ### In scope
 

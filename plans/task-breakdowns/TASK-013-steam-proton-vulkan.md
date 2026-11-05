@@ -11,7 +11,7 @@
 
 ### Objective
 
-Define how THELKA OS will support Steam games through Steam for Linux, Proton, Vulkan, and graphics-driver integration, with particular attention to NVIDIA hardware.
+Define how ARENA OS will support Steam games through Steam for Linux, Proton, Vulkan, and graphics-driver integration, with particular attention to NVIDIA hardware.
 
 ### In scope
 

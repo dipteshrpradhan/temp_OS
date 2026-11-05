@@ -1,14 +1,14 @@
 # AGENT_GRAPHICS.md — Gaming Graphics & Compatibility Subsystem Protocol
 
 > **Specialized Subsystem Guide & Operating Protocol for Person B (Gaming Graphics & Compatibility Lead)**  
-> **Project**: THELKA OS  
+> **Project**: ARENA OS  
 > **Scope**: Graphics Drivers, Display Pipelines, Translation Layers, Compatibility Verification, and Frame Pacing
 
 ---
 
 ## 1. Role Definition & Core Responsibilities
 
-Person B serves as the **Gaming Graphics & Compatibility Lead** for THELKA OS. The primary mandate is delivering a deterministic, low-latency, and crash-resilient graphical gaming stack.
+Person B serves as the **Gaming Graphics & Compatibility Lead** for ARENA OS. The primary mandate is delivering a deterministic, low-latency, and crash-resilient graphical gaming stack.
 
 Key areas of responsibility:
 - **NVIDIA Driver Integration**: Configuration and staging of modern drivers (560+ series), evaluating `nvidia-open` kernel modules vs. proprietary modules for Ada Lovelace / RTX 40-series and older architectures, staging GPU System Processor (GSP) firmware, and configuring mandatory kernel parameters (`nvidia-drm.modeset=1`, `nvidia-drm.fbdev=1`).

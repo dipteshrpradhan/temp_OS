@@ -14,9 +14,9 @@
 
 ### 1.1 Objective
 
-This document defines the architectural specification and integration planning for supporting Windows and Linux games on THELKA OS via Steam for Linux, Proton, Vulkan, and graphics-driver translation layers. Special focus is given to modern NVIDIA graphics architectures alongside open-source Mesa drivers on the proposed Fedora 44 immutable baseline.
+This document defines the architectural specification and integration planning for supporting Windows and Linux games on ARENA OS via Steam for Linux, Proton, Vulkan, and graphics-driver translation layers. Special focus is given to modern NVIDIA graphics architectures alongside open-source Mesa drivers on the proposed Fedora 44 immutable baseline.
 
-This document is a technical design and planning specification. It does not certify that any game, driver, or runtime stack is currently functional on THELKA OS, nor does it authorize runtime implementation.
+This document is a technical design and planning specification. It does not certify that any game, driver, or runtime stack is currently functional on ARENA OS, nor does it authorize runtime implementation.
 
 ### 1.2 In Scope
 
@@ -47,7 +47,7 @@ All integration workflows and test requirements in this document are initial pla
 
 ### 2.1 Subsystem Stack Overview
 
-THELKA OS achieves high-performance gaming through a layered graphics pipeline where Windows game system calls and Direct3D commands are translated in user space to standard Vulkan API calls:
+ARENA OS achieves high-performance gaming through a layered graphics pipeline where Windows game system calls and Direct3D commands are translated in user space to standard Vulkan API calls:
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -117,7 +117,7 @@ Valve's Steam client executes games inside an isolated container environment ter
 
 ### 3.2 Discovery & Bind-Mount Requirements
 
-For the Steam Linux Runtime to pass host graphics into games correctly on THELKA OS:
+For the Steam Linux Runtime to pass host graphics into games correctly on ARENA OS:
 1. **Device Nodes:** Read/write access must be available to `/dev/dri/card*`, `/dev/dri/renderD*`, and (for NVIDIA) `/dev/nvidia0`, `/dev/nvidiactl`, and `/dev/nvidia-modeset` without requiring root privileges.
 2. **ICD Json Manifests:** Standard Vulkan ICD manifests must be present in predictable host locations:
    - `/usr/share/vulkan/icd.d/`
@@ -154,7 +154,7 @@ While modern AAA games are predominantly 64-bit (`x86_64`), a significant catalo
 
 ### 5.1 Kernel Module Architecture (`nvidia-open` vs. Proprietary)
 
-For modern NVIDIA architectures on THELKA OS (Turing, Ampere, Ada Lovelace / RTX 40-series, and Blackwell / RTX 50-series):
+For modern NVIDIA architectures on ARENA OS (Turing, Ampere, Ada Lovelace / RTX 40-series, and Blackwell / RTX 50-series):
 1. **`nvidia-open` Kernel Modules:** The open-source kernel module flavor (dual MIT/GPL) is preferred for modern platforms. It transitions core GPU management to the on-chip **GPU System Processor (GSP)** firmware engine.
 2. **GSP Firmware Requirement:** The image must stage compatible NVIDIA GSP firmware under `/usr/lib/firmware/nvidia/<driver-version>/`. Missing or mismatched GSP firmware will cause kernel module initialization failures during boot.
 3. **Legacy Hardware Boundary:** Pre-Turing GPUs (Pascal / GTX 10-series and older) cannot use `nvidia-open` or GSP firmware and require legacy proprietary kernel modules (`nvidia.ko`). This boundary must be accounted for in Person A's hardware support tier.
@@ -169,21 +169,21 @@ To ensure compatibility with Gamescope, Wayland, and Vulkan frame presentation, 
 
 - **The Problem:** Modern desktop PCs operating under UEFI Secure Boot will reject out-of-tree kernel modules (`nvidia.ko`, `nvidia-modeset.ko`, `nvidia-uvm.ko`, `nvidia-drm.ko`) unless signed by a trusted cryptographic key.
 - **Architecture Strategy:** Person A must determine whether kernel modules are:
-  1. Pre-compiled and signed with an official THELKA OS distribution key enrolled in the platform shim/MOK.
+  1. Pre-compiled and signed with an official ARENA OS distribution key enrolled in the platform shim/MOK.
   2. Built using containerized akmods/kmods during OS image composition.
 - **Rule:** Under no circumstances should disabling Secure Boot in UEFI firmware be prescribed as an ordinary user workaround for driver initialization defects.
 
 ### 5.4 Wayland Explicit Synchronization (`linux-drm-syncobj-v1`)
 
 Historical out-of-order frame delivery and flickering on NVIDIA Wayland sessions stemmed from implicit synchronization mismatches. 
-- **Requirement:** THELKA OS graphics targets require NVIDIA driver **560+** and Mesa **24.2+**.
+- **Requirement:** ARENA OS graphics targets require NVIDIA driver **560+** and Mesa **24.2+**.
 - **Mechanism:** Explicit sync protocol (`linux-drm-syncobj-v1`) enables Proton, DXVK, Gamescope, and the NVIDIA driver to coordinate presentation timeline semaphores explicitly, eliminating visual tearing and frame-ordering anomalies.
 
 ---
 
 ## 6. Preliminary Game Compatibility Test Matrix
 
-The following matrix establishes preliminary verification targets. Every test item is initially **Not Tested** until executed on verified THELKA OS test environments with complete metadata.
+The following matrix establishes preliminary verification targets. Every test item is initially **Not Tested** until executed on verified ARENA OS test environments with complete metadata.
 
 | Test ID | Test Area | Target Component / Path | Verification Method | Evidence Required to Pass | Status |
 |---|---|---|---|---|---|

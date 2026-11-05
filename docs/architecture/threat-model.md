@@ -1,4 +1,4 @@
-# Threat Model: THELKA OS
+# Threat Model: ARENA OS
 
 > **Analysis Framework**: STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege)  
 > **Target Scope**: Base OS, Game Runtimes, Update Delivery, and Session Compositor.
@@ -7,7 +7,7 @@
 
 ## 1. Trust Boundaries & Attack Surfaces
 
-THELKA OS must defend against three primary threat vectors:
+ARENA OS must defend against three primary threat vectors:
 1. **Malicious or Vulnerable Game Binaries / Mods**: Downloaded from the internet and executed in user space.
 2. **Compromised Update Supply Chain**: Tampered OCI base images or malicious mirror servers.
 3. **Local Privilege Escalation**: Attacks attempting to break out of user gaming sessions to gain persistent kernel or root control.
@@ -16,7 +16,7 @@ THELKA OS must defend against three primary threat vectors:
 
 ## 2. STRIDE Analysis & Mitigations
 
-| Threat Category | Specific Threat | Impact | THELKA OS Mitigation Strategy |
+| Threat Category | Specific Threat | Impact | ARENA OS Mitigation Strategy |
 |---|---|---|---|
 | **Spoofing** | Rogue update server serving a malicious base OS image. | Complete system takeover upon reboot. | **Cosign / Sigstore & GPG signature verification**: Images pulled via `bootc` must match trusted root keys before staging. |
 | **Tampering** | Game installer or mod script modifying system binaries in `/bin`, `/lib`, or `/usr`. | Persistent backdoor or corrupted system state. | **Immutable Read-Only Root (`/usr`)**: Backed by OSTree. Filesystem mounts prevent write operations even by compromised processes. |
@@ -46,7 +46,7 @@ sequenceDiagram
     participant OSTree as bootc / OSTree Read-Only Root
 
     UEFI->>Shim: Authenticate Shim via Microsoft UEFI CA
-    Shim->>Bootloader: Authenticate Bootloader via THELKA OS MOK Key
+    Shim->>Bootloader: Authenticate Bootloader via ARENA OS MOK Key
     Bootloader->>Kernel: Authenticate Kernel & Modules via Machine Owner Key (MOK)
     Kernel->>OSTree: Verify dm-verity / OSTree commit hash
     OSTree->>Kernel: Mount /usr Read-Only
@@ -57,7 +57,7 @@ sequenceDiagram
 ## 4. Hardware Safety & Telemetry Boundaries
 
 1. **Hardware Overclocking & Voltage Safeguards**:
-   - THELKA OS interfaces with hardware power profiles only through validated Linux kernel `hwmon` and vendor-approved sysfs interfaces.
+   - ARENA OS interfaces with hardware power profiles only through validated Linux kernel `hwmon` and vendor-approved sysfs interfaces.
    - Voltage modifications exceeding vendor TDP limits are strictly disallowed in default user profiles.
 2. **Zero Ingestion of User Identifiable Data**:
    - Crash reports contain kernel backtraces and GPU hardware IDs only.

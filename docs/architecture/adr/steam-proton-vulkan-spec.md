@@ -1,6 +1,6 @@
 # Steam, Proton & Vulkan Integration Specification
 
-**Project:** THELKA OS  
+**Project:** ARENA OS  
 **Owner:** Person B — Gaming Graphics & Compatibility Lead  
 **Status:** Draft — Pending Technical Review  
 **Milestone:** M2 — Runtime Integration Planning  
@@ -8,9 +8,9 @@
 
 ## 1. Purpose
 
-Define the proposed integration boundaries for running Steam games on THELKA OS through Steam for Linux, Proton, Vulkan, and supported GPU drivers.
+Define the proposed integration boundaries for running Steam games on ARENA OS through Steam for Linux, Proton, Vulkan, and supported GPU drivers.
 
-This document establishes technical requirements and future test procedures. It does not claim that any game, GPU, or driver configuration has been validated on THELKA OS.
+This document establishes technical requirements and future test procedures. It does not claim that any game, GPU, or driver configuration has been validated on ARENA OS.
 
 ## 2. Architecture Overview
 
@@ -225,7 +225,7 @@ Responsibilities:
 
 ## 11. Risks and Open Questions
 
-- Which package and update model will THELKA OS use?
+- Which package and update model will ARENA OS use?
 - Which GPU families and driver branches are initial support targets?
 - How will NVIDIA driver updates and Secure Boot be handled?
 - How will 32-bit graphics dependencies be delivered?

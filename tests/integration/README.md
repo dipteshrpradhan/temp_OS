@@ -1,6 +1,6 @@
 # Integration Tests & VM Harnesses (`tests/integration/`)
 
-This directory contains automated integration tests and virtual machine smoke test scripts for THELKA OS.
+This directory contains automated integration tests and virtual machine smoke test scripts for ARENA OS.
 
 ---
 

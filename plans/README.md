@@ -1,6 +1,6 @@
 # Engineering Plans & Task Management
 
-This directory contains milestone specifications and task breakdown cards for THELKA OS engineering initiatives.
+This directory contains milestone specifications and task breakdown cards for ARENA OS engineering initiatives.
 
 ## Subdirectories:
 - [`milestones/`](milestones/): High-level milestone definition documents with completion criteria and status.

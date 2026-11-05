@@ -1,4 +1,4 @@
-# THELKA OS — Game Compatibility Test Plan
+# ARENA OS — Game Compatibility Test Plan
 
 **Owner:** Person B — Gaming Graphics & Compatibility Lead  
 **Status:** Draft — Pending team review  
@@ -8,7 +8,7 @@
 
 ## 1. Scope & Functional Boundaries
 
-Define a repeatable process for evaluating game launch compatibility, graphics rendering, driver stability, and performance on THELKA OS.
+Define a repeatable process for evaluating game launch compatibility, graphics rendering, driver stability, and performance on ARENA OS.
 
 In scope:
 - Native Linux games, prioritizing small free games from reputable itch.io developers.
@@ -35,7 +35,7 @@ Out of scope:
 ## 3. Prerequisites & Dependencies
 
 Before testing:
-- A bootable THELKA OS image and approved test environment.
+- A bootable ARENA OS image and approved test environment.
 - Confirmed GPU and driver identification.
 - A reproducible game build and known launch procedure.
 - A clean test-user account with no unnecessary privileges.
@@ -125,4 +125,4 @@ For each test, report:
 - Relevant sanitized logs and known limitations.
 - Recommended next action and unresolved dependencies.
 
-**Current status:** Test methodology drafted. No games have been validated on THELKA OS. Execution depends on a bootable image, a working graphics stack, and an approved test environment.
+**Current status:** Test methodology drafted. No games have been validated on ARENA OS. Execution depends on a bootable image, a working graphics stack, and an approved test environment.

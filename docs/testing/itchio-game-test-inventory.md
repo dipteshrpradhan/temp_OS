@@ -1,4 +1,4 @@
-# THELKA OS — itch.io Game Compatibility Candidates
+# ARENA OS — itch.io Game Compatibility Candidates
 
 **Owner:** Person B — Gaming Graphics & Compatibility Lead  
 **Purpose:** Identify small indie games for graphics compatibility and performance testing.  
@@ -44,4 +44,4 @@ For each selected game, record:
 - Do not claim native GPU compatibility based on WSL or a VM test alone.
 - Record unknowns honestly; do not infer the graphics API from visual style or graphics features.
 
-**Next action:** Verify Linux/Windows build availability and download size for each candidate. Select the first game only after reviewing those details. No game has been declared compatible with THELKA OS yet.
+**Next action:** Verify Linux/Windows build availability and download size for each candidate. Select the first game only after reviewing those details. No game has been declared compatible with ARENA OS yet.

@@ -1,6 +1,6 @@
-# Hardware Qualification Matrix: THELKA OS
+# Hardware Qualification Matrix: ARENA OS
 
-This document tracks verified physical hardware configurations, compatibility statuses, and known quirks across THELKA OS test benches.
+This document tracks verified physical hardware configurations, compatibility statuses, and known quirks across ARENA OS test benches.
 
 ---
 
@@ -35,7 +35,7 @@ When logging a new hardware qualification test, append the following record:
 
 ```markdown
 ### Test Run: [BENCH-ID] - [YYYY-MM-DD]
-- **Image Build**: `thelka-os:v0.1.0-alpha.COMMIT_HASH`
+- **Image Build**: `arena-os:v0.1.0-alpha.COMMIT_HASH`
 - **Kernel Version**: `6.x.x-generic`
 - **Graphics Driver**: `Mesa 24.x` or `NVIDIA 56x.xx`
 - **Display Connection**: DisplayPort 1.4 @ 2560x1440 @ 240Hz

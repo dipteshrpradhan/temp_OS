@@ -10,7 +10,7 @@
 
 ### Objective
 
-Define a repeatable method for selecting games and testing launch reliability, graphics correctness, compatibility, and performance on THELKA OS.
+Define a repeatable method for selecting games and testing launch reliability, graphics correctness, compatibility, and performance on ARENA OS.
 
 ### In scope
 

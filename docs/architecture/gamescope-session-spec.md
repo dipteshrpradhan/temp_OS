@@ -8,7 +8,7 @@
 
 ## 1. Purpose and Scope
 
-This document specifies the proposed architecture and implementation-readiness requirements for a Gamescope-based gaming session in THELKA OS.
+This document specifies the proposed architecture and implementation-readiness requirements for a Gamescope-based gaming session in ARENA OS.
 
 The objective is to define the session's responsibilities, interfaces, privilege boundaries, validation requirements, and implementation dependencies before runtime development begins.
 
@@ -37,7 +37,7 @@ This specification does not define or implement:
 
 The Gamescope session is a proposed M2 component. Production implementation remains gated by the approvals and dependencies in TASK-012.
 
-All technical matrix entries in this document initially have the status **Unverified**. A research citation alone does not prove that a feature works in the selected THELKA OS configuration.
+All technical matrix entries in this document initially have the status **Unverified**. A research citation alone does not prove that a feature works in the selected ARENA OS configuration.
 
 ## 2. Architecture Context
 
