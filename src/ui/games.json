@@ -1,0 +1,57 @@
+[
+  {
+    "id": "cyber-arena",
+    "title": "Cyber Arena: Overdrive",
+    "developer": "Arena Studios",
+    "genre": "Action / Cyberpunk",
+    "bannerColor": "#00F0FF",
+    "accentColor": "#005577",
+    "summary": "High-octane neon combat in an obsidian metropolis.",
+    "playtime": "14 hrs",
+    "executable": "/usr/bin/true"
+  },
+  {
+    "id": "shadow-protocol",
+    "title": "Shadow Protocol",
+    "developer": "Ghostworks",
+    "genre": "Tactical Stealth",
+    "bannerColor": "#7B2CBF",
+    "accentColor": "#3C096C",
+    "summary": "Infiltrate rogue orbital defense grids in zero gravity.",
+    "playtime": "22 hrs",
+    "executable": "/usr/bin/true"
+  },
+  {
+    "id": "solar-drift",
+    "title": "Solar Drift",
+    "developer": "Hyperion Labs",
+    "genre": "Sci-Fi Racing",
+    "bannerColor": "#FF007F",
+    "accentColor": "#7209B7",
+    "summary": "Anti-gravity hyper-speed racing across dying stars.",
+    "playtime": "8 hrs",
+    "executable": "/usr/bin/true"
+  },
+  {
+    "id": "void-runner",
+    "title": "Void Runner",
+    "developer": "Null Sector",
+    "genre": "Roguelike Platformer",
+    "bannerColor": "#39FF14",
+    "accentColor": "#0A5C0A",
+    "summary": "Descend into shifting subterranean labyrinth cores.",
+    "playtime": "41 hrs",
+    "executable": "/usr/bin/true"
+  },
+  {
+    "id": "terminal-velocity",
+    "title": "Terminal Velocity",
+    "developer": "Apex Flight Dynamics",
+    "genre": "Combat Simulator",
+    "bannerColor": "#FFB703",
+    "accentColor": "#FB8500",
+    "summary": "Atmospheric dogfights above scorched post-collapse continents.",
+    "playtime": "19 hrs",
+    "executable": "/usr/bin/true"
+  }
+]
