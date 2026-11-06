@@ -22,7 +22,7 @@ ENV container=oci \
     LANG=C.UTF-8
 
 # Layer 1: Core System & Platform Utilities
-# Note: Keep package set minimal to enforce image size budgets (< 3.5 GB uncompressed)
+# Includes base system, verified graphics/Wayland stack, and display/input foundation
 RUN dnf -y install --setopt=install_weak_deps=False \
     kernel \
     kernel-modules \
@@ -44,6 +44,19 @@ RUN dnf -y install --setopt=install_weak_deps=False \
     util-linux \
     passwd \
     shadow-utils \
+    mesa-dri-drivers \
+    mesa-libGL \
+    mesa-libEGL \
+    mesa-libgbm \
+    mesa-demos \
+    glx-utils \
+    libwayland-client \
+    libwayland-server \
+    libwayland-cursor \
+    libwayland-egl \
+    wayland-protocols-devel \
+    libdrm \
+    libinput \
     && dnf clean all \
     && rm -rf /var/cache/dnf /var/cache/yum /tmp/* /var/tmp/*
 
@@ -73,5 +86,5 @@ RUN systemd-sysusers \
     && chown 1000:1000 /var/home/gamer \
     && chmod 0700 /var/home/gamer
 
-# Default target for minimal headless image
+# Default target for minimal image
 CMD ["/sbin/init"]
