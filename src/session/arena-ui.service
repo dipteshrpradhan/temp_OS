@@ -1,0 +1,32 @@
+[Unit]
+Description=ARENA OS Dedicated Gaming UI Session
+After=systemd-user-sessions.service plymouth-quit-wait.service
+After=getty@tty1.service
+Conflicts=getty@tty1.service
+
+[Service]
+Type=simple
+User=gamer
+Group=gamer
+PAMName=login
+WorkingDirectory=/var/home/gamer
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+UtmpIdentifier=tty1
+UtmpMode=user
+
+# Launch the compositor session script
+ExecStart=/usr/bin/arena-session
+
+Restart=always
+RestartSec=2s
+
+# Environment setup
+Environment=XDG_SESSION_TYPE=wayland
+Environment=XDG_CURRENT_DESKTOP=ARENA
+Environment=QT_QPA_PLATFORM=wayland
+
+[Install]
+WantedBy=graphical.target
