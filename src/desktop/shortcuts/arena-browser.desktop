@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Web Browser
+GenericName=Web Browser
+Comment=Access the internet, game wikis, and cloud services
+Exec=firefox || chromium-browser || google-chrome
+Icon=internet-web-browser
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

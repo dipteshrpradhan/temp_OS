@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Game Store & Mods
+GenericName=Game Library
+Comment=Manage DRM-free games, mods, and indie releases
+Exec=flatpak run io.itch.itch || /usr/share/arena-ui/run-ui.sh
+Icon=applications-games
+Terminal=false
+Categories=Game;
+StartupNotify=true

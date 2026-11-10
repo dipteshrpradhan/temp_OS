@@ -1,41 +1,59 @@
 #!/usr/bin/env bash
-# ARENA OS - Switch between Dedicated Gaming Shell and Desktop Session
-# Target: Desktop Mode switcher triggered from UI Status Bar or CLI
+# ARENA OS - Switch between Dedicated Gaming Shell and KDE Plasma Desktop
+# Manages session transitions, KDE Plasma configuration, and wallpaper/theme staging
 
 set -euo pipefail
 
 TARGET_MODE="${1:-toggle}"
+CURRENT_USER="${SUDO_USER:-gamer}"
+USER_HOME="/var/home/${CURRENT_USER}"
 
 echo "=== ARENA OS Session Switcher ==="
-echo "Requested target mode: ${TARGET_MODE}"
+echo "Target Mode: ${TARGET_MODE} | User: ${CURRENT_USER}"
 
-# Check current active session
 CURRENT_DESKTOP="${XDG_CURRENT_DESKTOP:-ARENA}"
 
 if [ "$TARGET_MODE" = "desktop" ] || [ "$TARGET_MODE" = "toggle" -a "$CURRENT_DESKTOP" = "ARENA" ]; then
-    echo "Switching from ARENA Gaming Shell to Desktop Environment..."
-    
-    # 1. Stop the dedicated gaming session unit if running under systemd
+    echo "Switching to KDE Plasma Desktop Mode (Crimson & Obsidian Theme)..."
+
+    # 1. Ensure Crimson Wallpaper and Theme are linked for user 'gamer'
+    mkdir -p "${USER_HOME}/.local/share/wallpapers/arena"
+    mkdir -p "${USER_HOME}/.local/share/color-schemes"
+    mkdir -p "${USER_HOME}/Desktop"
+
+    if [ -f /usr/share/arena-ui/desktop/wallpaper/arena-crimson-4k.png ]; then
+        cp /usr/share/arena-ui/desktop/wallpaper/arena-crimson-4k.png "${USER_HOME}/.local/share/wallpapers/arena/wallpaper.png" || true
+    fi
+
+    if [ -f /usr/share/arena-ui/desktop/theme/ArenaCrimson.colors ]; then
+        cp /usr/share/arena-ui/desktop/theme/ArenaCrimson.colors "${USER_HOME}/.local/share/color-schemes/ArenaCrimson.colors" || true
+    fi
+
+    # 2. Stage required desktop shortcuts onto the Desktop surface
+    for sc in return-to-gaming-mode.desktop arena-terminal.desktop arena-browser.desktop arena-games.desktop; do
+        if [ -f "/usr/share/arena-ui/desktop/shortcuts/${sc}" ]; then
+            cp "/usr/share/arena-ui/desktop/shortcuts/${sc}" "${USER_HOME}/Desktop/${sc}"
+            chmod +x "${USER_HOME}/Desktop/${sc}"
+        fi
+    done
+
+    chown -R 1000:1000 "${USER_HOME}/Desktop" "${USER_HOME}/.local" || true
+
+    # 3. Stop Gamescope UI Shell service
     if systemctl is-active --quiet arena-ui.service 2>/dev/null; then
         systemctl stop arena-ui.service
     fi
 
-    # 2. Check and start preferred desktop session (KDE Plasma Wayland / GNOME / XFCE)
+    # 4. Start KDE Plasma Wayland session
     if [ -f /usr/share/wayland-sessions/plasma.desktop ] || command -v startplasma-wayland >/dev/null 2>&1; then
-        echo "Launching KDE Plasma Wayland Desktop..."
+        echo "Launching KDE Plasma Wayland..."
         systemctl start sddm.service || exec dbus-run-session startplasma-wayland
-    elif [ -f /usr/share/wayland-sessions/gnome.desktop ] || command -v gnome-session >/dev/null 2>&1; then
-        echo "Launching GNOME Desktop..."
-        systemctl start gdm.service || exec dbus-run-session gnome-session
-    elif command -v startxfce4 >/dev/null 2>&1; then
-        echo "Launching XFCE Desktop..."
-        exec startxfce4
+    elif command -v startplasma-x11 >/dev/null 2>&1; then
+        echo "Launching KDE Plasma X11..."
+        exec startplasma-x11
     else
-        echo "Notice: No secondary desktop environment found installed."
-        echo "Installing a lightweight desktop (e.g. Plasma Wayland or XFCE) is recommended for desktop mode."
-        echo "Returning to terminal / arena session in 3 seconds..."
-        sleep 3
-        systemctl start arena-ui.service || true
+        echo "Notice: KDE Plasma not detected. Launching generic desktop session..."
+        systemctl start gdm.service sddm.service lightdm.service 2>/dev/null || true
     fi
 
 elif [ "$TARGET_MODE" = "gaming" ] || [ "$TARGET_MODE" = "toggle" ]; then

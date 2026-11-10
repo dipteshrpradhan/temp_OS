@@ -101,10 +101,7 @@ Window {
         id: statusBar
         onDesktopModeRequested: {
             console.log("[ARENA UI] Switch to Desktop Mode triggered")
-            notificationPopup.showNotification("Switching to Desktop Session...")
-            if (typeof sessionBridge !== "undefined") {
-                sessionBridge.switchToDesktop()
-            }
+            transitionOverlay.startTransition("gamer", "KDE Plasma Wayland")
         }
         onHudToggleRequested: {
             hudOverlay.isShown = !hudOverlay.isShown
@@ -292,6 +289,16 @@ Window {
     // The Ctrl + G HUD Overlay
     HUD {
         id: hudOverlay
+    }
+
+    // Black Screen Smooth Session Transition Overlay
+    SessionTransitionOverlay {
+        id: transitionOverlay
+        onTransitionCompleted: {
+            if (typeof sessionBridge !== "undefined") {
+                sessionBridge.switchToDesktop()
+            }
+        }
     }
 
     // Keyboard & Gamepad Global Event Filter

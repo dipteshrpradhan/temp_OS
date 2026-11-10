@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Return to Gaming Mode
+GenericName=Gaming Shell
+Comment=Switch from Desktop Session back to ARENA OS Gaming UI
+Exec=/usr/bin/arena-switch-session gaming
+Icon=games-config-options
+Terminal=false
+Categories=Game;System;
+StartupNotify=false
+X-KDE-SubstituteUID=false
