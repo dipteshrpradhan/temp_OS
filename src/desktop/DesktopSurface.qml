@@ -14,7 +14,13 @@ Item {
         NumberAnimation { duration: 300; easing.type: Easing.InOutQuad }
     }
 
-    // 1. Desktop Wallpaper (Crimson & Obsidian 4K)
+    // 0. Solid Obsidian Black Background Layer (Ensures 100% opacity, no bleed-through)
+    Rectangle {
+        anchors.fill: parent
+        color: "#040608"
+    }
+
+    // 1. Desktop Wallpaper (Crimson Waves & Deep Obsidian 4K)
     Image {
         id: bgWallpaper
         anchors.fill: parent
@@ -165,9 +171,9 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 12
 
-            // KDE Application Launcher Button (ARENA Mark)
+            // KDE Application Launcher Button (Full "ARENA" Mark)
             Rectangle {
-                width: 36
+                width: 82
                 height: 36
                 radius: 8
                 color: "#1A0608"
@@ -177,9 +183,10 @@ Item {
 
                 Text {
                     anchors.centerIn: parent
-                    text: "A"
-                    font.pixelSize: 18
+                    text: "ARENA"
+                    font.pixelSize: 12
                     font.bold: true
+                    font.letterSpacing: 1.5
                     color: "#EF4444"
                 }
 

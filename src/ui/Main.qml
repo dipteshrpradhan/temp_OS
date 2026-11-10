@@ -97,29 +97,35 @@ Window {
         heroArtSource: (window.currentSelectedGame && window.currentSelectedGame.heroArt) ? window.currentSelectedGame.heroArt : ""
     }
 
-    // Top Status & Navigation Bar
-    StatusBar {
-        id: statusBar
-        onDesktopModeRequested: {
-            console.log("[ARENA UI] Switch to Desktop Mode triggered")
-            transitionOverlay.startTransition("gamer", "KDE Plasma Wayland")
-        }
-        onHudToggleRequested: {
-            hudOverlay.isShown = !hudOverlay.isShown
-        }
-    }
-
-    // Hero Overview Area for Currently Selected Game (Scales responsively)
+    // Container for Gaming Shell (Cleanly hidden when in Desktop Mode)
     Item {
-        id: heroArea
-        anchors.top: statusBar.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: posterGrid.top
-        anchors.topMargin: 20
-        anchors.bottomMargin: 10
-        anchors.leftMargin: 40
-        anchors.rightMargin: 40
+        id: gamingContainer
+        anchors.fill: parent
+        visible: desktopSurface.opacity < 0.95
+
+        // Top Status & Navigation Bar
+        StatusBar {
+            id: statusBar
+            onDesktopModeRequested: {
+                console.log("[ARENA UI] Switch to Desktop Mode triggered")
+                transitionOverlay.startTransition("gamer", "KDE Plasma Wayland")
+            }
+            onHudToggleRequested: {
+                hudOverlay.isShown = !hudOverlay.isShown
+            }
+        }
+
+        // Hero Overview Area for Currently Selected Game (Scales responsively)
+        Item {
+            id: heroArea
+            anchors.top: statusBar.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: posterGrid.top
+            anchors.topMargin: 20
+            anchors.bottomMargin: 10
+            anchors.leftMargin: 40
+            anchors.rightMargin: 40
 
         Column {
             anchors.verticalCenter: parent.verticalCenter
@@ -246,6 +252,7 @@ Window {
             notificationPopup.showNotification("Launching " + game.title + "...")
         }
     }
+    } // End of gamingContainer
 
     // Notification Toast Pill
     Rectangle {
