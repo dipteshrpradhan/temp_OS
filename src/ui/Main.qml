@@ -35,10 +35,11 @@ Window {
         xhr.send()
     }
 
-    // Dynamic Reactive Background
+    // Dynamic Reactive Background with Cinematic Hero Artwork
     DynamicBackground {
         activeAccent: window.currentSelectedGame ? window.currentSelectedGame.bannerColor : "#00F0FF"
         activeTitle: window.currentSelectedGame ? window.currentSelectedGame.title : ""
+        heroArtSource: (window.currentSelectedGame && window.currentSelectedGame.heroArt) ? window.currentSelectedGame.heroArt : ""
     }
 
     // Top Status & Navigation Bar

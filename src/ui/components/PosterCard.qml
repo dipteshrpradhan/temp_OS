@@ -31,16 +31,26 @@ Item {
             anchors.margins: 8
             height: parent.height * 0.64
             radius: 12
+            clip: true
             color: root.gameData ? root.gameData.accentColor : "#1E293B"
 
-            // Poster Artwork Geometric Accents
+            // Real Poster Art Image
+            Image {
+                anchors.fill: parent
+                source: (root.gameData && root.gameData.posterArt) ? Qt.resolvedUrl("../" + root.gameData.posterArt) : ""
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+                smooth: true
+            }
+
+            // Subtle Glass Glare
             Rectangle {
                 anchors.fill: parent
                 radius: 12
                 gradient: Gradient {
-                    GradientStop { position: 0.0; color: "#40FFFFFF" }
-                    GradientStop { position: 0.5; color: "#00000000" }
-                    GradientStop { position: 1.0; color: "#CC06080C" }
+                    GradientStop { position: 0.0; color: "#25FFFFFF" }
+                    GradientStop { position: 0.4; color: "#00000000" }
+                    GradientStop { position: 1.0; color: "#8006080C" }
                 }
             }
 
@@ -52,7 +62,7 @@ Item {
                 height: 20
                 width: genreText.width + 12
                 radius: 4
-                color: "#CC06080C"
+                color: "#E606080C"
                 border.color: root.gameData ? root.gameData.bannerColor : "#00F0FF"
                 border.width: 1
 
@@ -64,15 +74,6 @@ Item {
                     font.bold: true
                     color: root.gameData ? root.gameData.bannerColor : "#00F0FF"
                 }
-            }
-
-            // Center Initial/Symbol
-            Text {
-                anchors.centerIn: parent
-                text: root.gameData ? root.gameData.title.charAt(0) : "A"
-                font.pixelSize: 64
-                font.bold: true
-                color: "#25FFFFFF"
             }
         }
 
