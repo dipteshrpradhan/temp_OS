@@ -6,56 +6,66 @@ QtObject {
     id: root
 
     // CPU Telemetry
-    property real cpuUsagePercent: 18.5
-    property real cpuFreqGhz: 4.2
-    property real cpuTempC: 48.0
+    property real cpuUsagePercent: (typeof telemetryBackend !== "undefined") ? telemetryBackend.cpuUsage : 18.5
+    property real cpuFreqGhz: (typeof telemetryBackend !== "undefined") ? telemetryBackend.cpuFreq : 4.2
+    property real cpuTempC: (typeof telemetryBackend !== "undefined") ? telemetryBackend.cpuTemp : 48.0
 
     // Memory Telemetry
-    property real ramUsedGb: 3.2
-    property real ramTotalGb: 16.0
-    property real ramUsagePercent: 20.0
+    property real ramUsedGb: (typeof telemetryBackend !== "undefined") ? telemetryBackend.ramUsed : 3.2
+    property real ramTotalGb: (typeof telemetryBackend !== "undefined") ? telemetryBackend.ramTotal : 16.0
+    property real ramUsagePercent: (typeof telemetryBackend !== "undefined") ? telemetryBackend.ramPercent : 20.0
 
     // GPU Telemetry
-    property real gpuUsagePercent: 34.0
-    property real vramUsedGb: 1.8
+    property real gpuUsagePercent: (typeof telemetryBackend !== "undefined") ? telemetryBackend.gpuUsage : 34.0
+    property real vramUsedGb: (typeof telemetryBackend !== "undefined") ? telemetryBackend.vramUsed : 1.8
     property real vramTotalGb: 8.0
-    property real gpuTempC: 55.0
+    property real gpuTempC: (typeof telemetryBackend !== "undefined") ? telemetryBackend.gpuTemp : 55.0
 
     // Display & Frame Telemetry
-    property real fps: 60.0
-    property real frameTimeMs: 16.6
+    property real fps: (typeof telemetryBackend !== "undefined") ? telemetryBackend.fps : 60.0
+    property real frameTimeMs: (typeof telemetryBackend !== "undefined") ? telemetryBackend.frameTime : 16.6
 
     // Battery Telemetry
-    property int batteryPercent: 94
-    property bool isBatteryCharging: true
+    property int batteryPercent: (typeof telemetryBackend !== "undefined") ? telemetryBackend.battery : 94
+    property bool isBatteryCharging: (typeof telemetryBackend !== "undefined") ? telemetryBackend.charging : true
 
     // Performance Profile State
-    property string activeProfile: "esports" // "esports" | "balanced" | "powersave"
+    property string activeProfile: (typeof telemetryBackend !== "undefined") ? telemetryBackend.activeProfile : "esports"
 
     function setProfile(profileName) {
         root.activeProfile = profileName
+        if (typeof telemetryBackend !== "undefined") {
+            telemetryBackend.setProfile(profileName)
+        }
         console.log("[ARENA TELEMETRY] Switched performance profile to:", profileName)
     }
 
-    // Update telemetry state from external reader or host runner
-    function updateMetrics(metrics) {
-        if (!metrics) return
-        if (metrics.cpuUsage !== undefined) root.cpuUsagePercent = metrics.cpuUsage
-        if (metrics.cpuFreq !== undefined) root.cpuFreqGhz = metrics.cpuFreq
-        if (metrics.cpuTemp !== undefined) root.cpuTempC = metrics.cpuTemp
+    // Connect dynamically to telemetryBackend signals if injected by runner
+    Component.onCompleted: {
+        if (typeof telemetryBackend !== "undefined") {
+            telemetryBackend.telemetryUpdated.connect(function() {
+                root.cpuUsagePercent = telemetryBackend.cpuUsage
+                root.cpuFreqGhz = telemetryBackend.cpuFreq
+                root.cpuTempC = telemetryBackend.cpuTemp
 
-        if (metrics.ramUsed !== undefined) root.ramUsedGb = metrics.ramUsed
-        if (metrics.ramTotal !== undefined) root.ramTotalGb = metrics.ramTotal
-        if (metrics.ramPercent !== undefined) root.ramUsagePercent = metrics.ramPercent
+                root.ramUsedGb = telemetryBackend.ramUsed
+                root.ramTotalGb = telemetryBackend.ramTotal
+                root.ramUsagePercent = telemetryBackend.ramPercent
 
-        if (metrics.gpuUsage !== undefined) root.gpuUsagePercent = metrics.gpuUsage
-        if (metrics.vramUsed !== undefined) root.vramUsedGb = metrics.vramUsed
-        if (metrics.gpuTemp !== undefined) root.gpuTempC = metrics.gpuTemp
+                root.gpuUsagePercent = telemetryBackend.gpuUsage
+                root.vramUsedGb = telemetryBackend.vramUsed
+                root.gpuTempC = telemetryBackend.gpuTemp
 
-        if (metrics.fps !== undefined) root.fps = metrics.fps
-        if (metrics.frameTime !== undefined) root.frameTimeMs = metrics.frameTime
+                root.fps = telemetryBackend.fps
+                root.frameTimeMs = telemetryBackend.frameTime
 
-        if (metrics.battery !== undefined) root.batteryPercent = metrics.battery
-        if (metrics.charging !== undefined) root.isBatteryCharging = metrics.charging
+                root.batteryPercent = telemetryBackend.battery
+                root.isBatteryCharging = telemetryBackend.charging
+            })
+
+            telemetryBackend.profileChanged.connect(function(prof) {
+                root.activeProfile = prof
+            })
+        }
     }
 }

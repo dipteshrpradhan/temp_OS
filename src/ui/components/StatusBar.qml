@@ -89,32 +89,36 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: 20
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 20
+            spacing: 18
 
-            // Live Dynamic Hardware Telemetry (Bound to TelemetryData)
+            // Live Dynamic Hardware Telemetry (Safe checks against undefined)
             Row {
                 spacing: 14
                 anchors.verticalCenter: parent.verticalCenter
 
                 Text {
-                    text: "CPU: " + TelemetryData.cpuUsagePercent.toFixed(1) + "%"
+                    text: "CPU: " + ((typeof TelemetryData !== "undefined" && TelemetryData.cpuUsagePercent !== undefined) ? TelemetryData.cpuUsagePercent.toFixed(1) : "18.5") + "%"
                     font.pixelSize: 12
                     font.bold: true
-                    color: TelemetryData.cpuUsagePercent > 80 ? "#EF4444" : "#00F0FF"
+                    color: ((typeof TelemetryData !== "undefined" && TelemetryData.cpuUsagePercent > 80) ? "#EF4444" : "#00F0FF")
                 }
 
                 Text {
-                    text: "RAM: " + TelemetryData.ramUsedGb.toFixed(1) + "G"
+                    text: "RAM: " + ((typeof TelemetryData !== "undefined" && TelemetryData.ramUsedGb !== undefined) ? TelemetryData.ramUsedGb.toFixed(1) : "3.2") + "G"
                     font.pixelSize: 12
                     font.bold: true
                     color: "#38BDF8"
                 }
 
                 Text {
-                    text: "BAT: " + TelemetryData.batteryPercent + "% " + (TelemetryData.isBatteryCharging ? "⚡" : "")
+                    text: {
+                        var bat = (typeof TelemetryData !== "undefined" && TelemetryData.batteryPercent !== undefined) ? TelemetryData.batteryPercent : 94
+                        var charging = (typeof TelemetryData !== "undefined" && TelemetryData.isBatteryCharging) ? " ⚡" : ""
+                        return "BAT: " + bat + "%" + charging
+                    }
                     font.pixelSize: 12
                     font.bold: true
-                    color: TelemetryData.batteryPercent < 20 ? "#EF4444" : "#4ADE80"
+                    color: ((typeof TelemetryData !== "undefined" && TelemetryData.batteryPercent < 20) ? "#EF4444" : "#4ADE80")
                 }
             }
 

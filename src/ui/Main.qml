@@ -6,6 +6,8 @@ Window {
     id: window
     width: 1280
     height: 720
+    minimumWidth: 960
+    minimumHeight: 600
     visible: true
     title: "ARENA OS Shell"
     color: "#06080C"
@@ -109,18 +111,22 @@ Window {
         }
     }
 
-    // Hero Overview Area for Currently Selected Game
+    // Hero Overview Area for Currently Selected Game (Scales responsively)
     Item {
+        id: heroArea
         anchors.top: statusBar.bottom
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: posterGrid.top
-        anchors.margins: 40
+        anchors.topMargin: 20
+        anchors.bottomMargin: 10
+        anchors.leftMargin: 40
+        anchors.rightMargin: 40
 
         Column {
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 12
-            width: parent.width * 0.65
+            spacing: window.height < 700 ? 6 : 12
+            width: Math.min(parent.width * 0.65, 750)
 
             // Highlight Tag
             Row {
@@ -134,7 +140,7 @@ Window {
                 }
                 Text {
                     text: window.currentSelectedGame ? window.currentSelectedGame.genre.toUpperCase() : "FEATURED"
-                    font.pixelSize: 12
+                    font.pixelSize: window.height < 700 ? 10 : 12
                     font.bold: true
                     font.letterSpacing: 1.5
                     color: window.currentSelectedGame ? window.currentSelectedGame.bannerColor : "#00F0FF"
@@ -144,7 +150,7 @@ Window {
             // Big Game Title
             Text {
                 text: window.currentSelectedGame ? window.currentSelectedGame.title : "Arena OS"
-                font.pixelSize: 38
+                font.pixelSize: window.height < 700 ? 28 : 38
                 font.bold: true
                 color: "#FFFFFF"
                 elide: Text.ElideRight
@@ -154,20 +160,22 @@ Window {
             // Game Summary
             Text {
                 text: window.currentSelectedGame ? window.currentSelectedGame.summary : "Welcome to Arena OS."
-                font.pixelSize: 15
+                font.pixelSize: window.height < 700 ? 13 : 15
                 color: "#94A3B8"
                 wrapMode: Text.WordWrap
+                maximumLineCount: window.height < 700 ? 2 : 3
+                elide: Text.ElideRight
                 width: parent.width
             }
 
-            Item { height: 10; width: 1 }
+            Item { height: window.height < 700 ? 4 : 10; width: 1 }
 
             // Launch Button
             Row {
                 spacing: 16
 
                 Rectangle {
-                    height: 44
+                    height: window.height < 700 ? 38 : 44
                     width: launchBtnText.width + 48
                     radius: 10
                     color: launchMouse.containsMouse ? "#33F3FF" : "#00F0FF"
@@ -179,7 +187,7 @@ Window {
                         Text {
                             id: launchBtnText
                             text: "PLAY NOW"
-                            font.pixelSize: 14
+                            font.pixelSize: window.height < 700 ? 12 : 14
                             font.bold: true
                             font.letterSpacing: 1.0
                             color: "#06080C"
@@ -201,8 +209,8 @@ Window {
 
                 // Details Button
                 Rectangle {
-                    height: 44
-                    width: 120
+                    height: window.height < 700 ? 38 : 44
+                    width: 110
                     radius: 10
                     color: "#161F30"
                     border.color: "#334155"
@@ -211,7 +219,7 @@ Window {
                     Text {
                         anchors.centerIn: parent
                         text: "DETAILS"
-                        font.pixelSize: 13
+                        font.pixelSize: window.height < 700 ? 11 : 13
                         font.bold: true
                         color: "#CBD5E1"
                     }
@@ -228,9 +236,10 @@ Window {
         }
     }
 
-    // Bottom Poster Grid (Interactive Carousel)
+    // Bottom Poster Grid (Responsive dynamic height: 45% of window height)
     PosterGrid {
         id: posterGrid
+        height: Math.min(Math.max(window.height * 0.45, 270), 390)
         gamesModel: window.allGames
         onGameSelected: (game) => {
             window.currentSelectedGame = game
@@ -250,7 +259,7 @@ Window {
         border.color: "#00F0FF"
         border.width: 1
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 20
+        anchors.bottomMargin: 16
         anchors.horizontalCenter: parent.horizontalCenter
         visible: opacity > 0
         opacity: 0.0

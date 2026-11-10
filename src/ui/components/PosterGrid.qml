@@ -2,11 +2,11 @@ import QtQuick
 
 Item {
     id: root
-    height: 440
+    height: 360
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    anchors.bottomMargin: 40
+    anchors.bottomMargin: 24
 
     property var gamesModel: []
     property int currentIndex: 0
@@ -17,17 +17,19 @@ Item {
         id: posterList
         anchors.fill: parent
         orientation: ListView.Horizontal
-        spacing: 24
-        clip: false
+        spacing: 20
+        clip: true
         model: root.gamesModel
         currentIndex: root.currentIndex
 
-        preferredHighlightBegin: parent.width * 0.12
-        preferredHighlightEnd: parent.width * 0.88
+        preferredHighlightBegin: parent.width * 0.10
+        preferredHighlightEnd: parent.width * 0.90
         highlightRangeMode: ListView.StrictlyEnforceRange
         highlightMoveDuration: 220
 
         delegate: PosterCard {
+            height: posterList.height - 16
+            width: Math.min(height * 0.68, 250)
             gameData: modelData
             isCurrent: ListView.isCurrentItem
             onLaunched: (game) => {
