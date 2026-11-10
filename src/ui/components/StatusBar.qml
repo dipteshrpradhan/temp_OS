@@ -1,4 +1,5 @@
 import QtQuick
+import ".."
 
 Item {
     id: root
@@ -90,30 +91,30 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 20
 
-            // Live Telemetry Mock
+            // Live Dynamic Hardware Telemetry (Bound to TelemetryData)
             Row {
-                spacing: 12
+                spacing: 14
                 anchors.verticalCenter: parent.verticalCenter
 
                 Text {
-                    text: "CPU: 18%"
+                    text: "CPU: " + TelemetryData.cpuUsagePercent.toFixed(1) + "%"
                     font.pixelSize: 12
                     font.bold: true
-                    color: "#00F0FF"
+                    color: TelemetryData.cpuUsagePercent > 80 ? "#EF4444" : "#00F0FF"
                 }
 
                 Text {
-                    text: "RAM: 3.2G"
+                    text: "RAM: " + TelemetryData.ramUsedGb.toFixed(1) + "G"
                     font.pixelSize: 12
                     font.bold: true
                     color: "#38BDF8"
                 }
 
                 Text {
-                    text: "BAT: 94% ⚡"
+                    text: "BAT: " + TelemetryData.batteryPercent + "% " + (TelemetryData.isBatteryCharging ? "⚡" : "")
                     font.pixelSize: 12
                     font.bold: true
-                    color: "#4ADE80"
+                    color: TelemetryData.batteryPercent < 20 ? "#EF4444" : "#4ADE80"
                 }
             }
 

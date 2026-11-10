@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ARENA OS - Deploy UI and Session to a Running VM
+# ARENA OS - Deploy UI, Telemetry, and Session Stack to a Running VM
 # Run this inside the running ARENA OS VM (as root or via sudo)
 # to install the UI shell, session service, and autostart configuration.
 
@@ -33,10 +33,18 @@ mkdir -p /usr/share/arena-ui
 cp -r "${REPO_ROOT}/src/ui/"* /usr/share/arena-ui/
 chmod +x /usr/share/arena-ui/run-ui.sh
 
-# 3. Deploy session launcher and systemd service
-echo "[3/4] Installing session launcher and systemd unit..."
+# 3. Deploy session launcher, desktop switcher, and systemd service
+echo "[3/4] Installing session launcher and desktop switcher..."
 cp "${REPO_ROOT}/src/session/arena-session.sh" /usr/bin/arena-session
 chmod +x /usr/bin/arena-session
+
+cp "${REPO_ROOT}/src/session/arena-switch-session.sh" /usr/bin/arena-switch-session
+chmod +x /usr/bin/arena-switch-session
+
+mkdir -p /usr/share/applications /var/home/gamer/Desktop
+cp "${REPO_ROOT}/src/session/return-to-gaming-mode.desktop" /usr/share/applications/return-to-gaming-mode.desktop
+cp "${REPO_ROOT}/src/session/return-to-gaming-mode.desktop" /var/home/gamer/Desktop/return-to-gaming-mode.desktop
+chown 1000:1000 /var/home/gamer/Desktop/return-to-gaming-mode.desktop || true
 
 cp "${REPO_ROOT}/src/session/arena-ui.service" /etc/systemd/system/arena-ui.service
 mkdir -p /etc/systemd/system/getty@tty1.service.d

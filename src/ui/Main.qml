@@ -100,6 +100,9 @@ Window {
         onDesktopModeRequested: {
             console.log("[ARENA UI] Switch to Desktop Mode triggered")
             notificationPopup.showNotification("Switching to Desktop Session...")
+            if (typeof sessionBridge !== "undefined") {
+                sessionBridge.switchToDesktop()
+            }
         }
         onHudToggleRequested: {
             hudOverlay.isShown = !hudOverlay.isShown

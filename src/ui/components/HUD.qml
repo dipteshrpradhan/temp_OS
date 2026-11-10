@@ -1,4 +1,5 @@
 import QtQuick
+import ".."
 
 Item {
     id: root
@@ -104,13 +105,13 @@ Item {
                 color: "#1E293B"
             }
 
-            // Telemetry Grid
+            // Real-Time Telemetry Grid (Bound dynamically to TelemetryData)
             Grid {
                 columns: 3
                 spacing: 16
                 width: parent.width
 
-                // CPU
+                // CPU Box
                 GlassPanel {
                     width: 195
                     height: 85
@@ -120,12 +121,21 @@ Item {
                         anchors.centerIn: parent
                         spacing: 4
                         Text { text: "CPU USAGE"; font.pixelSize: 10; font.bold: true; color: "#94A3B8" }
-                        Text { text: "18.4 %"; font.pixelSize: 22; font.bold: true; color: "#00F0FF" }
-                        Text { text: "Temp: 48°C • 4.2 GHz"; font.pixelSize: 10; color: "#64748B" }
+                        Text {
+                            text: TelemetryData.cpuUsagePercent.toFixed(1) + " %"
+                            font.pixelSize: 22
+                            font.bold: true
+                            color: TelemetryData.cpuUsagePercent > 80 ? "#EF4444" : "#00F0FF"
+                        }
+                        Text {
+                            text: "Temp: " + TelemetryData.cpuTempC.toFixed(0) + "°C • " + TelemetryData.cpuFreqGhz.toFixed(1) + " GHz"
+                            font.pixelSize: 10
+                            color: "#64748B"
+                        }
                     }
                 }
 
-                // GPU
+                // GPU Box
                 GlassPanel {
                     width: 195
                     height: 85
@@ -135,12 +145,21 @@ Item {
                         anchors.centerIn: parent
                         spacing: 4
                         Text { text: "GPU USAGE"; font.pixelSize: 10; font.bold: true; color: "#94A3B8" }
-                        Text { text: "34.0 %"; font.pixelSize: 22; font.bold: true; color: "#38BDF8" }
-                        Text { text: "VRAM: 1.8 GB • 55°C"; font.pixelSize: 10; color: "#64748B" }
+                        Text {
+                            text: TelemetryData.gpuUsagePercent.toFixed(1) + " %"
+                            font.pixelSize: 22
+                            font.bold: true
+                            color: "#38BDF8"
+                        }
+                        Text {
+                            text: "VRAM: " + TelemetryData.vramUsedGb.toFixed(1) + " GB • " + TelemetryData.gpuTempC.toFixed(0) + "°C"
+                            font.pixelSize: 10
+                            color: "#64748B"
+                        }
                     }
                 }
 
-                // FPS & Latency
+                // FPS & V-Sync Box
                 GlassPanel {
                     width: 195
                     height: 85
@@ -150,8 +169,17 @@ Item {
                         anchors.centerIn: parent
                         spacing: 4
                         Text { text: "GAMESCOPE V-SYNC"; font.pixelSize: 10; font.bold: true; color: "#94A3B8" }
-                        Text { text: "60.0 FPS"; font.pixelSize: 22; font.bold: true; color: "#4ADE80" }
-                        Text { text: "Frame Time: 16.6 ms"; font.pixelSize: 10; color: "#64748B" }
+                        Text {
+                            text: TelemetryData.fps.toFixed(1) + " FPS"
+                            font.pixelSize: 22
+                            font.bold: true
+                            color: "#4ADE80"
+                        }
+                        Text {
+                            text: "Frame Time: " + TelemetryData.frameTimeMs.toFixed(1) + " ms"
+                            font.pixelSize: 10
+                            color: "#64748B"
+                        }
                     }
                 }
             }
@@ -170,47 +198,85 @@ Item {
 
                 Row {
                     spacing: 14
+
+                    // Esports Button
                     Rectangle {
                         width: 120
                         height: 36
                         radius: 8
-                        color: "#00F0FF"
+                        color: TelemetryData.activeProfile === "esports" ? "#00F0FF" : "#1E293B"
+                        border.color: TelemetryData.activeProfile === "esports" ? "#00F0FF" : "#334155"
+                        border.width: 1
                         Text {
                             anchors.centerIn: parent
                             text: "Esports (Low Lat)"
                             font.pixelSize: 11
                             font.bold: true
-                            color: "#06080C"
+                            color: TelemetryData.activeProfile === "esports" ? "#06080C" : "#94A3B8"
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                TelemetryData.setProfile("esports")
+                                if (typeof telemetryBackend !== "undefined") {
+                                    telemetryBackend.setProfile("esports")
+                                }
+                            }
                         }
                     }
+
+                    // Balanced Button
                     Rectangle {
                         width: 120
                         height: 36
                         radius: 8
-                        color: "#1E293B"
-                        border.color: "#334155"
+                        color: TelemetryData.activeProfile === "balanced" ? "#00F0FF" : "#1E293B"
+                        border.color: TelemetryData.activeProfile === "balanced" ? "#00F0FF" : "#334155"
                         border.width: 1
                         Text {
                             anchors.centerIn: parent
                             text: "Balanced"
                             font.pixelSize: 11
                             font.bold: true
-                            color: "#94A3B8"
+                            color: TelemetryData.activeProfile === "balanced" ? "#06080C" : "#94A3B8"
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                TelemetryData.setProfile("balanced")
+                                if (typeof telemetryBackend !== "undefined") {
+                                    telemetryBackend.setProfile("balanced")
+                                }
+                            }
                         }
                     }
+
+                    // Power Saver Button
                     Rectangle {
                         width: 120
                         height: 36
                         radius: 8
-                        color: "#1E293B"
-                        border.color: "#334155"
+                        color: TelemetryData.activeProfile === "powersave" ? "#00F0FF" : "#1E293B"
+                        border.color: TelemetryData.activeProfile === "powersave" ? "#00F0FF" : "#334155"
                         border.width: 1
                         Text {
                             anchors.centerIn: parent
                             text: "Power Saver"
                             font.pixelSize: 11
                             font.bold: true
-                            color: "#94A3B8"
+                            color: TelemetryData.activeProfile === "powersave" ? "#06080C" : "#94A3B8"
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                TelemetryData.setProfile("powersave")
+                                if (typeof telemetryBackend !== "undefined") {
+                                    telemetryBackend.setProfile("powersave")
+                                }
+                            }
                         }
                     }
                 }
