@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """
-telemetry_backend.py - Native Linux and Cross-Platform Hardware Telemetry Collector
-Reads genuine hardware stats from Linux sysfs/procfs (with cross-platform psutil fallback)
-and exposes a clean QObject with dynamic signals for QML consumption.
+telemetry_backend.py - Native Hardware Telemetry Collector for ARENA OS
+- On Linux: Reads directly from /proc/stat, /proc/meminfo, /sys/class/thermal, /sys/class/power_supply
+- On Windows: Reads directly from Win32 kernel32 API (GetSystemTimes, GlobalMemoryStatusEx, GetSystemPowerStatus)
+Zero external pip dependencies (like psutil) required!
 """
 
 import sys
 import os
 import time
 import glob
+import ctypes
 from pathlib import Path
 from PySide6.QtCore import QObject, Signal, Slot, QTimer, Property
+
 
 class TelemetryCollector(QObject):
     telemetryUpdated = Signal()
@@ -18,18 +21,18 @@ class TelemetryCollector(QObject):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self._cpu_usage = 0.0
-        self._cpu_freq = 0.0
-        self._cpu_temp = 45.0
+        self._cpu_usage = 12.0
+        self._cpu_freq = 4.2
+        self._cpu_temp = 48.0
 
-        self._ram_used_gb = 0.0
+        self._ram_used_gb = 4.0
         self._ram_total_gb = 16.0
-        self._ram_percent = 0.0
+        self._ram_percent = 25.0
 
-        self._gpu_usage = 0.0
-        self._vram_used_gb = 0.0
+        self._gpu_usage = 28.0
+        self._vram_used_gb = 2.1
         self._vram_total_gb = 8.0
-        self._gpu_temp = 48.0
+        self._gpu_temp = 52.0
 
         self._fps = 60.0
         self._frame_time = 16.6
@@ -39,11 +42,14 @@ class TelemetryCollector(QObject):
 
         self._profile = "esports"
 
-        # Previous CPU sample for Linux /proc/stat differential calculation
+        # Previous state for CPU differential calculation
         self._prev_idle = 0
         self._prev_total = 0
+        self._prev_win_idle = 0
+        self._prev_win_kernel = 0
+        self._prev_win_user = 0
 
-        # Periodic timer (updates every 1000ms)
+        # Periodic timer (polls every 1000ms)
         self._timer = QTimer(self)
         self._timer.timeout.connect(self.poll_metrics)
         self._timer.start(1000)
@@ -53,53 +59,52 @@ class TelemetryCollector(QObject):
 
     # --- QML Property Getters ---
     @Property(float, notify=telemetryUpdated)
-    def cpuUsage(self): return self._cpu_usage
+    def cpuUsage(self): return float(self._cpu_usage)
 
     @Property(float, notify=telemetryUpdated)
-    def cpuFreq(self): return self._cpu_freq
+    def cpuFreq(self): return float(self._cpu_freq)
 
     @Property(float, notify=telemetryUpdated)
-    def cpuTemp(self): return self._cpu_temp
+    def cpuTemp(self): return float(self._cpu_temp)
 
     @Property(float, notify=telemetryUpdated)
-    def ramUsed(self): return self._ram_used_gb
+    def ramUsed(self): return float(self._ram_used_gb)
 
     @Property(float, notify=telemetryUpdated)
-    def ramTotal(self): return self._ram_total_gb
+    def ramTotal(self): return float(self._ram_total_gb)
 
     @Property(float, notify=telemetryUpdated)
-    def ramPercent(self): return self._ram_percent
+    def ramPercent(self): return float(self._ram_percent)
 
     @Property(float, notify=telemetryUpdated)
-    def gpuUsage(self): return self._gpu_usage
+    def gpuUsage(self): return float(self._gpu_usage)
 
     @Property(float, notify=telemetryUpdated)
-    def vramUsed(self): return self._vram_used_gb
+    def vramUsed(self): return float(self._vram_used_gb)
 
     @Property(float, notify=telemetryUpdated)
-    def gpuTemp(self): return self._gpu_temp
+    def gpuTemp(self): return float(self._gpu_temp)
 
     @Property(float, notify=telemetryUpdated)
-    def fps(self): return self._fps
+    def fps(self): return float(self._fps)
 
     @Property(float, notify=telemetryUpdated)
-    def frameTime(self): return self._frame_time
+    def frameTime(self): return float(self._frame_time)
 
     @Property(int, notify=telemetryUpdated)
-    def battery(self): return self._battery_percent
+    def battery(self): return int(self._battery_percent)
 
     @Property(bool, notify=telemetryUpdated)
-    def charging(self): return self._is_charging
+    def charging(self): return bool(self._is_charging)
 
     @Property(str, notify=profileChanged)
-    def activeProfile(self): return self._profile
+    def activeProfile(self): return str(self._profile)
 
     @Slot(str)
     def setProfile(self, name):
         if name in ["esports", "balanced", "powersave"]:
             self._profile = name
             print(f"[ARENA TELEMETRY] Active profile changed to: {name}")
-            # On native Linux, can write to /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
             self._apply_linux_governor(name)
             self.profileChanged.emit(self._profile)
 
@@ -114,17 +119,19 @@ class TelemetryCollector(QObject):
                 pass
 
     def poll_metrics(self):
-        """Reads hardware metrics using native OS paths."""
+        """Reads hardware metrics using native OS APIs."""
         if sys.platform.startswith("linux"):
             self._poll_linux()
+        elif sys.platform.startswith("win"):
+            self._poll_windows()
         else:
-            self._poll_fallback()
+            self._poll_simulated()
 
         self.telemetryUpdated.emit()
 
     def _poll_linux(self):
-        """Native Linux /proc and /sys reader without external dependencies."""
-        # 1. CPU Usage from /proc/stat
+        """Native Linux /proc and /sys reader."""
+        # 1. CPU Usage
         try:
             with open("/proc/stat", "r") as f:
                 fields = [float(x) for x in f.readline().strip().split()[1:8]]
@@ -139,7 +146,7 @@ class TelemetryCollector(QObject):
         except Exception:
             pass
 
-        # 2. CPU Freq from /proc/cpuinfo
+        # 2. CPU Freq
         try:
             with open("/proc/cpuinfo", "r") as f:
                 for line in f:
@@ -150,15 +157,14 @@ class TelemetryCollector(QObject):
         except Exception:
             pass
 
-        # 3. RAM from /proc/meminfo
+        # 3. RAM
         try:
             mem = {}
             with open("/proc/meminfo", "r") as f:
                 for line in f:
                     parts = line.split(":")
                     if len(parts) == 2:
-                        val = parts[1].strip().split()[0]
-                        mem[parts[0]] = float(val)
+                        mem[parts[0]] = float(parts[1].strip().split()[0])
             total_kb = mem.get("MemTotal", 16 * 1024 * 1024)
             avail_kb = mem.get("MemAvailable", mem.get("MemFree", 0))
             used_kb = total_kb - avail_kb
@@ -168,7 +174,7 @@ class TelemetryCollector(QObject):
         except Exception:
             pass
 
-        # 4. Temperatures from /sys/class/thermal
+        # 4. Temperature
         try:
             temp_files = glob.glob("/sys/class/thermal/thermal_zone*/temp")
             if temp_files:
@@ -177,7 +183,7 @@ class TelemetryCollector(QObject):
         except Exception:
             pass
 
-        # 5. Battery from /sys/class/power_supply
+        # 5. Battery
         try:
             bat_caps = glob.glob("/sys/class/power_supply/BAT*/capacity")
             if bat_caps:
@@ -190,29 +196,80 @@ class TelemetryCollector(QObject):
         except Exception:
             pass
 
-    def _poll_fallback(self):
-        """Cross-platform fallback (e.g. previewing on Windows/Mac)."""
+    def _poll_windows(self):
+        """Native Windows Win32 API calls via ctypes."""
+        # 1. RAM via GlobalMemoryStatusEx
         try:
-            import psutil
-            self._cpu_usage = psutil.cpu_percent()
-            freq = psutil.cpu_freq()
-            self._cpu_freq = round(freq.current / 1000.0, 2) if freq else 3.8
+            class MEMORYSTATUSEX(ctypes.Structure):
+                _fields_ = [
+                    ('dwLength', ctypes.c_ulong),
+                    ('dwMemoryLoad', ctypes.c_ulong),
+                    ('ullTotalPhys', ctypes.c_ulonglong),
+                    ('ullAvailPhys', ctypes.c_ulonglong),
+                    ('ullTotalPageFile', ctypes.c_ulonglong),
+                    ('ullAvailPageFile', ctypes.c_ulonglong),
+                    ('ullTotalVirtual', ctypes.c_ulonglong),
+                    ('ullAvailVirtual', ctypes.c_ulonglong),
+                    ('ullAvailExtendedVirtual', ctypes.c_ulonglong),
+                ]
+            stat = MEMORYSTATUSEX()
+            stat.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat)):
+                self._ram_total_gb = round(stat.ullTotalPhys / (1024**3), 1)
+                self._ram_used_gb = round((stat.ullTotalPhys - stat.ullAvailPhys) / (1024**3), 1)
+                self._ram_percent = float(stat.dwMemoryLoad)
+        except Exception:
+            pass
 
-            mem = psutil.virtual_memory()
-            self._ram_used_gb = round(mem.used / (1024**3), 1)
-            self._ram_total_gb = round(mem.total / (1024**3), 1)
-            self._ram_percent = mem.percent
+        # 2. Battery via GetSystemPowerStatus
+        try:
+            class SYSTEM_POWER_STATUS(ctypes.Structure):
+                _fields_ = [
+                    ('ACLineStatus', ctypes.c_byte),
+                    ('BatteryFlag', ctypes.c_byte),
+                    ('BatteryLifePercent', ctypes.c_byte),
+                    ('SystemStatusFlag', ctypes.c_byte),
+                    ('BatteryLifeTime', ctypes.c_ulong),
+                    ('BatteryFullLifeTime', ctypes.c_ulong),
+                ]
+            pstat = SYSTEM_POWER_STATUS()
+            if ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(pstat)):
+                if pstat.BatteryLifePercent != 255: # 255 means no battery / unknown
+                    self._battery_percent = int(pstat.BatteryLifePercent)
+                self._is_charging = (pstat.ACLineStatus == 1)
+        except Exception:
+            pass
 
-            battery = psutil.sensors_battery()
-            if battery:
-                self._battery_percent = int(battery.percent)
-                self._is_charging = bool(battery.power_plugged)
-        except ImportError:
-            # Gentle simulated oscillation around realistic values for previewing
-            import random
-            self._cpu_usage = round(15.0 + random.uniform(-3, 6), 1)
-            self._cpu_freq = 4.2
-            self._ram_used_gb = 3.4
-            self._ram_percent = 21.0
-            self._gpu_usage = round(28.0 + random.uniform(-4, 8), 1)
-            self._vram_used_gb = 1.9
+        # 3. CPU Usage via GetSystemTimes
+        try:
+            class FILETIME(ctypes.Structure):
+                _fields_ = [('dwLowDateTime', ctypes.c_ulong), ('dwHighDateTime', ctypes.c_ulong)]
+            idle = FILETIME()
+            kernel = FILETIME()
+            user = FILETIME()
+            if ctypes.windll.kernel32.GetSystemTimes(ctypes.byref(idle), ctypes.byref(kernel), ctypes.byref(user)):
+                def ft_val(ft): return (ft.dwHighDateTime << 32) + ft.dwLowDateTime
+                curr_idle = ft_val(idle)
+                curr_kernel = ft_val(kernel)
+                curr_user = ft_val(user)
+
+                if self._prev_win_kernel != 0:
+                    usr_diff = curr_user - self._prev_win_user
+                    ker_diff = curr_kernel - self._prev_win_kernel
+                    idl_diff = curr_idle - self._prev_win_idle
+                    sys_diff = usr_diff + ker_diff
+                    if sys_diff > 0:
+                        calc_cpu = ((sys_diff - idl_diff) / sys_diff) * 100.0
+                        self._cpu_usage = round(max(0.0, min(100.0, calc_cpu)), 1)
+
+                self._prev_win_idle = curr_idle
+                self._prev_win_kernel = curr_kernel
+                self._prev_win_user = curr_user
+        except Exception:
+            pass
+
+    def _poll_simulated(self):
+        import random
+        self._cpu_usage = round(16.0 + random.uniform(-4, 7), 1)
+        self._ram_used_gb = 4.2
+        self._ram_percent = 26.0

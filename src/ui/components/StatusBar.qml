@@ -12,6 +12,12 @@ Item {
     signal desktopModeRequested()
     signal hudToggleRequested()
 
+    // Real-time values bound directly to backend if present, else fallback
+    readonly property real cpuVal: (typeof telemetryBackend !== "undefined") ? telemetryBackend.cpuUsage : 18.5
+    readonly property real ramVal: (typeof telemetryBackend !== "undefined") ? telemetryBackend.ramUsed : 4.0
+    readonly property int batVal: (typeof telemetryBackend !== "undefined") ? telemetryBackend.battery : 94
+    readonly property bool chargingVal: (typeof telemetryBackend !== "undefined") ? telemetryBackend.charging : true
+
     GlassPanel {
         anchors.fill: parent
         panelColor: "#D90B0E14"
@@ -91,34 +97,30 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 18
 
-            // Live Dynamic Hardware Telemetry (Safe checks against undefined)
+            // Live Dynamic Hardware Telemetry (Bound directly to telemetryBackend)
             Row {
                 spacing: 14
                 anchors.verticalCenter: parent.verticalCenter
 
                 Text {
-                    text: "CPU: " + ((typeof TelemetryData !== "undefined" && TelemetryData.cpuUsagePercent !== undefined) ? TelemetryData.cpuUsagePercent.toFixed(1) : "18.5") + "%"
+                    text: "CPU: " + root.cpuVal.toFixed(1) + "%"
                     font.pixelSize: 12
                     font.bold: true
-                    color: ((typeof TelemetryData !== "undefined" && TelemetryData.cpuUsagePercent > 80) ? "#EF4444" : "#00F0FF")
+                    color: root.cpuVal > 80 ? "#EF4444" : "#00F0FF"
                 }
 
                 Text {
-                    text: "RAM: " + ((typeof TelemetryData !== "undefined" && TelemetryData.ramUsedGb !== undefined) ? TelemetryData.ramUsedGb.toFixed(1) : "3.2") + "G"
+                    text: "RAM: " + root.ramVal.toFixed(1) + "G"
                     font.pixelSize: 12
                     font.bold: true
                     color: "#38BDF8"
                 }
 
                 Text {
-                    text: {
-                        var bat = (typeof TelemetryData !== "undefined" && TelemetryData.batteryPercent !== undefined) ? TelemetryData.batteryPercent : 94
-                        var charging = (typeof TelemetryData !== "undefined" && TelemetryData.isBatteryCharging) ? " ⚡" : ""
-                        return "BAT: " + bat + "%" + charging
-                    }
+                    text: "BAT: " + root.batVal + "%" + (root.chargingVal ? " ⚡" : "")
                     font.pixelSize: 12
                     font.bold: true
-                    color: ((typeof TelemetryData !== "undefined" && TelemetryData.batteryPercent < 20) ? "#EF4444" : "#4ADE80")
+                    color: root.batVal < 20 ? "#EF4444" : "#4ADE80"
                 }
             }
 

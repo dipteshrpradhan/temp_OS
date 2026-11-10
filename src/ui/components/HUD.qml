@@ -17,6 +17,23 @@ Item {
         root.opacity = isShown ? 1.0 : 0.0
     }
 
+    // Direct bindings to telemetryBackend with fallback
+    readonly property real cpuUsage: (typeof telemetryBackend !== "undefined") ? telemetryBackend.cpuUsage : 18.5
+    readonly property real cpuFreq: (typeof telemetryBackend !== "undefined") ? telemetryBackend.cpuFreq : 4.2
+    readonly property real cpuTemp: (typeof telemetryBackend !== "undefined") ? telemetryBackend.cpuTemp : 48.0
+
+    readonly property real ramUsed: (typeof telemetryBackend !== "undefined") ? telemetryBackend.ramUsed : 4.0
+    readonly property real ramTotal: (typeof telemetryBackend !== "undefined") ? telemetryBackend.ramTotal : 16.0
+
+    readonly property real gpuUsage: (typeof telemetryBackend !== "undefined") ? telemetryBackend.gpuUsage : 34.0
+    readonly property real vramUsed: (typeof telemetryBackend !== "undefined") ? telemetryBackend.vramUsed : 1.8
+    readonly property real gpuTemp: (typeof telemetryBackend !== "undefined") ? telemetryBackend.gpuTemp : 55.0
+
+    readonly property real fpsVal: (typeof telemetryBackend !== "undefined") ? telemetryBackend.fps : 60.0
+    readonly property real frameTimeVal: (typeof telemetryBackend !== "undefined") ? telemetryBackend.frameTime : 16.6
+
+    readonly property string currentProfile: (typeof telemetryBackend !== "undefined") ? telemetryBackend.activeProfile : "esports"
+
     // Modal Dimmer
     Rectangle {
         anchors.fill: parent
@@ -105,7 +122,7 @@ Item {
                 color: "#1E293B"
             }
 
-            // Real-Time Telemetry Grid (Safe bound to TelemetryData)
+            // Real-Time Telemetry Grid
             Grid {
                 columns: 3
                 spacing: 16
@@ -122,14 +139,13 @@ Item {
                         spacing: 4
                         Text { text: "CPU USAGE"; font.pixelSize: 10; font.bold: true; color: "#94A3B8" }
                         Text {
-                            text: ((typeof TelemetryData !== "undefined" && TelemetryData.cpuUsagePercent !== undefined) ? TelemetryData.cpuUsagePercent.toFixed(1) : "18.5") + " %"
+                            text: root.cpuUsage.toFixed(1) + " %"
                             font.pixelSize: 22
                             font.bold: true
-                            color: ((typeof TelemetryData !== "undefined" && TelemetryData.cpuUsagePercent > 80) ? "#EF4444" : "#00F0FF")
+                            color: root.cpuUsage > 80 ? "#EF4444" : "#00F0FF"
                         }
                         Text {
-                            text: "Temp: " + ((typeof TelemetryData !== "undefined" && TelemetryData.cpuTempC !== undefined) ? TelemetryData.cpuTempC.toFixed(0) : "48") + "°C • " +
-                                  ((typeof TelemetryData !== "undefined" && TelemetryData.cpuFreqGhz !== undefined) ? TelemetryData.cpuFreqGhz.toFixed(1) : "4.2") + " GHz"
+                            text: "Temp: " + root.cpuTemp.toFixed(0) + "°C • " + root.cpuFreq.toFixed(1) + " GHz"
                             font.pixelSize: 10
                             color: "#64748B"
                         }
@@ -147,14 +163,13 @@ Item {
                         spacing: 4
                         Text { text: "GPU USAGE"; font.pixelSize: 10; font.bold: true; color: "#94A3B8" }
                         Text {
-                            text: ((typeof TelemetryData !== "undefined" && TelemetryData.gpuUsagePercent !== undefined) ? TelemetryData.gpuUsagePercent.toFixed(1) : "34.0") + " %"
+                            text: root.gpuUsage.toFixed(1) + " %"
                             font.pixelSize: 22
                             font.bold: true
                             color: "#38BDF8"
                         }
                         Text {
-                            text: "VRAM: " + ((typeof TelemetryData !== "undefined" && TelemetryData.vramUsedGb !== undefined) ? TelemetryData.vramUsedGb.toFixed(1) : "1.8") + " GB • " +
-                                  ((typeof TelemetryData !== "undefined" && TelemetryData.gpuTempC !== undefined) ? TelemetryData.gpuTempC.toFixed(0) : "55") + "°C"
+                            text: "VRAM: " + root.vramUsed.toFixed(1) + " GB • " + root.gpuTemp.toFixed(0) + "°C"
                             font.pixelSize: 10
                             color: "#64748B"
                         }
@@ -172,13 +187,13 @@ Item {
                         spacing: 4
                         Text { text: "GAMESCOPE V-SYNC"; font.pixelSize: 10; font.bold: true; color: "#94A3B8" }
                         Text {
-                            text: ((typeof TelemetryData !== "undefined" && TelemetryData.fps !== undefined) ? TelemetryData.fps.toFixed(1) : "60.0") + " FPS"
+                            text: root.fpsVal.toFixed(1) + " FPS"
                             font.pixelSize: 22
                             font.bold: true
                             color: "#4ADE80"
                         }
                         Text {
-                            text: "Frame Time: " + ((typeof TelemetryData !== "undefined" && TelemetryData.frameTimeMs !== undefined) ? TelemetryData.frameTimeMs.toFixed(1) : "16.6") + " ms"
+                            text: "Frame Time: " + root.frameTimeVal.toFixed(1) + " ms"
                             font.pixelSize: 10
                             color: "#64748B"
                         }
@@ -206,22 +221,22 @@ Item {
                         width: 120
                         height: 36
                         radius: 8
-                        color: (typeof TelemetryData !== "undefined" && TelemetryData.activeProfile === "esports") ? "#00F0FF" : "#1E293B"
-                        border.color: (typeof TelemetryData !== "undefined" && TelemetryData.activeProfile === "esports") ? "#00F0FF" : "#334155"
+                        color: root.currentProfile === "esports" ? "#00F0FF" : "#1E293B"
+                        border.color: root.currentProfile === "esports" ? "#00F0FF" : "#334155"
                         border.width: 1
                         Text {
                             anchors.centerIn: parent
                             text: "Esports (Low Lat)"
                             font.pixelSize: 11
                             font.bold: true
-                            color: (typeof TelemetryData !== "undefined" && TelemetryData.activeProfile === "esports") ? "#06080C" : "#94A3B8"
+                            color: root.currentProfile === "esports" ? "#06080C" : "#94A3B8"
                         }
                         MouseArea {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
-                                if (typeof TelemetryData !== "undefined") {
-                                    TelemetryData.setProfile("esports")
+                                if (typeof telemetryBackend !== "undefined") {
+                                    telemetryBackend.setProfile("esports")
                                 }
                             }
                         }
@@ -232,22 +247,22 @@ Item {
                         width: 120
                         height: 36
                         radius: 8
-                        color: (typeof TelemetryData !== "undefined" && TelemetryData.activeProfile === "balanced") ? "#00F0FF" : "#1E293B"
-                        border.color: (typeof TelemetryData !== "undefined" && TelemetryData.activeProfile === "balanced") ? "#00F0FF" : "#334155"
+                        color: root.currentProfile === "balanced" ? "#00F0FF" : "#1E293B"
+                        border.color: root.currentProfile === "balanced" ? "#00F0FF" : "#334155"
                         border.width: 1
                         Text {
                             anchors.centerIn: parent
                             text: "Balanced"
                             font.pixelSize: 11
                             font.bold: true
-                            color: (typeof TelemetryData !== "undefined" && TelemetryData.activeProfile === "balanced") ? "#06080C" : "#94A3B8"
+                            color: root.currentProfile === "balanced" ? "#06080C" : "#94A3B8"
                         }
                         MouseArea {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
-                                if (typeof TelemetryData !== "undefined") {
-                                    TelemetryData.setProfile("balanced")
+                                if (typeof telemetryBackend !== "undefined") {
+                                    telemetryBackend.setProfile("balanced")
                                 }
                             }
                         }
@@ -258,22 +273,22 @@ Item {
                         width: 120
                         height: 36
                         radius: 8
-                        color: (typeof TelemetryData !== "undefined" && TelemetryData.activeProfile === "powersave") ? "#00F0FF" : "#1E293B"
-                        border.color: (typeof TelemetryData !== "undefined" && TelemetryData.activeProfile === "powersave") ? "#00F0FF" : "#334155"
+                        color: root.currentProfile === "powersave" ? "#00F0FF" : "#1E293B"
+                        border.color: root.currentProfile === "powersave" ? "#00F0FF" : "#334155"
                         border.width: 1
                         Text {
                             anchors.centerIn: parent
                             text: "Power Saver"
                             font.pixelSize: 11
                             font.bold: true
-                            color: (typeof TelemetryData !== "undefined" && TelemetryData.activeProfile === "powersave") ? "#06080C" : "#94A3B8"
+                            color: root.currentProfile === "powersave" ? "#06080C" : "#94A3B8"
                         }
                         MouseArea {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
-                                if (typeof TelemetryData !== "undefined") {
-                                    TelemetryData.setProfile("powersave")
+                                if (typeof telemetryBackend !== "undefined") {
+                                    telemetryBackend.setProfile("powersave")
                                 }
                             }
                         }

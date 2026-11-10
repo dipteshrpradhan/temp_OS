@@ -52,39 +52,14 @@ def main():
         print(f"[ERROR] Could not find Main.qml at {main_qml}")
         sys.exit(1)
 
-    # Instantiate live hardware telemetry collector
+    # Instantiate live hardware telemetry collector & session bridge
     telemetry_collector = TelemetryCollector()
     session_bridge = SessionBridge()
 
-    # Expose backends as QML context properties
+    # Expose backends as QML context properties BEFORE loading QML
     ctx = engine.rootContext()
     ctx.setContextProperty("telemetryBackend", telemetry_collector)
     ctx.setContextProperty("sessionBridge", session_bridge)
-
-    # Sync telemetry collector to QML TelemetryData singleton on every update
-    def sync_telemetry():
-        root_objs = engine.rootObjects()
-        if not root_objs:
-            return
-        metrics = {
-            "cpuUsage": telemetry_collector.cpuUsage,
-            "cpuFreq": telemetry_collector.cpuFreq,
-            "cpuTemp": telemetry_collector.cpuTemp,
-            "ramUsed": telemetry_collector.ramUsed,
-            "ramTotal": telemetry_collector.ramTotal,
-            "ramPercent": telemetry_collector.ramPercent,
-            "gpuUsage": telemetry_collector.gpuUsage,
-            "vramUsed": telemetry_collector.vramUsed,
-            "gpuTemp": telemetry_collector.gpuTemp,
-            "fps": telemetry_collector.fps,
-            "frameTime": telemetry_collector.frameTime,
-            "battery": telemetry_collector.battery,
-            "charging": telemetry_collector.charging
-        }
-        # In QML, invoke TelemetryData.updateMetrics
-        engine.evaluate(f"TelemetryData.updateMetrics({json.dumps(metrics)})")
-
-    telemetry_collector.telemetryUpdated.connect(sync_telemetry)
 
     # Load games catalog from JSON directly into engine initial properties
     if games_json.exists():
@@ -100,7 +75,7 @@ def main():
     print("       ARENA OS — Live UI Shell Preview           ")
     print("==================================================")
     print(f"Loading QML from: {main_qml}")
-    print("Live Telemetry: ACTIVE (polling CPU / RAM / Battery)")
+    print("Live Telemetry: ACTIVE (polling native CPU / RAM / Battery)")
     print("Controls:")
     print("  • Arrow Keys [Left / Right]: Navigate games")
     print("  • [Enter] / [Space]: Launch selected title")
@@ -114,9 +89,6 @@ def main():
     if not engine.rootObjects():
         print("[ERROR] Failed to load QML root object.")
         sys.exit(1)
-
-    # Initial sync
-    sync_telemetry()
 
     sys.exit(app.exec())
 
