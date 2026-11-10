@@ -6,7 +6,11 @@ Runs the Qt 6 / QML interface locally on your host machine.
 
 import sys
 import os
+import json
 from pathlib import Path
+
+# Allow local file access in QML
+os.environ["QML_XHR_ALLOW_FILE_READ"] = "1"
 
 try:
     from PySide6.QtGui import QGuiApplication
@@ -27,10 +31,17 @@ def main():
 
     ui_dir = Path(__file__).resolve().parent / "src" / "ui"
     main_qml = ui_dir / "Main.qml"
+    games_json = ui_dir / "games.json"
 
     if not main_qml.exists():
         print(f"[ERROR] Could not find Main.qml at {main_qml}")
         sys.exit(1)
+
+    # Load games catalog from JSON directly into engine initial properties
+    if games_json.exists():
+        with open(games_json, "r", encoding="utf-8") as f:
+            games_data = json.load(f)
+        engine.setInitialProperties({"allGames": games_data})
 
     # Add components directory to QML import path
     engine.addImportPath(str(ui_dir))
