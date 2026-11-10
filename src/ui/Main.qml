@@ -1,3 +1,4 @@
+import "../desktop"
 import QtQuick
 import QtQuick.Window
 import "components"
@@ -295,9 +296,20 @@ Window {
     SessionTransitionOverlay {
         id: transitionOverlay
         onTransitionCompleted: {
+            desktopSurface.showDesktop()
+            transitionOverlay.opacity = 0.0
             if (typeof sessionBridge !== "undefined") {
                 sessionBridge.switchToDesktop()
             }
+        }
+    }
+
+    // Active KDE Plasma Crimson Desktop Mode Surface
+    DesktopSurface {
+        id: desktopSurface
+        onReturnToGamingRequested: {
+            desktopSurface.hideDesktop()
+            notificationPopup.showNotification("Returning to Gaming Mode...")
         }
     }
 
