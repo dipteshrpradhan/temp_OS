@@ -75,7 +75,7 @@ Item {
                     }
                 }
 
-                Item { Layout.fillWidth: true; width: 120 }
+                Item { width: 120; height: 1 }
 
                 // Close Button
                 Rectangle {
