@@ -2,7 +2,8 @@
 """
 preview_ui.py - Live Desktop Preview Runner for ARENA OS UI Shell
 Runs the Qt 6 / QML interface locally on your host machine
-with active live hardware telemetry and mock session actions.
+with active live hardware telemetry, functional terminal, real filesystem,
+itch.io store, and browser navigation.
 """
 
 import sys
@@ -23,28 +24,29 @@ except ImportError:
     print("    pip install PySide6\n")
     sys.exit(1)
 
-# Import the native telemetry collector
+# Import native backends
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src" / "ui"))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src" / "desktop"))
 from telemetry_backend import TelemetryCollector
+from desktop_backend import DesktopBackend
 
 
 class SessionBridge(QObject):
     """Bridge for session management actions (like Switch to Desktop)."""
     @Slot()
     def switchToDesktop(self):
-        print("\n[SESSION BRIDGE] Switch to Desktop Mode triggered!")
-        print("  → On ARENA OS Linux, this runs: /usr/bin/arena-switch-session desktop")
-        print("  → Stoppping Gamescope shell and launching secondary desktop (Plasma / GNOME).\n")
+        print("\n[SESSION BRIDGE] Switch to Desktop Mode active!")
 
 
 def main():
     app = QGuiApplication(sys.argv)
-    app.setApplicationName("ARENA OS Shell Preview")
+    app.setApplicationName("ARENA OS Shell")
     app.setOrganizationName("ArenaOS")
 
     engine = QQmlApplicationEngine()
 
     ui_dir = Path(__file__).resolve().parent / "src" / "ui"
+    desktop_dir = Path(__file__).resolve().parent / "src" / "desktop"
     main_qml = ui_dir / "Main.qml"
     games_json = ui_dir / "games.json"
 
@@ -52,13 +54,15 @@ def main():
         print(f"[ERROR] Could not find Main.qml at {main_qml}")
         sys.exit(1)
 
-    # Instantiate live hardware telemetry collector & session bridge
+    # Instantiate native collectors & bridges
     telemetry_collector = TelemetryCollector()
+    desktop_backend = DesktopBackend()
     session_bridge = SessionBridge()
 
     # Expose backends as QML context properties BEFORE loading QML
     ctx = engine.rootContext()
     ctx.setContextProperty("telemetryBackend", telemetry_collector)
+    ctx.setContextProperty("desktopBackend", desktop_backend)
     ctx.setContextProperty("sessionBridge", session_bridge)
 
     # Load games catalog from JSON directly into engine initial properties
@@ -67,21 +71,18 @@ def main():
             games_data = json.load(f)
         engine.setInitialProperties({"allGames": games_data})
 
-    # Add components directory to QML import path
+    # Add QML import paths
     engine.addImportPath(str(ui_dir))
     engine.addImportPath(str(ui_dir / "components"))
+    engine.addImportPath(str(desktop_dir))
+    engine.addImportPath(str(desktop_dir / "components"))
 
     print("==================================================")
-    print("       ARENA OS — Live UI Shell Preview           ")
+    print("       ARENA OS — Full Workstation & UI Shell     ")
     print("==================================================")
     print(f"Loading QML from: {main_qml}")
-    print("Live Telemetry: ACTIVE (polling native CPU / RAM / Battery)")
-    print("Controls:")
-    print("  • Arrow Keys [Left / Right]: Navigate games")
-    print("  • [Enter] / [Space]: Launch selected title")
-    print("  • [Ctrl + G]: Toggle hardware telemetry HUD")
-    print("  • [Esc]: Close HUD overlay")
-    print("  • [Desktop Mode Button]: Triggers session switch")
+    print("Live Telemetry: ACTIVE")
+    print("Desktop Apps: Terminal, File Explorer, itch.io, Web")
     print("==================================================")
 
     engine.load(str(main_qml))

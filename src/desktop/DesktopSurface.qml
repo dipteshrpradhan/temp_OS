@@ -34,7 +34,7 @@ Item {
         anchors.left: parent.left
         anchors.top: parent.top
         anchors.margins: 28
-        spacing: 16
+        spacing: 14
 
         // Return to Gaming Mode Shortcut
         DesktopIcon {
@@ -47,111 +47,70 @@ Item {
             }
         }
 
-        // Terminal Console
+        // Real Interactive Terminal Console
         DesktopIcon {
             title: "Terminal"
             iconText: "⚡"
             accentColor: "#DC2626"
             onExecuted: {
-                console.log("[DESKTOP] Launching Gamer Terminal...")
-                desktopNotify.show("Opening Terminal (Gamer Shell)...")
+                terminalWin.openWindow()
             }
         }
 
-        // Web Browser
+        // Real File System Explorer
+        DesktopIcon {
+            title: "Files"
+            iconText: "📁"
+            accentColor: "#EF4444"
+            onExecuted: {
+                fileManagerWin.openWindow()
+            }
+        }
+
+        // Web Navigator / Browser
         DesktopIcon {
             title: "Web Browser"
             iconText: "🌐"
             accentColor: "#F87171"
             onExecuted: {
-                console.log("[DESKTOP] Launching Web Browser...")
-                desktopNotify.show("Opening Web Browser...")
+                browserWin.openWindow()
             }
         }
 
-        // Game Store & Mods
+        // itch.io Game Store
         DesktopIcon {
-            title: "Game Store"
+            title: "itch.io Store"
             iconText: "🕹️"
-            accentColor: "#EF4444"
+            accentColor: "#FA5C5C"
             onExecuted: {
-                console.log("[DESKTOP] Launching Game Store / itch.io...")
-                desktopNotify.show("Opening Game Store & Mods...")
+                itchStoreWin.openWindow()
             }
         }
     }
 
-    // 3. Mock Window (e.g. Terminal or Welcome Window on double-click)
-    Rectangle {
-        id: sampleWindow
-        width: 480
-        height: 280
-        anchors.centerIn: parent
-        radius: 12
-        color: "#E60B0E14"
-        border.color: "#EF4444"
-        border.width: 1.5
-        visible: false
+    // 3. Functional Application Windows (Draggable!)
+    TerminalWindow {
+        id: terminalWin
+        x: (root.width - width) / 2 - 40
+        y: (root.height - height) / 2 - 30
+    }
 
-        Column {
-            anchors.fill: parent
+    FileManagerWindow {
+        id: fileManagerWin
+        x: (root.width - width) / 2 + 20
+        y: (root.height - height) / 2 - 10
+    }
 
-            // Window Header Bar
-            Rectangle {
-                width: parent.width
-                height: 34
-                radius: 12
-                color: "#1A0608"
+    ItchStoreWindow {
+        id: itchStoreWin
+        x: (root.width - width) / 2
+        y: (root.height - height) / 2 - 20
+    }
 
-                Row {
-                    anchors.left: parent.left
-                    anchors.leftMargin: 12
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 8
-                    Text { text: "⚡"; font.pixelSize: 13 }
-                    Text {
-                        text: "gamer@arena-os: ~"
-                        font.pixelSize: 12
-                        font.bold: true
-                        color: "#EF4444"
-                    }
-                }
-
-                Rectangle {
-                    width: 24
-                    height: 24
-                    radius: 6
-                    color: "#260C0E"
-                    anchors.right: parent.right
-                    anchors.rightMargin: 8
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: "✕"
-                        font.pixelSize: 11
-                        color: "#F87171"
-                    }
-
-                    MouseArea {
-                        anchors.fill: parent
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: sampleWindow.visible = false
-                    }
-                }
-            }
-
-            // Window Body
-            Text {
-                anchors.fill: parent
-                anchors.margins: 14
-                anchors.topMargin: 44
-                text: "[gamer@arena-os ~]$ uname -a\nLinux arena-os 6.13.0-arena #1 SMP PREEMPT_DYNAMIC x86_64\n[gamer@arena-os ~]$ echo 'KDE Plasma Wayland Session active.'\nKDE Plasma Wayland Session active.\n[gamer@arena-os ~]$ _"
-                font.family: "Monospace"
-                font.pixelSize: 12
-                color: "#F8FAFC"
-            }
-        }
+    BrowserWindow {
+        id: browserWin
+        x: (root.width - width) / 2 + 40
+        y: (root.height - height) / 2 + 10
     }
 
     // 4. KDE Plasma Bottom Taskbar Panel
@@ -193,36 +152,41 @@ Item {
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: sampleWindow.visible = !sampleWindow.visible
+                    onClicked: terminalWin.openWindow()
                 }
             }
 
-            // Pinned Taskbar App Icons
+            // Pinned Taskbar App Icons (Launch functional windows)
             Rectangle {
-                width: 34
-                height: 34
-                radius: 6
-                color: "#101622"
+                width: 34; height: 34; radius: 6
+                color: terminalWin.visible ? "#260C0E" : "#101622"
+                border.color: terminalWin.visible ? "#EF4444" : "transparent"
                 Text { anchors.centerIn: parent; text: "⚡"; font.pixelSize: 16 }
-                MouseArea { anchors.fill: parent; onClicked: sampleWindow.visible = true }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: terminalWin.openWindow() }
             }
 
             Rectangle {
-                width: 34
-                height: 34
-                radius: 6
-                color: "#101622"
-                Text { anchors.centerIn: parent; text: "🌐"; font.pixelSize: 16 }
-                MouseArea { anchors.fill: parent; onClicked: desktopNotify.show("Opening Web Browser...") }
-            }
-
-            Rectangle {
-                width: 34
-                height: 34
-                radius: 6
-                color: "#101622"
+                width: 34; height: 34; radius: 6
+                color: fileManagerWin.visible ? "#260C0E" : "#101622"
+                border.color: fileManagerWin.visible ? "#EF4444" : "transparent"
                 Text { anchors.centerIn: parent; text: "📁"; font.pixelSize: 16 }
-                MouseArea { anchors.fill: parent; onClicked: desktopNotify.show("Opening Dolphin File Manager...") }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: fileManagerWin.openWindow() }
+            }
+
+            Rectangle {
+                width: 34; height: 34; radius: 6
+                color: browserWin.visible ? "#260C0E" : "#101622"
+                border.color: browserWin.visible ? "#EF4444" : "transparent"
+                Text { anchors.centerIn: parent; text: "🌐"; font.pixelSize: 16 }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: browserWin.openWindow() }
+            }
+
+            Rectangle {
+                width: 34; height: 34; radius: 6
+                color: itchStoreWin.visible ? "#260C0E" : "#101622"
+                border.color: itchStoreWin.visible ? "#FA5C5C" : "transparent"
+                Text { anchors.centerIn: parent; text: "🕹️"; font.pixelSize: 16 }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: itchStoreWin.openWindow() }
             }
         }
 
@@ -290,51 +254,15 @@ Item {
         }
     }
 
-    // Quick Notification Pill
-    Rectangle {
-        id: desktopNotify
-        height: 36
-        width: notifyMsg.width + 36
-        radius: 18
-        color: "#E60B0E14"
-        border.color: "#EF4444"
-        border.width: 1
-        anchors.bottom: taskbar.top
-        anchors.bottomMargin: 16
-        anchors.horizontalCenter: parent.horizontalCenter
-        visible: opacity > 0
-        opacity: 0.0
-
-        Behavior on opacity {
-            NumberAnimation { duration: 180 }
-        }
-
-        Text {
-            id: notifyMsg
-            anchors.centerIn: parent
-            font.pixelSize: 12
-            font.bold: true
-            color: "#EF4444"
-        }
-
-        Timer {
-            id: notifyTimer
-            interval: 2000
-            onTriggered: desktopNotify.opacity = 0.0
-        }
-
-        function show(msg) {
-            notifyMsg.text = msg
-            desktopNotify.opacity = 1.0
-            notifyTimer.restart()
-        }
-    }
-
     function showDesktop() {
         root.opacity = 1.0
     }
 
     function hideDesktop() {
+        terminalWin.visible = false
+        fileManagerWin.visible = false
+        itchStoreWin.visible = false
+        browserWin.visible = false
         root.opacity = 0.0
     }
 }
