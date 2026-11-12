@@ -1,7 +1,7 @@
-import "../desktop"
 import QtQuick
 import QtQuick.Window
 import "components"
+import "../desktop"
 
 Window {
     id: window
@@ -10,8 +10,11 @@ Window {
     minimumWidth: 960
     minimumHeight: 600
     visible: true
+    visibility: (Qt.platform.os === "linux") ? Window.FullScreen : Window.Windowed
     title: "ARENA OS Shell"
     color: "#06080C"
+
+    property bool isUnlocked: false
 
     // Default fallback catalog if not injected from host runner
     property var allGames: [
@@ -97,11 +100,11 @@ Window {
         heroArtSource: (window.currentSelectedGame && window.currentSelectedGame.heroArt) ? window.currentSelectedGame.heroArt : ""
     }
 
-    // Container for Gaming Shell (Cleanly hidden when in Desktop Mode)
+    // Container for Gaming Shell (Cleanly hidden when locked or in Desktop Mode)
     Item {
         id: gamingContainer
         anchors.fill: parent
-        visible: desktopSurface.opacity < 0.95
+        visible: window.isUnlocked && desktopSurface.opacity < 0.95
 
         // Top Status & Navigation Bar
         StatusBar {
@@ -112,6 +115,12 @@ Window {
             }
             onHudToggleRequested: {
                 hudOverlay.isShown = !hudOverlay.isShown
+            }
+            onSettingsRequested: {
+                settingsModal.isShown = true
+            }
+            onPowerMenuRequested: {
+                powerMenu.isShown = true
             }
         }
 
@@ -127,131 +136,131 @@ Window {
             anchors.leftMargin: 40
             anchors.rightMargin: 40
 
-        Column {
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: window.height < 700 ? 6 : 12
-            width: Math.min(parent.width * 0.65, 750)
+            Column {
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: window.height < 700 ? 6 : 12
+                width: Math.min(parent.width * 0.65, 750)
 
-            // Highlight Tag
-            Row {
-                spacing: 8
-                Rectangle {
-                    width: 8
-                    height: 8
-                    radius: 4
-                    color: window.currentSelectedGame ? window.currentSelectedGame.bannerColor : "#00F0FF"
-                    anchors.verticalCenter: parent.verticalCenter
+                // Highlight Tag
+                Row {
+                    spacing: 8
+                    Rectangle {
+                        width: 8
+                        height: 8
+                        radius: 4
+                        color: window.currentSelectedGame ? window.currentSelectedGame.bannerColor : "#00F0FF"
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                    Text {
+                        text: window.currentSelectedGame ? window.currentSelectedGame.genre.toUpperCase() : "FEATURED"
+                        font.pixelSize: window.height < 700 ? 10 : 12
+                        font.bold: true
+                        font.letterSpacing: 1.5
+                        color: window.currentSelectedGame ? window.currentSelectedGame.bannerColor : "#00F0FF"
+                    }
                 }
+
+                // Big Game Title
                 Text {
-                    text: window.currentSelectedGame ? window.currentSelectedGame.genre.toUpperCase() : "FEATURED"
-                    font.pixelSize: window.height < 700 ? 10 : 12
+                    text: window.currentSelectedGame ? window.currentSelectedGame.title : "Arena OS"
+                    font.pixelSize: window.height < 700 ? 28 : 38
                     font.bold: true
-                    font.letterSpacing: 1.5
-                    color: window.currentSelectedGame ? window.currentSelectedGame.bannerColor : "#00F0FF"
+                    color: "#FFFFFF"
+                    elide: Text.ElideRight
+                    width: parent.width
                 }
-            }
 
-            // Big Game Title
-            Text {
-                text: window.currentSelectedGame ? window.currentSelectedGame.title : "Arena OS"
-                font.pixelSize: window.height < 700 ? 28 : 38
-                font.bold: true
-                color: "#FFFFFF"
-                elide: Text.ElideRight
-                width: parent.width
-            }
+                // Game Summary
+                Text {
+                    text: window.currentSelectedGame ? window.currentSelectedGame.summary : "Welcome to Arena OS."
+                    font.pixelSize: window.height < 700 ? 13 : 15
+                    color: "#94A3B8"
+                    wrapMode: Text.WordWrap
+                    maximumLineCount: window.height < 700 ? 2 : 3
+                    elide: Text.ElideRight
+                    width: parent.width
+                }
 
-            // Game Summary
-            Text {
-                text: window.currentSelectedGame ? window.currentSelectedGame.summary : "Welcome to Arena OS."
-                font.pixelSize: window.height < 700 ? 13 : 15
-                color: "#94A3B8"
-                wrapMode: Text.WordWrap
-                maximumLineCount: window.height < 700 ? 2 : 3
-                elide: Text.ElideRight
-                width: parent.width
-            }
+                Item { height: window.height < 700 ? 4 : 10; width: 1 }
 
-            Item { height: window.height < 700 ? 4 : 10; width: 1 }
+                // Launch Button
+                Row {
+                    spacing: 16
 
-            // Launch Button
-            Row {
-                spacing: 16
+                    Rectangle {
+                        height: window.height < 700 ? 38 : 44
+                        width: launchBtnText.width + 48
+                        radius: 10
+                        color: launchMouse.containsMouse ? "#33F3FF" : "#00F0FF"
 
-                Rectangle {
-                    height: window.height < 700 ? 38 : 44
-                    width: launchBtnText.width + 48
-                    radius: 10
-                    color: launchMouse.containsMouse ? "#33F3FF" : "#00F0FF"
+                        Row {
+                            anchors.centerIn: parent
+                            spacing: 10
+                            Text { text: "▶"; font.pixelSize: 14; color: "#06080C"; font.bold: true }
+                            Text {
+                                id: launchBtnText
+                                text: "PLAY NOW"
+                                font.pixelSize: window.height < 700 ? 12 : 14
+                                font.bold: true
+                                font.letterSpacing: 1.0
+                                color: "#06080C"
+                            }
+                        }
 
-                    Row {
-                        anchors.centerIn: parent
-                        spacing: 10
-                        Text { text: "▶"; font.pixelSize: 14; color: "#06080C"; font.bold: true }
-                        Text {
-                            id: launchBtnText
-                            text: "PLAY NOW"
-                            font.pixelSize: window.height < 700 ? 12 : 14
-                            font.bold: true
-                            font.letterSpacing: 1.0
-                            color: "#06080C"
+                        MouseArea {
+                            id: launchMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                if (window.currentSelectedGame) {
+                                    notificationPopup.showNotification("Launching " + window.currentSelectedGame.title + "...")
+                                }
+                            }
                         }
                     }
 
-                    MouseArea {
-                        id: launchMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            if (window.currentSelectedGame) {
-                                notificationPopup.showNotification("Launching " + window.currentSelectedGame.title + "...")
+                    // Details Button
+                    Rectangle {
+                        height: window.height < 700 ? 38 : 44
+                        width: 110
+                        radius: 10
+                        color: "#161F30"
+                        border.color: "#334155"
+                        border.width: 1
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: "DETAILS"
+                            font.pixelSize: window.height < 700 ? 11 : 13
+                            font.bold: true
+                            color: "#CBD5E1"
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                hudOverlay.isShown = true
                             }
                         }
                     }
                 }
-
-                // Details Button
-                Rectangle {
-                    height: window.height < 700 ? 38 : 44
-                    width: 110
-                    radius: 10
-                    color: "#161F30"
-                    border.color: "#334155"
-                    border.width: 1
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: "DETAILS"
-                        font.pixelSize: window.height < 700 ? 11 : 13
-                        font.bold: true
-                        color: "#CBD5E1"
-                    }
-
-                    MouseArea {
-                        anchors.fill: parent
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            hudOverlay.isShown = true
-                        }
-                    }
-                }
             }
         }
-    }
 
-    // Bottom Poster Grid (Responsive dynamic height: 45% of window height)
-    PosterGrid {
-        id: posterGrid
-        height: Math.min(Math.max(window.height * 0.45, 270), 390)
-        gamesModel: window.allGames
-        onGameSelected: (game) => {
-            window.currentSelectedGame = game
+        // Bottom Poster Grid (Responsive dynamic height: 45% of window height)
+        PosterGrid {
+            id: posterGrid
+            height: Math.min(Math.max(window.height * 0.45, 270), 390)
+            gamesModel: window.allGames
+            onGameSelected: (game) => {
+                window.currentSelectedGame = game
+            }
+            onGameLaunched: (game) => {
+                notificationPopup.showNotification("Launching " + game.title + "...")
+            }
         }
-        onGameLaunched: (game) => {
-            notificationPopup.showNotification("Launching " + game.title + "...")
-        }
-    }
     } // End of gamingContainer
 
     // Notification Toast Pill
@@ -299,15 +308,12 @@ Window {
         id: hudOverlay
     }
 
-    // Black Screen Smooth Session Transition Overlay
-    SessionTransitionOverlay {
-        id: transitionOverlay
-        onTransitionCompleted: {
-            desktopSurface.showDesktop()
-            transitionOverlay.opacity = 0.0
-            if (typeof sessionBridge !== "undefined") {
-                sessionBridge.switchToDesktop()
-            }
+    // System Settings Modal
+    SettingsModal {
+        id: settingsModal
+        isFullscreen: window.visibility === Window.FullScreen
+        onFullscreenToggled: (fs) => {
+            window.visibility = fs ? Window.FullScreen : Window.Windowed
         }
     }
 
@@ -320,12 +326,64 @@ Window {
         }
     }
 
+    // Black Screen Smooth Session Transition Overlay
+    SessionTransitionOverlay {
+        id: transitionOverlay
+        onTransitionCompleted: {
+            desktopSurface.showDesktop()
+            transitionOverlay.opacity = 0.0
+            if (typeof sessionBridge !== "undefined") {
+                sessionBridge.switchToDesktop()
+            }
+        }
+    }
+
+    // Initial Login & Lock Screen
+    LoginScreen {
+        id: loginScreen
+        onLoginSucceeded: (user) => {
+            window.isUnlocked = true
+            notificationPopup.showNotification("Welcome back, " + user.toUpperCase() + "!")
+        }
+        onPowerMenuRequested: {
+            powerMenu.isShown = true
+        }
+    }
+
+    // Power & Session Dialog
+    PowerMenu {
+        id: powerMenu
+        onLockScreenRequested: {
+            window.isUnlocked = false
+            loginScreen.lockScreen()
+        }
+        onTerminalRequested: {
+            notificationPopup.showNotification("Dropping to TTY Terminal...")
+            Qt.quit()
+        }
+        onRestartRequested: {
+            notificationPopup.showNotification("Restarting ARENA OS...")
+        }
+        onShutdownRequested: {
+            notificationPopup.showNotification("Shutting down ARENA OS...")
+        }
+    }
+
     // Keyboard & Gamepad Global Event Filter
     Item {
-        focus: true
+        focus: window.isUnlocked
         anchors.fill: parent
 
         Keys.onPressed: (event) => {
+            if (!window.isUnlocked) return
+
+            // Hotkey: F11 for Fullscreen Toggle
+            if (event.key === Qt.Key_F11) {
+                window.visibility = (window.visibility === Window.FullScreen) ? Window.Windowed : Window.FullScreen
+                event.accepted = true
+                return
+            }
+
             // Hotkey: Ctrl + G for HUD
             if ((event.modifiers & Qt.ControlModifier) && event.key === Qt.Key_G) {
                 hudOverlay.isShown = !hudOverlay.isShown
@@ -333,15 +391,15 @@ Window {
                 return
             }
 
-            // Dismiss HUD with Escape
-            if (event.key === Qt.Key_Escape && hudOverlay.isShown) {
-                hudOverlay.isShown = false
-                event.accepted = true
-                return
+            // Dismiss open modals with Escape
+            if (event.key === Qt.Key_Escape) {
+                if (powerMenu.isShown) { powerMenu.isShown = false; event.accepted = true; return }
+                if (settingsModal.isShown) { settingsModal.isShown = false; event.accepted = true; return }
+                if (hudOverlay.isShown) { hudOverlay.isShown = false; event.accepted = true; return }
             }
 
-            // Carousel Navigation
-            if (!hudOverlay.isShown) {
+            // Carousel Navigation (Only when modals are closed and not in Desktop Mode)
+            if (!hudOverlay.isShown && !settingsModal.isShown && !powerMenu.isShown && desktopSurface.opacity < 0.1) {
                 if (event.key === Qt.Key_Left) {
                     posterGrid.moveLeft()
                     event.accepted = true

@@ -11,6 +11,8 @@ Item {
 
     signal desktopModeRequested()
     signal hudToggleRequested()
+    signal settingsRequested()
+    signal powerMenuRequested()
 
     // Real-time values bound directly to backend if present, else fallback
     readonly property real cpuVal: (typeof telemetryBackend !== "undefined") ? telemetryBackend.cpuUsage : 18.5
@@ -90,16 +92,16 @@ Item {
             }
         }
 
-        // Right side: Telemetry, Battery, Clock, Switch to Desktop
+        // Right side: Telemetry, Battery, Clock, Desktop Mode, Settings, Power
         Row {
             anchors.right: parent.right
-            anchors.rightMargin: 20
+            anchors.rightMargin: 16
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 18
+            spacing: 14
 
-            // Live Dynamic Hardware Telemetry (Bound directly to telemetryBackend)
+            // Live Dynamic Hardware Telemetry
             Row {
-                spacing: 14
+                spacing: 12
                 anchors.verticalCenter: parent.verticalCenter
 
                 Text {
@@ -134,7 +136,7 @@ Item {
             // Live Clock
             Text {
                 id: clockText
-                font.pixelSize: 13
+                font.pixelSize: 12
                 font.bold: true
                 color: "#F8FAFC"
                 anchors.verticalCenter: parent.verticalCenter
@@ -164,7 +166,7 @@ Item {
             // Switch to Desktop Button
             Rectangle {
                 height: 30
-                width: desktopBtnText.width + 20
+                width: desktopBtnText.width + 18
                 radius: 8
                 color: desktopMouse.containsMouse ? "#00F0FF" : "#1E293B"
                 border.color: "#00F0FF"
@@ -175,7 +177,7 @@ Item {
                     id: desktopBtnText
                     anchors.centerIn: parent
                     text: "Desktop Mode"
-                    font.pixelSize: 12
+                    font.pixelSize: 11
                     font.bold: true
                     color: desktopMouse.containsMouse ? "#06080C" : "#FFFFFF"
                 }
@@ -186,6 +188,58 @@ Item {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: root.desktopModeRequested()
+                }
+            }
+
+            // Settings Button
+            Rectangle {
+                width: 30
+                height: 30
+                radius: 8
+                color: setMouse.containsMouse ? "#00F0FF" : "#161F30"
+                border.color: "#334155"
+                border.width: 1
+                anchors.verticalCenter: parent.verticalCenter
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "⚙"
+                    font.pixelSize: 14
+                    color: setMouse.containsMouse ? "#06080C" : "#F8FAFC"
+                }
+
+                MouseArea {
+                    id: setMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: root.settingsRequested()
+                }
+            }
+
+            // Power Button
+            Rectangle {
+                width: 30
+                height: 30
+                radius: 8
+                color: pwrMouse.containsMouse ? "#EF4444" : "#1A0608"
+                border.color: "#EF4444"
+                border.width: 1
+                anchors.verticalCenter: parent.verticalCenter
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "⏻"
+                    font.pixelSize: 14
+                    color: pwrMouse.containsMouse ? "#FFFFFF" : "#EF4444"
+                }
+
+                MouseArea {
+                    id: pwrMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: root.powerMenuRequested()
                 }
             }
         }
