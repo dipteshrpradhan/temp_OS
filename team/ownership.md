@@ -1,6 +1,6 @@
-# Subsystem Ownership Matrix: Arena OS
+# Subsystem Ownership Matrix: ARENA OS
 
-This document maps all subsystems, repository paths, and architectural boundaries in Arena OS to accountable human leads and reviewing roles.
+This document maps all subsystems, repository paths, and architectural boundaries in ARENA OS to accountable human leads and reviewing roles.
 
 ---
 

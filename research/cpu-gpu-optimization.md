@@ -1,8 +1,8 @@
 # Research: CPU & GPU Scheduling, Topology & Optimization
 
-- **Author**: Systems & Performance Lead
-- **Date**: 2026-10-16
-- **Status**: Completed Technical Evaluation
+- **Authors**: AI-Assisted Synthesis (Google Antigravity / AI Development Agents) | Human Performance Lead Review Pending
+- **Date**: 2026-10-16 (Relabeled: 2026-10-18)
+- **Status**: Completed Initial Research Synthesis (Subject to Human Verification)
 
 ---
 
@@ -10,7 +10,7 @@
 
 Competitive gaming demands consistent clock speeds and deterministic thread scheduling. On modern x86_64 architectures, asymmetric core topologies (Intel hybrid P/E-cores and AMD asymmetric 3D V-Cache dual-CCD chips) can cause severe frame-time stutter if game rendering threads are scheduled on suboptimal execution units.
 
-This document details hardware-aware optimization strategies for Arena OS.
+This document details hardware-aware optimization strategies for ARENA OS.
 
 ---
 
@@ -19,7 +19,7 @@ This document details hardware-aware optimization strategies for Arena OS.
 ### 1. Intel Hybrid Architecture (12th Gen through 15th Gen / Arrow Lake)
 - **Topology**: Combines high-IPC Performance Cores (P-cores) with high-efficiency Efficiency Cores (E-cores).
 - **The Competitive Gaming Problem**: If the Linux scheduler migrates the critical game render loop or physics thread onto an E-core, frame times spike dramatically (introducing 50ms+ hitches).
-- **Arena OS Solution**:
+- **ARENA OS Solution**:
   - Integrate **Intel Thread Director** kernel support via mainline drivers.
   - Apply `cgroups v2` CPU set masking via `systemd.slice`:
     ```bash
@@ -34,15 +34,15 @@ This document details hardware-aware optimization strategies for Arena OS.
   - Single-CCD processors (e.g. Ryzen 7 7800X3D / 9800X3D): All 8 cores have direct, uniform access to the massive 96MB 3D V-Cache. Highly predictable; optimal for esports.
   - Dual-CCD processors (e.g. Ryzen 9 7950X3D / 7900X3D): CCD0 has 3D V-Cache with lower clocks; CCD1 has standard cache with higher clocks.
 - **The Competitive Gaming Problem**: Inter-core thread migration across the Infinity Fabric between CCD0 and CCD1 incurs massive latency penalties.
-- **Arena OS Solution**:
+- **ARENA OS Solution**:
   - Utilize modern `amd_pstate=active` frequency scaling driver.
-  - Implement automated CCD pinning: When a competitive title is detected, Arena OS pins the game executable to CCD0 (cores 0–7) to maximize L3 cache residency, parking CCD1 or allocating it to streaming (OBS) and voice chat (Discord).
+  - Implement automated CCD pinning: When a competitive title is detected, ARENA OS pins the game executable to CCD0 (cores 0–7) to maximize L3 cache residency, parking CCD1 or allocating it to streaming (OBS) and voice chat (Discord).
 
 ---
 
 ## 3. CPU Frequency Governors & Power States
 
-| Governor | Operational Behavior | Latency Impact | Recommendation for Arena OS |
+| Governor | Operational Behavior | Latency Impact | Recommendation for ARENA OS |
 |---|---|---|---|
 | `schedutil` | Dynamically queries scheduler load (PELT) to ramp CPU frequency. | Fast, but transitions have 1–2ms ramp delay, causing subtle frame hitches. | Default for secondary desktop mode. |
 | `performance` | Locks CPU frequency to maximum rated non-throttled clock state. | Lowest possible transition latency; zero governor ramp hitching. | **Mandatory during active Gaming Session** via GameMode. |
@@ -53,11 +53,11 @@ This document details hardware-aware optimization strategies for Arena OS.
 ## 4. Hardware Telemetry & Safe Performance Controls
 
 ### Safe Control Interfaces:
-Arena OS interfaces with hardware strictly through validated Linux kernel `hwmon` and standard `sysfs` nodes:
+ARENA OS interfaces with hardware strictly through validated Linux kernel `hwmon` and standard `sysfs` nodes:
 - **AMD GPU**: `/sys/class/drm/card0/device/power_dpm_force_performance_level` (`manual`, `high`, `auto`).
 - **NVIDIA GPU**: `nvidia-smi` and NVML D-Bus interfaces.
 - **CPU Energy-Performance Preference (EPP)**: `/sys/devices/system/cpu/cpu*/power/energy_perf_bias` (set to `performance`).
 
 ### Hard Safety Constraints:
-- **No Overvolting**: Arena OS will not provide automated overvolting tools that violate manufacturer voltage rails.
+- **No Overvolting**: ARENA OS will not provide automated overvolting tools that violate manufacturer voltage rails.
 - **Thermal Throttling Protection**: Hardware thermal shutdown limits in UEFI remain strictly enforced; thermal management daemons will downclock safely if temperatures exceed 95°C.

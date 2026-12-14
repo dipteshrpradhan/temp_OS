@@ -1,4 +1,4 @@
-# Project Roadmap: Arena OS
+# Project Roadmap: ARENA OS
 
 > **Strategic Objective**: Progress methodically from architectural scaffolding to an appliance-grade, tournament-ready gaming operating system without skipping verification steps.
 
@@ -8,7 +8,7 @@
 
 ```mermaid
 gantt
-    title Arena OS Engineering Roadmap
+    title ARENA OS Engineering Roadmap
     dateFormat  YYYY-MM
     section Milestone 0
     Scaffolding & Architecture Research :done, m0, 2026-10, 2026-11

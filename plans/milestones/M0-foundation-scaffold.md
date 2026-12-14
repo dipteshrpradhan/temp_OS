@@ -8,7 +8,7 @@
 
 ## 1. Objective
 
-Establish a production-grade, secure, and reproducible engineering repository for Arena OS without modifying the developer host workstation, flashing media, or making irreversible platform changes.
+Establish a production-grade, secure, and reproducible engineering repository for ARENA OS without modifying the developer host workstation, flashing media, or making irreversible platform changes.
 
 ---
 

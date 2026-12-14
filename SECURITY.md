@@ -1,6 +1,6 @@
 # Security Policy (SECURITY.md)
 
-Arena OS is designed for competitive gamers, esports athletes, and performance enthusiasts. Because gaming systems frequently run untrusted third-party code, community mods, and network-connected services, security is a foundational requirement, not an afterthought.
+ARENA OS is designed for competitive gamers, esports athletes, and performance enthusiasts. Because gaming systems frequently run untrusted third-party code, community mods, and network-connected services, security is a foundational requirement, not an afterthought.
 
 ---
 
@@ -32,7 +32,7 @@ During the initial development and pre-release phases, security patches are appl
    - In-tree and out-of-tree kernel modules (such as NVIDIA proprietary drivers) must be signed before loading.
 
 4. **Zero Telemetry by Default**:
-   - Arena OS collects no behavioral, keystroke, or gameplay telemetry.
+   - ARENA OS collects no behavioral, keystroke, or gameplay telemetry.
    - Crash reporting and performance diagnostic logging are strictly local and opt-in only.
 
 ---

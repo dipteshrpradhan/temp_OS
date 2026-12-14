@@ -1,8 +1,8 @@
 # Research: Anti-Cheat Landscape & Compatibility Realities
 
-- **Author**: Gaming Compatibility & Graphics Lead
-- **Date**: 2026-10-16
-- **Status**: Completed Technical Evaluation
+- **Authors**: AI-Assisted Synthesis (Google Antigravity / AI Development Agents) | Human Engineering Review Pending
+- **Date**: 2026-10-16 (Relabeled: 2026-10-18)
+- **Status**: Completed Initial Research Synthesis (Subject to Human Verification)
 
 ---
 
@@ -13,7 +13,7 @@ For a gaming-focused operating system aimed at competitive players, anti-cheat c
 > [!WARNING]
 > **Fundamental Technical Constraint**: Windows kernel-level (Ring 0) anti-cheat drivers **cannot and will not** execute under Wine or Proton on Linux. Wine is a user-space implementation of the Windows Win32/NT user-mode API; it does not implement the Windows NT kernel driver architecture (`ntoskrnl.exe` driver dispatch, IRPs, undocumented kernel offsets) or Microsoft Kernel Patch Protection (PatchGuard).
 >
-> **Arena OS Policy**: Arena OS will **never** attempt to forge kernel driver environments or bypass anti-cheat mechanisms. Such attempts result in immediate player account bans, violate anti-cheat terms of service, and introduce severe system security risks.
+> **ARENA OS Policy**: ARENA OS will **never** attempt to forge kernel driver environments or bypass anti-cheat mechanisms. Such attempts result in immediate player account bans, violate anti-cheat terms of service, and introduce severe system security risks.
 
 ---
 
@@ -62,7 +62,7 @@ For a gaming-focused operating system aimed at competitive players, anti-cheat c
 
 ## 4. Current Competitive Game Compatibility Matrix
 
-| Game Title | Anti-Cheat Engine | Functional on Arena OS? | Cause / Limitation |
+| Game Title | Anti-Cheat Engine | Functional on ARENA OS? | Cause / Limitation |
 |---|---|---|---|
 | **Counter-Strike 2** | Valve Anti-Cheat (VACNet) | **Yes (100% Native Vulkan)** | Native Linux client built by Valve |
 | **Dota 2** | Valve Anti-Cheat (VAC) | **Yes (100% Native Vulkan)** | Native Linux client built by Valve |
@@ -77,11 +77,11 @@ For a gaming-focused operating system aimed at competitive players, anti-cheat c
 
 ---
 
-## 5. Strategic Recommendations for Arena OS
+## 5. Strategic Recommendations for ARENA OS
 
 1. **Target the Supported Esports Ecosystem**:
    - Focus engineering optimization on premier competitive titles that fully embrace Linux: Counter-Strike 2, Dota 2, Overwatch 2, Team Fortress 2, and community competitive platforms.
 2. **Transparent User Communication**:
    - Clearly inform gamers before installation which titles are supported and which are blocked by publisher kernel requirements.
 3. **Automate Proton Anti-Cheat Bridge Dependencies**:
-   - Ensure the Arena OS base image pre-bundles `wine-ge-custom`, `proton-ge`, and the required glibc/libpulse 32-bit and 64-bit compatibility libraries.
+   - Ensure the ARENA OS base image pre-bundles `wine-ge-custom`, `proton-ge`, and the required glibc/libpulse 32-bit and 64-bit compatibility libraries.

@@ -67,23 +67,42 @@ If a display driver bug prevents the graphical session from starting:
 
 ---
 
-### Scenario C: Automated Boot Watchdog (Automatic Recovery)
-Arena OS integrates `systemd-boot-check-no-failures.service` and boot counting:
-- When a new deployment boots, a hardware watchdog / timer begins (default: 60 seconds).
-- The system must successfully reach `graphical.target` and start the Gamescope compositor.
-- If the system kernel-panics, crashes, or hangs before completing the health check, the bootloader counter decrements.
-- After 2 failed attempts, the bootloader **automatically falls back** to the previous deployment without requiring user intervention.
+### Scenario C: Automated Boot Watchdog (Proposed Design — Unverified)
+
+> [!NOTE]
+> **Status**: Design proposal under active development for Milestone 1. Must be verified in
+> QEMU/KVM test environments (`tests/integration/vm-boot-test.sh`) before marking complete.
+
+Arena OS plans to integrate `systemd-boot-check-no-failures.service` with bootloader boot counting:
+- When a new deployment boots, a watchdog timer starts (target: 60 seconds).
+- The system must successfully reach the target milestone (`graphical.target` in production).
+- If a kernel panic, crash, or freeze occurs before completing the check, the bootloader counter decrements.
+- After 2 failed attempts, the bootloader automatically falls back to the previous deployment.
 
 ---
 
 ## 3. Disaster Recovery & Clean Reset
 
 If user-space configuration in `/var` becomes corrupted:
-- **Factory Reset User State**:
-  - Boot into the recovery target via bootloader (`systemd.unit=rescue.target`).
-  - Reset user configuration while preserving game data:
-    ```bash
-    # Reset desktop state
-    rm -rf /var/home/*/.config
-    ```
-- **Preserved Game Libraries**: Steam libraries located on secondary drives or `/var/mnt/` are unaffected by system rollbacks or resets.
+
+> [!CAUTION]
+> **Human Action Required — Not Automatable**  
+> Factory-resetting user state involves removing files from `/var/home/`. No script,
+> agent, or daemon in this repository should execute this operation automatically.
+> It must be performed manually by a logged-in user or system administrator, after
+> explicit confirmation that the data can be discarded.
+
+**Design Intent (Unverified — to be demonstrated in VM before M1 completion):**
+1. Boot into the rescue target via bootloader (`systemd.unit=rescue.target`).
+2. Identify configuration directories to remove — for example,
+   `/var/home/<username>/.config/` for desktop state.
+3. Remove only the targeted directories after verifying their contents are recoverable.
+4. Game libraries stored on separate volumes or under `/var/mnt/` are unaffected by
+   OS-level rollbacks.
+
+> [!WARNING]
+> Any concrete shell commands that operate on `/var/home/` will be added to this guide
+> **only after** they have been tested in an isolated VM and the test evidence has been
+> recorded in `project-state/CURRENT_STATE.md`. Do not derive shell one-liners from this
+> document until that verification step is complete.
+

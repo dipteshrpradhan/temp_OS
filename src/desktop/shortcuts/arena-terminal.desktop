@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Terminal (Gamer Console)
+GenericName=Terminal Emulator
+Comment=Open ARENA OS rootless developer shell
+Exec=konsole || ptyxis || xfce4-terminal
+Icon=utilities-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+StartupNotify=true

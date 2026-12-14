@@ -1,6 +1,6 @@
 # Project State Management
 
-This directory serves as the **single source of truth** for the live operational state, roadmap, risks, and pending human decisions across the Arena OS project.
+This directory serves as the **single source of truth** for the live operational state, roadmap, risks, and pending human decisions across the ARENA OS project.
 
 ## Documents:
 - [`CURRENT_STATE.md`](CURRENT_STATE.md): Ground truth of verified milestones, active blockers, in-flight work, and immediate next tasks.

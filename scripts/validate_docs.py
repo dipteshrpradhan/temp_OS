@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-validate_docs.py - Arena OS Repository Scaffolding & Link Validator
+validate_docs.py - ARENA OS Repository Scaffolding & Link Validator
 Verifies that all required architecture documents, ADRs, policies, and
 scaffolding files exist, are non-empty, and contain valid relative links.
 Strictly non-destructive; runs in any standard Python 3.10+ environment.
@@ -32,6 +32,9 @@ REQUIRED_FILES = [
     "docs/architecture/threat-model.md",
     "docs/architecture/adr/README.md",
     "docs/architecture/adr/0001-initial-platform.md",
+    "docs/architecture/adr/0002-update-mechanism.md",
+    "docs/architecture/adr/0003-upstream-base-image.md",
+    "docs/architecture/adr/0004-kernel-policy.md",
 
     # docs/learning/
     "docs/learning/README.md",
@@ -68,6 +71,9 @@ REQUIRED_FILES = [
     "plans/milestones/M1-minimal-image-prototype.md",
     "plans/task-breakdowns/README.md",
     "plans/task-breakdowns/TASK-TEMPLATE.md",
+    "plans/task-breakdowns/TASK-010-minimal-container-recipe.md",
+    "plans/task-breakdowns/TASK-011-vm-smoke-test-runner.md",
+    "plans/task-breakdowns/TASK-012-ci-container-build-workflow.md",
 
     # research/
     "research/README.md",
@@ -79,6 +85,8 @@ REQUIRED_FILES = [
 
     # src/
     "src/README.md",
+    "src/images/README.md",
+    "src/images/Containerfile.base",
 
     # scripts/
     "scripts/README.md",
@@ -87,7 +95,9 @@ REQUIRED_FILES = [
     # tests/
     "tests/README.md",
     "tests/unit/README.md",
+    "tests/unit/test_validate_docs.py",
     "tests/integration/README.md",
+    "tests/integration/vm-boot-test.sh",
 
     # .github/
     ".github/CODEOWNERS",
@@ -96,6 +106,7 @@ REQUIRED_FILES = [
     ".github/ISSUE_TEMPLATE/feature_request.md",
     ".github/ISSUE_TEMPLATE/research_task.md",
     ".github/workflows/validate-docs.yml",
+    ".github/workflows/build-container-test.yml",
 ]
 
 SECRET_PATTERNS = [
@@ -105,6 +116,7 @@ SECRET_PATTERNS = [
 ]
 
 LINK_REGEX = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+DRIVE_LETTER_REGEX = re.compile(r"^[a-zA-Z]:")
 
 
 def get_repo_root() -> Path:
@@ -112,11 +124,12 @@ def get_repo_root() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
-def validate_scaffold(repo_root: Path) -> tuple[int, list[str]]:
+def validate_scaffold(repo_root: Path, required_files: list[str] | None = None) -> tuple[int, list[str]]:
     """Check that all required files exist and are non-empty."""
     errors = []
     checked = 0
-    for rel_path in REQUIRED_FILES:
+    file_list = required_files if required_files is not None else REQUIRED_FILES
+    for rel_path in file_list:
         target = repo_root / rel_path
         checked += 1
         if not target.exists():
@@ -124,6 +137,39 @@ def validate_scaffold(repo_root: Path) -> tuple[int, list[str]]:
         elif target.is_file() and target.stat().st_size < 10:
             errors.append(f"File is unexpectedly empty (<10 bytes): {rel_path}")
     return checked, errors
+
+
+def resolve_markdown_link(md_file: Path, link_target: str, repo_root: Path) -> tuple[Path | None, str | None]:
+    """
+    Resolve markdown link target safely.
+    Handles:
+    - Skipping external schemas (http, https, mailto, anchor only)
+    - Detecting prohibited hardcoded host absolute paths (file://, drive letters)
+    - Resolving repo-root-relative links (/docs/...) against repo_root
+    - Resolving document-relative links (../docs/...) against md_file.parent
+    Returns (resolved_path, error_message).
+    """
+    raw_target = link_target.strip()
+    if raw_target.startswith(("http://", "https://", "mailto:", "#")):
+        return None, None
+
+    clean_target = raw_target.split("#")[0].split("?")[0]
+    if not clean_target:
+        return None, None
+
+    # Check for hardcoded host absolute paths
+    if clean_target.startswith("file://") or DRIVE_LETTER_REGEX.match(clean_target):
+        return None, f"Prohibited hardcoded host absolute path: '{link_target}'"
+
+    # Repo-root-relative link (/docs/...)
+    if clean_target.startswith(("/", "\\")):
+        rel_clean = clean_target.lstrip("/\\")
+        resolved = (repo_root / rel_clean).resolve()
+    else:
+        # Document-relative link
+        resolved = (md_file.parent / clean_target).resolve()
+
+    return resolved, None
 
 
 def validate_markdown_links(repo_root: Path) -> tuple[int, list[str]]:
@@ -150,19 +196,20 @@ def validate_markdown_links(repo_root: Path) -> tuple[int, list[str]]:
             if link_target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
 
-            # Strip query params or in-page anchor
-            clean_target = link_target.split("#")[0].split("?")[0]
-            if not clean_target:
+            resolved_target, err = resolve_markdown_link(md_file, link_target, repo_root)
+            if err:
+                rel_source = md_file.relative_to(repo_root)
+                errors.append(f"Link error in {rel_source}: '[{link_text}]({link_target})' -> {err}")
                 continue
 
-            # Resolve target relative to the directory containing the markdown file
-            resolved_target = (md_file.parent / clean_target).resolve()
-            links_checked += 1
+            if resolved_target is None:
+                continue
 
+            links_checked += 1
             if not resolved_target.exists():
                 rel_source = md_file.relative_to(repo_root)
                 errors.append(
-                    f"Broken link in {rel_source}: '[{link_text}]({link_target})' -> target not found: {clean_target}"
+                    f"Broken link in {rel_source}: '[{link_text}]({link_target})' -> target not found: {resolved_target}"
                 )
 
     return links_checked, errors
@@ -191,7 +238,7 @@ def check_for_secrets(repo_root: Path) -> list[str]:
 def main() -> int:
     repo_root = get_repo_root()
     print("=" * 70)
-    print("Arena OS Engineering Repository Scaffolding & Link Validator")
+    print("ARENA OS Engineering Repository Scaffolding & Link Validator")
     print(f"Repository Root: {repo_root}")
     print("=" * 70)
 

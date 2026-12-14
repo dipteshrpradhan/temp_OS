@@ -1,8 +1,8 @@
 # Research: Foundational OS Architecture Comparison
 
-- **Author**: Senior Systems Architect
-- **Date**: 2026-10-16
-- **Status**: Completed Research Analysis
+- **Authors**: AI-Assisted Synthesis (Google Antigravity / AI Development Agents) | Human Architectural Review Pending
+- **Date**: 2026-10-16 (Relabeled: 2026-10-18)
+- **Status**: Completed Initial Research Synthesis (Subject to Human Verification)
 
 ---
 
@@ -38,7 +38,7 @@ To achieve our long-term goal of an appliance-grade, competitive gaming operatin
 ### Upstream Project 1: CentOS/Fedora `bootc` (Bootable Containers)
 - **Status / Facts**: `bootc` is an official Red Hat and Fedora upstream project that standardizes bootable operating system images as standard OCI container images. It uses OSTree on disk to provide atomic updates and instant rollback without requiring a specialized build infrastructure.
 - **Documentation Link**: [bootc Documentation](https://containers.github.io/bootc/) *(Accessed 2026-10-16)*.
-- **Relevance**: Allows Arena OS to be built on GitHub Actions using standard `podman build` and distributed via GitHub Container Registry (GHCR).
+- **Relevance**: Allows ARENA OS to be built on GitHub Actions using standard `podman build` and distributed via GitHub Container Registry (GHCR).
 
 ### Upstream Project 2: Universal Blue & Bazzite
 - **Status / Facts**: Bazzite is a production open-source gaming operating system built on top of Fedora Silverblue/Kinoite using OSTree and `bootc`. It validates that Gamescope, Steam, Proton, and proprietary NVIDIA drivers work reliably on an immutable containerized foundation.

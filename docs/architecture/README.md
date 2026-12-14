@@ -1,6 +1,6 @@
 # Architecture Documentation
 
-This directory details the architectural topology, component boundaries, threat models, and architectural decisions governing Arena OS.
+This directory details the architectural topology, component boundaries, threat models, and architectural decisions governing ARENA OS.
 
 ## Documents:
 - [`system-overview.md`](system-overview.md): Layered architecture from hardware and firmware through graphics compositing to user-space runtimes.

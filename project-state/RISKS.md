@@ -1,4 +1,4 @@
-# Risk Register & Mitigations: Arena OS
+# Risk Register & Mitigations: ARENA OS
 
 Operating system development presents significant technical, security, legal, and operational hazards. This document identifies active risks, their severity and likelihood, and actionable mitigation strategies.
 

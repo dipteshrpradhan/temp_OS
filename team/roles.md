@@ -1,4 +1,4 @@
-# Engineering Roles & Responsibility Matrix: Arena OS
+# Engineering Roles & Responsibility Matrix: ARENA OS
 
 Building an appliance-grade gaming operating system requires clear division of technical responsibilities. This document defines the primary engineering disciplines, learning prerequisites, task dependencies, and role consolidation rules for small teams.
 

@@ -1,6 +1,6 @@
-# Hardware Qualification Matrix: Arena OS
+# Hardware Qualification Matrix: ARENA OS
 
-This document tracks verified physical hardware configurations, compatibility statuses, and known quirks across Arena OS test benches.
+This document tracks verified physical hardware configurations, compatibility statuses, and known quirks across ARENA OS test benches.
 
 ---
 

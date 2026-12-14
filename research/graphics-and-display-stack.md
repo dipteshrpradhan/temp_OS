@@ -1,14 +1,14 @@
 # Research: Graphics Driver & Display Compositor Stack
 
-- **Author**: Gaming Compatibility & Graphics Lead
-- **Date**: 2026-10-16
-- **Status**: Completed Technical Evaluation
+- **Authors**: AI-Assisted Synthesis (Google Antigravity / AI Development Agents) | Human Graphics Lead Review Pending
+- **Date**: 2026-10-16 (Relabeled: 2026-10-18)
+- **Status**: Completed Initial Research Synthesis (Subject to Human Verification)
 
 ---
 
 ## 1. Executive Summary
 
-In competitive PC gaming, visual smoothness and input responsiveness are governed by the graphics driver architecture and display compositor pipeline. This research analyzes the Linux graphics stack, comparing AMD and NVIDIA architectures, and details why Valve's Gamescope micro-compositor with Wayland Explicit Sync is the optimal foundation for Arena OS.
+In competitive PC gaming, visual smoothness and input responsiveness are governed by the graphics driver architecture and display compositor pipeline. This research analyzes the Linux graphics stack, comparing AMD and NVIDIA architectures, and details why Valve's Gamescope micro-compositor with Wayland Explicit Sync is the optimal foundation for ARENA OS.
 
 ---
 
@@ -78,4 +78,4 @@ Historically, Linux graphics relied on **implicit synchronization**, where the k
 In 2024, the Linux graphics ecosystem unified around **Wayland Explicit Sync**:
 - **Protocol**: `linux-drm-syncobj-v1`.
 - **How It Works**: The application, compositor, and GPU driver share explicit synchronization timeline points. A frame buffer is only presented to the screen when its timeline point signals completion on the GPU timeline, eliminating CPU polling stalls.
-- **Arena OS Implementation**: Arena OS images will enforce Mesa 24.2+ and NVIDIA 560+ across all builds to guarantee that explicit synchronization is universally active.
+- **ARENA OS Implementation**: ARENA OS images will enforce Mesa 24.2+ and NVIDIA 560+ across all builds to guarantee that explicit synchronization is universally active.

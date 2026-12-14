@@ -1,6 +1,6 @@
-# System Overview: Arena OS
+# System Overview: ARENA OS
 
-Arena OS is structured in strict hierarchical layers designed to enforce separation of concerns, ensure determinism, and maintain an immutable boundary between the core operating system and third-party gaming workloads.
+ARENA OS is structured in strict hierarchical layers designed to enforce separation of concerns, ensure determinism, and maintain an immutable boundary between the core operating system and third-party gaming workloads.
 
 ---
 
@@ -9,7 +9,7 @@ Arena OS is structured in strict hierarchical layers designed to enforce separat
 ```text
 +-----------------------------------------------------------------------+
 |  Layer 6: User Experience & Game Session                             |
-|  - Gamescope Session (Steam Deck / Arena UI)                          |
+|  - Gamescope Session (Steam Deck / ARENA UI)                         |
 |  - Secondary Desktop Session (KDE Plasma Wayland)                     |
 |  - Sandboxed Launchers & User Tools (Flatpak / Rootless Podman)       |
 +-----------------------------------------------------------------------+
@@ -54,7 +54,12 @@ Arena OS is structured in strict hierarchical layers designed to enforce separat
 
 ---
 
-## 2. Detailed Layer Responsibilities
+## 2. Detailed Layer Responsibilities (Target Architecture Specifications)
+
+> [!NOTE]
+> The capabilities below define the **target architectural model** for Arena OS. Each layer's functional
+> promises (e.g. atomic A/B rollback, Gamescope direct scanout, Secure Boot chain) are validated
+> progressively in automated VM smoke tests (Tier 3) and physical benches (Tier 4 & 5).
 
 ### Layer 1: Hardware & Boot Firmware
 - **UEFI 2.7+**: Boot environment requiring 64-bit UEFI firmware support.
@@ -86,6 +91,6 @@ Arena OS is structured in strict hierarchical layers designed to enforce separat
 - **Process Optimization (GameMode)**: Automatically adjusts thread nice priority, CPU affinity, and GPU power state when a game launches.
 
 ### Layer 6: User Experience & Session Management
-- **Gaming Mode (Default)**: Boots directly into a gamepad- and keyboard-friendly 10-foot session (Steam Big Picture or custom Arena launcher).
+- **Gaming Mode (Default)**: Boots directly into a gamepad- and keyboard-friendly 10-foot session (Steam Big Picture or custom ARENA launcher).
 - **Desktop Mode (Secondary)**: Fast switchable secondary KDE Plasma Wayland session for web browsing, streaming configuration (OBS), or game modding.
 - **User Applications**: Desktop utilities and third-party launchers run as sandboxed Flatpaks in user space.

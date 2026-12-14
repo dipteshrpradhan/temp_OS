@@ -24,9 +24,12 @@ Arena OS is engineered specifically for:
 
 ---
 
-## 3. Core Value Proposition
+## 3. Core Value Proposition: Engineering Hypotheses
 
-Arena OS delivers value through four architectural pillars:
+> [!NOTE]
+> **Status**: The following pillars represent **design hypotheses** that Arena OS aims to achieve.
+> Each hypothesis must be empirically verified through automated VM and physical test bench measurements
+> before being claimed as verified product capabilities.
 
 ```mermaid
 graph TD

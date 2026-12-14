@@ -1,6 +1,6 @@
 # Engineering Research & Technical Investigations
 
-This directory contains deep-dive comparative engineering investigations, feasibility studies, hardware evaluations, and licensing analyses supporting architectural decisions in Arena OS.
+This directory contains deep-dive comparative engineering investigations, feasibility studies, hardware evaluations, and licensing analyses supporting architectural decisions in ARENA OS.
 
 ## Documents:
 - [`foundational-os-comparison.md`](foundational-os-comparison.md): Exhaustive 4-way comparison of OS foundational architectures (Custom Distro, Image-Based, LFS, Scratch OS) across 9 evaluation dimensions.

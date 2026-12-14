@@ -1,6 +1,6 @@
 # Automated Test Suites (`tests/`)
 
-This directory contains test definitions, test runners, and verification harnesses across all tiers of the Arena OS test pyramid.
+This directory contains test definitions, test runners, and verification harnesses across all tiers of the ARENA OS test pyramid.
 
 ## Subdirectories:
 - [`unit/`](unit/): Fast, unprivileged unit tests for validation scripts, configuration parsers, and metadata schemas.

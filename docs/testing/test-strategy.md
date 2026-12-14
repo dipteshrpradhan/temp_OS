@@ -1,6 +1,6 @@
-# Test Strategy & Quality Assurance Framework: Arena OS
+# Test Strategy & Quality Assurance Framework: ARENA OS
 
-Arena OS employs a multi-tiered test pyramid to guarantee system stability, prevent regression in frame pacing, and ensure that no untested changes reach physical machines.
+ARENA OS employs a multi-tiered test pyramid to guarantee system stability, prevent regression in frame pacing, and ensure that no untested changes reach physical machines.
 
 ---
 
@@ -48,13 +48,13 @@ Arena OS employs a multi-tiered test pyramid to guarantee system stability, prev
 - **Pass Gate**: Image builds successfully without warnings and passes Cosign signature verification.
 
 ### Tier 3: Automated QEMU/KVM Virtual Machine Smoke Tests
-- **Execution Scope**: Headless Linux VM runners.
+- **Execution Scope**: Headless Linux VM runners (`tests/integration/vm-boot-test.sh`).
 - **Objective**:
   - Boot the generated image using QEMU with UEFI firmware (OVMF).
-  - Verify systemd boot transition to `graphical.target` within 15 seconds.
-  - Validate that critical systemd services start cleanly (`NetworkManager`, `pipewire`, `gamescope-session`).
+  - **Milestone 1 Gate**: Verify systemd transition to `multi-user.target` within timeout, clean networking (`NetworkManager`), and zero systemd service failures (`systemctl --failed` returns empty).
+  - **Milestone 2+ Gate**: Verify systemd transition to `graphical.target`, with active `pipewire` and `gamescope-session` services.
   - Execute automated shutdown and verify zero filesystem corruption on remount.
-- **Pass Gate**: Clean boot with exit code 0 and zero systemd service failures (`systemctl --failed` returns empty).
+- **Pass Gate**: Clean boot with exit code 0 and zero systemd service failures.
 
 ### Tier 4: Hardware Qualification Benchmarks
 - **Execution Scope**: Dedicated physical test benches containing target hardware (AMD Zen / Intel CPU; AMD RDNA / NVIDIA GeForce GPU).

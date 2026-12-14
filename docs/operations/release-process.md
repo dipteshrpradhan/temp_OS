@@ -1,12 +1,12 @@
-# Release Process & Versioning Policy: Arena OS
+# Release Process & Versioning Policy: ARENA OS
 
-> **Objective**: Ensure that all released Arena OS images are reproducible, cryptographically verifiable, and thoroughly qualified before distribution to competitive gamers.
+> **Objective**: Ensure that all released ARENA OS images are reproducible, cryptographically verifiable, and thoroughly qualified before distribution to competitive gamers.
 
 ---
 
 ## 1. Versioning Scheme
 
-Arena OS follows **Semantic Versioning 2.0.0** (`vMAJOR.MINOR.PATCH`):
+ARENA OS follows **Semantic Versioning 2.0.0** (`vMAJOR.MINOR.PATCH`):
 
 - **MAJOR**: Fundamental architectural changes, major base OS upgrades (e.g. Fedora 41 to 42 rebase), or breaking filesystem layout transitions.
 - **MINOR**: New user-facing features, major graphics stack updates (Mesa major releases, NVIDIA major driver branches), or new hardware platform enablement.
@@ -47,7 +47,7 @@ graph LR
 
 ## 3. Cryptographic Signing & Supply Chain Security
 
-Every official Arena OS container image and release artifact must be cryptographically signed before publication:
+Every official ARENA OS container image and release artifact must be cryptographically signed before publication:
 
 1. **OCI Image Signing with Cosign**:
    - Automated GitHub Actions build pipeline signs container images using Sigstore / Cosign:
@@ -55,7 +55,7 @@ Every official Arena OS container image and release artifact must be cryptograph
      cosign sign --key env://COSIGN_PRIVATE_KEY ghcr.io/arena-os/arena-os:v1.0.0
      ```
 2. **Client-Side Signature Verification**:
-   - The on-device `bootc` update agent verifies the cryptographic signature against the Arena OS public key before staging any image swap.
+   - The on-device `bootc` update agent verifies the cryptographic signature against the ARENA OS public key before staging any image swap.
 3. **Reproducible SBOM**:
    - Every release image generates a Software Bill of Materials (SBOM) using `syft`, cataloging exact versions of all bundled RPM packages, Mesa libraries, and kernel modules.
 
